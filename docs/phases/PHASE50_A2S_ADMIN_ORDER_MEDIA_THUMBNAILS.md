@@ -22,6 +22,6 @@ Image previews render at 120x120 CSS pixels, `object-fit:contain`, responsive `m
 - Environment: project Python venv; `DJANGO_DEBUG=1`; tests used an ephemeral in-memory SQLite database. Production DB was not accessed.
 
 ## Delivery state
-Committed and pushed on `codex/phase50-a2s-order-admin-thumbnails-release`; draft PR [#68](https://github.com/farazha2203/3dprinthub/pull/68) is open and GitHub reports it mergeable. Production remains unchanged.
+Committed and pushed on `codex/phase50-a2s-order-admin-thumbnails-release` through latest source SHA `d0f83b634be4356e81abe73f5b238db7e870e3ab`; draft PR [#68](https://github.com/farazha2203/3dprinthub/pull/68) is open. Production remains unchanged.
 
 A fresh cPanel Disk Usage read on 2026-12-07 reports 1,998.25 MB used of 2,000 MB and the maximum-allotment warning; the deployment-backups directory uses 545.81 MB, `.trash` uses 72.37 MB, and MySQL is at 43.84/43.84 MB. The mandatory full rollback bundle cannot safely be created under this quota. Owner previously requested removal of old backups, but action-time confirmation is still required before permanently deleting the two identified rollback directories `20260923-225920-a2z-625-prepublish` and `20260924-113619-a2z-phase1-accepted`; neither has been deleted. Do not deploy or bypass rollback verification. Next: restore sufficient quota through an explicitly confirmed cleanup or hosting-capacity change, then recheck exact Host baseline and perform the guarded deploy.
