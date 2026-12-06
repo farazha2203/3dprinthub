@@ -2598,3 +2598,10 @@ The original contact/map area A is the owner-designated footer; adding dark B du
 
 ## 2026-11-10 — Known earlier commerce tests failing on UNMODIFIED e9a source
 New RMA branch broad 189-case test run exposed: (1) old `store.test_phase39.Phase39CommerceTests.test_shipping_weight_rule` tries to insert Store ShippingMethod `code="post"` although seeded Store shipping already includes `post` (SQLite unique violation); (2) `test_variant_price_includes_color_bom_assembly_and_profit` expects 70000 vs current pricing authority returns 60000; (3) `store.test_phase49_3f_pricing...test_public_product_page_hides_internal_source_username_and_raw_codes` rejects generic `Username` in rendered HTML, not necessarily confidential source data. Independently re-ran the EXACT three tests on the original deployed e9a source worktree, all three FAILED IDENTICALLY (1 error, 2 failures, 3 tests). These issues predates RMA and are not a new return/inventory regression. Do NOT adjust production money calculations merely to satisfy stale expected values; fix fixture and specifically validate source-privacy separately in another safe patch.
+
+## ERR-2026-12-07-A2S — oversized images in order admin
+**Observed:** order admin image previews could render at source dimensions and expand the page. Focused tests failed for order images, reference photos, private attachments, and summary gallery.
+**Root cause:** markup relied on an unconstrained shared thumbnail class without an effective size contract in this Admin rendering context.
+**Fix:** render bounded inline thumbnail styles (120x120, responsive max width, contain) and constrain the summary gallery height; preserve secure preview endpoints.
+**Verification:** four focused regressions pass; Django check passes with known warnings; diff hygiene passes. No Host mutation.
+**Prevention:** test each admin inline and summary renderer separately and assert secure route usage alongside visual bounds.

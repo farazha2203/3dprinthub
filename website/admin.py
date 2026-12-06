@@ -310,6 +310,14 @@ class SecureOrderImageClearableFileInput(forms.ClearableFileInput):
         return context
 
 
+def _order_admin_thumbnail(image_url, alt_text="پیش‌نمایش"):
+    return format_html(
+        '<img src="{}" class="admin-order-thumb" alt="{}" style="display:block;width:120px;height:120px;max-width:100%;object-fit:contain;background:#f3f4f6;border-radius:4px">',
+        image_url,
+        alt_text,
+    )
+
+
 class OrderImageInline(admin.TabularInline):
     model = OrderImage
     extra = 0
@@ -322,7 +330,7 @@ class OrderImageInline(admin.TabularInline):
         if not obj or not obj.image:
             return "-"
         preview_url = reverse("website:order_image_preview", args=["order", obj.pk])
-        return format_html('<a href="{}" target="_blank"><img src="{}" class="admin-order-thumb" alt="پیش‌نمایش"></a>', preview_url, preview_url)
+        return format_html('<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>', preview_url, _order_admin_thumbnail(preview_url))
 
 
 class QuoteInline(admin.StackedInline):
@@ -521,17 +529,17 @@ class OrderAdmin(admin.ModelAdmin):
         cards = []
         for image in obj.images.all():
             preview_url = reverse("website:order_image_preview", args=["order", image.pk])
-            cards.append(format_html('<a class="admin-media-card" href="{}" target="_blank"><img src="{}" alt="تصویر سفارش"><span>تصویر سفارش</span></a>', preview_url, preview_url))
+            cards.append(format_html('<a class="admin-media-card" href="{}" target="_blank" rel="noopener noreferrer">{}<span>تصویر سفارش</span></a>', preview_url, _order_admin_thumbnail(preview_url, "تصویر سفارش")))
         for image in obj.reference_photos.all():
             preview_url = reverse("website:order_image_preview", args=["reference", image.pk])
-            cards.append(format_html('<a class="admin-media-card" href="{}" target="_blank"><img src="{}" alt="{}"><span>{}</span></a>', preview_url, preview_url, image.get_view_type_display(), image.get_view_type_display()))
+            cards.append(format_html('<a class="admin-media-card" href="{}" target="_blank" rel="noopener noreferrer">{}<span>{}</span></a>', preview_url, _order_admin_thumbnail(preview_url, image.get_view_type_display()), image.get_view_type_display()))
         for attachment in obj.attachments.all():
             download_url = reverse("website:order_attachment_download", args=[attachment.public_token])
             preview_url = reverse("website:order_attachment_preview", args=[attachment.public_token])
             if attachment.is_image:
                 cards.append(format_html(
-                    '<a class="admin-media-card" href="{}" target="_blank"><img src="{}" alt="{}"><span>{}</span><small>{}</small></a>',
-                    preview_url, preview_url, attachment.original_name, attachment.original_name, attachment.size_label,
+                    '<a class="admin-media-card" href="{}" target="_blank" rel="noopener noreferrer">{}<span>{}</span><small>{}</small></a>',
+                    preview_url, _order_admin_thumbnail(preview_url, attachment.original_name), attachment.original_name, attachment.size_label,
                 ))
             elif attachment.is_pdf:
                 cards.append(format_html(
@@ -545,7 +553,10 @@ class OrderAdmin(admin.ModelAdmin):
                 ))
         if not cards:
             return "هیچ تصویر یا مدرکی ثبت نشده است."
-        return format_html('<div class="admin-media-gallery">{}</div>', mark_safe("".join(str(card) for card in cards)))
+        return format_html(
+            '<div class="admin-media-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;max-height:480px;overflow-y:auto;align-items:start">{}</div>',
+            mark_safe("".join(str(card) for card in cards)),
+        )
 
     def get_queryset(self, request):
         return super().get_queryset(request).select_related("customer", "material").prefetch_related("images", "reference_photos", "attachments")
@@ -930,7 +941,7 @@ class Phase10OrderReferencePhotoInline(admin.TabularInline):
         if not obj or not obj.image:
             return "-"
         preview_url = _phase10_reverse("website:order_image_preview", args=["reference", obj.pk])
-        return _phase10_format_html('<a href="{}" target="_blank"><img src="{}" class="admin-order-thumb" alt="{}"></a>', preview_url, preview_url, obj.get_view_type_display())
+        return _phase10_format_html('<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>', preview_url, _order_admin_thumbnail(preview_url, obj.get_view_type_display()))
 
 
 _phase10_order_admin = admin.site._registry.get(Order)
@@ -1131,7 +1142,7 @@ class OrderAttachmentInline(admin.TabularInline):
         preview_url = _support_reverse("website:order_attachment_preview", args=[obj.public_token])
         preview = ""
         if obj.is_image:
-            preview = format_html('<a href="{}" target="_blank"><img src="{}" class="admin-order-thumb" alt="{}"></a>', preview_url, preview_url, obj.original_name)
+            preview = format_html('<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>', preview_url, _order_admin_thumbnail(preview_url, obj.original_name))
         elif obj.is_pdf:
             preview = format_html('<a class="button" href="{}" target="_blank"><i class="ri-file-pdf-2-line"></i> پیش‌نمایش PDF</a>', preview_url)
         return format_html(
