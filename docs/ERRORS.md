@@ -2605,3 +2605,9 @@ New RMA branch broad 189-case test run exposed: (1) old `store.test_phase39.Phas
 **Fix:** render bounded inline thumbnail styles (120x120, responsive max width, contain) and constrain the summary gallery height; preserve secure preview endpoints.
 **Verification:** four focused regressions pass; Django check passes with known warnings; diff hygiene passes. No Host mutation.
 **Prevention:** test each admin inline and summary renderer separately and assert secure route usage alongside visual bounds.
+
+## ERR-2026-12-07-A2S-PR — candidate PR used a non-aligned base
+**Observed:** the first draft PR was based on a later finance/RMA branch and GitHub showed a large unrelated comparison plus `mergeable=false`.
+**Root cause:** the candidate was recreated from the exact Production runtime commit, while the chosen PR base had a different descendant history and overlapping documentation changes.
+**Correction:** rebuild the candidate as one commit directly on the reviewed base tip `4d6a344d04bf073f4a47ac2cc4bc9b6b5c6bd496`, preserving both documentation histories; verify GitHub compare reports one commit, six intended files, `ahead_by=1`, `behind_by=0`, and `mergeable=true`. Close the obsolete PRs unmerged.
+**Prevention:** before opening a PR, verify base/head ancestry and the exact changed-file list against the intended Production baseline; treat initial `mergeable` snapshots as provisional and fetch them again after GitHub recalculates.

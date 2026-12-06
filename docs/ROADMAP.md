@@ -1075,4 +1075,7 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - [x] Reproduced oversized previews with four failing focused regression tests.
 - [x] Bound image previews while preserving private/secure preview routes; capped gallery height.
 - [x] Focused tests 4/4, Django check and `git diff --check` passed.
-- [ ] Commit/push the scoped candidate; guarded Host deploy and Production verification pending quota/backup gate.
+- [x] Commit/push one scoped commit on `codex/phase50-a2s-order-admin-thumbnails-release`; open draft PR #68, one commit/six files, GitHub mergeable.
+- [ ] GitHub CI has no status/workflow run for this SHA; deployment and Production verification remain pending.
+- [ ] Resolve cPanel capacity gate: fresh usage 1,998.25/2,000 MB, deployment-backups 545.81 MB, `.trash` 72.37 MB, MySQL 43.84/43.84 MB. Do not deploy without a fresh verified full rollback.
+- [ ] Permanently remove only the two previously identified old rollback directories after action-time confirmation; otherwise arrange hosting capacity. Recheck quota and exact Host baseline, then guarded deploy and Production smoke.
