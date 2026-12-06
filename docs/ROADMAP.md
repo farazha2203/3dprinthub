@@ -1063,3 +1063,10 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - [x] 42/42 targeted RMA + old checkout + finance recon tests PASS.
 - [ ] Finish broad targeted regression, pin release SHA; full backup + guarded Host Store.0043 migration, verify live unchanged data and public/private pages.
 - [ ] In separate phases: PSP automated refunds, operator dual approval, shipping label reverse logistics, replacement inventory reservations, legal tax credit notes and apportioned affiliate commissions.
+
+## 2026-12-07 Phase50 A2S order admin media thumbnails
+- [x] Isolated candidate from exact verified Production source without staging canonical WIP.
+- [x] Reproduced oversized previews with four failing focused regression tests.
+- [x] Bound image previews while preserving private/secure preview routes; capped gallery height.
+- [x] Focused tests 4/4, Django check and `git diff --check` passed.
+- [ ] Commit/push the scoped candidate; guarded Host deploy and Production verification pending quota/backup gate.
