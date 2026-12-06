@@ -1072,9 +1072,10 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 
 ## 2026-12-07 Phase50 A2S order admin media thumbnails
 - [x] Isolated candidate from exact verified Production source without staging canonical WIP.
+- [x] Align staff file-preview authorization with Admin's `view_order` / `change_order` contract after reproducing 404 for change-only staff; preserve customer ownership enforcement.
 - [x] Reproduced oversized previews with four failing focused regression tests.
 - [x] Bound image previews while preserving private/secure preview routes; capped gallery height.
-- [x] Focused tests 4/4, Django check and `git diff --check` passed.
+- [x] Combined media permission + thumbnail regressions 9/9, Django check and `git diff --check` passed.
 - [x] Commit/push one scoped commit on `codex/phase50-a2s-order-admin-thumbnails-release`; open draft PR #68, one commit/six files, GitHub mergeable.
 - [ ] GitHub CI has no status/workflow run for this SHA; deployment and Production verification remain pending.
 - [ ] Resolve cPanel capacity gate: fresh usage 1,998.25/2,000 MB, deployment-backups 545.81 MB, `.trash` 72.37 MB, MySQL 43.84/43.84 MB. Do not deploy without a fresh verified full rollback.

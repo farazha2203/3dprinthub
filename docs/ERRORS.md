@@ -2611,3 +2611,9 @@ New RMA branch broad 189-case test run exposed: (1) old `store.test_phase39.Phas
 **Root cause:** the candidate was recreated from the exact Production runtime commit, while the chosen PR base had a different descendant history and overlapping documentation changes.
 **Correction:** rebuild the candidate as one commit directly on the reviewed base tip `4d6a344d04bf073f4a47ac2cc4bc9b6b5c6bd496`, preserving both documentation histories; verify GitHub compare reports one commit, six intended files, `ahead_by=1`, `behind_by=0`, and `mergeable=true`. Close the obsolete PRs unmerged.
 **Prevention:** before opening a PR, verify base/head ancestry and the exact changed-file list against the intended Production baseline; treat initial `mergeable` snapshots as provisional and fetch them again after GitHub recalculates.
+
+## ERR-2026-12-07-A2S-FILES — staff could edit an order but could not preview its uploads
+**Observed:** order image preview returned HTTP 404 for a staff account that could open/change the order in Django Admin; the existing regression covered only a superuser and did not reveal the role-specific failure.
+**Root cause:** `_can_access_order_file` required `website.view_order` for every staff user, while Django Admin permits access through `website.change_order` as well. The UI therefore rendered protected image/file URLs that the same operator was not authorized to fetch.
+**Correction:** allow staff with either `view_order` or `change_order` to use the order's protected image/attachment endpoints; keep customer ownership and non-staff checks unchanged. The new change-only staff test failed first with 404, then passed after the permission contract was aligned. Combined order-media and thumbnail regressions pass 9/9.
+**Prevention:** test each protected admin media path using least-privilege staff permissions, not only superuser fixtures; keep admin UI permission and preview endpoint authorization contracts aligned.

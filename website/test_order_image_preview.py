@@ -5,6 +5,7 @@ from PIL import Image
 
 from django.contrib import admin
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import models
 from django.test import RequestFactory, TestCase, override_settings
@@ -95,6 +96,28 @@ class OrderImagePreviewTests(TestCase):
         response = self.client.get(self._url("reference", self.reference_photo.pk))
 
         self.assertEqual(response.status_code, 404)
+
+    def test_staff_with_order_change_permission_can_preview_order_media(self):
+        editor = get_user_model().objects.create_user(
+            username="order-editor",
+            password="test-password",
+            is_staff=True,
+        )
+        change_order = Permission.objects.get(
+            content_type__app_label="website",
+            codename="change_order",
+        )
+        editor.user_permissions.add(change_order)
+        self.assertTrue(editor.has_perm("website.change_order"))
+        self.assertFalse(editor.has_perm("website.view_order"))
+
+        self.client.force_login(editor)
+        response = self.client.get(self._url("reference", self.reference_photo.pk))
+
+        try:
+            self.assertEqual(response.status_code, 200)
+        finally:
+            response.close()
 
     def test_admin_gallery_uses_protected_preview_routes_not_public_media_urls(self):
         gallery = str(admin.site._registry[Order].media_gallery(self.order))
