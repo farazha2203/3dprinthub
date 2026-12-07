@@ -1106,3 +1106,12 @@ Status: LOCAL_TESTED; GitHub PR #70 remains draft and Production is unchanged. B
 
 ### Phase50.A2U Order journey - 2026-12-07
 Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Order #1's admin page visibly renders the seven-stage wizard (2 complete, 1 current, 4 pending); migration 0029 is applied, migration plan empty, Passenger restarted, and rollback package retained with verified checksums. Next: verify customer-side timeline/actions. Additional-payment journey actions stay blocked until ledger allocation exists.
+
+
+## 2026-12-07 — Phase50.A2U delivery record reconciliation
+- [x] Reproduce the live mismatch: Order #1 has a delivered ServiceOrderDelivery record but wizard stages 3–7 remained open.
+- [x] Add delivery-aware runtime mapping and an idempotent audited data migration for delivered, non-cancelled orders.
+- [x] Preserve cancellation precedence and quote/payment/Order data; use the authoritative delivered timestamp only for the final stage.
+- [x] 43/43 focused/relevant website tests; runner safety contract, Python compile, Django checks, migration drift and Bash syntax PASS.
+- [ ] Merge the isolated correction to the A2U release branch and deploy migration 0030 from exact Host baseline `c65aef33a2903c6f555a5a00cbe8684fc9130ce5` with fresh checksummed rollback.
+- [ ] Verify Order #1 admin stage states/timestamp live; then separately verify customer-facing progress.

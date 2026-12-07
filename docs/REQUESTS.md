@@ -1161,3 +1161,7 @@ The seven-stage admin/customer order journey is implemented and locally tested. 
 
 ## Phase50.A2U - Admin delivery wizard
 Owner request: show the order delivery process as a numbered, editable wizard with complete/current/remaining states. Status: `PRODUCTION_VERIFIED` for admin Order #1 at SHA `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`; seven steps appear live, with two completed, step three current, and four remaining. Customer-facing timeline verification remains the next task. Additional-payment actions stay blocked until ledger-backed allocation exists.
+
+
+## 2026-12-07 — Correct delivered Order #1 wizard progress
+The Owner reported that `/admin/website/order/1/change/` did not show the completed and remaining stages as expected. Live inspection confirmed the wizard existed but disagreed with the authoritative delivery record. Reconcile delivered orders so admin and customer timelines show all stages complete, with an audit trail and the actual delivery timestamp. No order, quote, payment, customer, or media data may be modified. Status: Local-tested; GitHub/Production release and UI verification pending.

@@ -1802,3 +1802,12 @@ The seven-stage order journey implementation is locally tested (42/42 website te
 - Verification: website/focused journey tests 42/42 PASS (local), deploy runner contract PASS, Django check PASS with existing CKEditor4 and in-memory realtime warnings, live admin page verified after reload.
 - Known limitation: extra-payment journey actions remain disabled pending ledger-backed allocation. Customer order timeline was not separately browser-verified in this release step.
 - Exact next task: separately verify the customer-owned order timeline/actions without changing payment, address, or delivery data.
+
+
+## 2026-12-07 — Phase50.A2U delivered-order progress correction (IN_PROGRESS)
+- Live read-only audit at Host SHA `c65aef33a2903c6f555a5a00cbe8684fc9130ce5` confirmed Order #1 is `paid` with authoritative `ServiceOrderDelivery.status=delivered` at `2026-11-14 18:17:01.772537+00:00`, while journey stages 3–7 were incorrectly in progress/pending.
+- Root cause: initial conservative legacy mapping only considered accepted Quote / `Order.status=done`; it ignored the separate service-delivery record.
+- Local fix: delivered records map to all seven completed stages; migration `website.0030_reconcile_delivered_order_journey` reconciles all non-cancelled delivered orders, records an audit event, and sets the final timestamp only from `delivered_at`. No fabricated timestamps or payment/order mutations.
+- Verification: 43/43 website + journey tests, focused deployment-runner contract, Python compile, Bash syntax, Django checks, migration drift and `git diff --check` pass. Existing Google OAuth, CKEditor4 and realtime warnings remain.
+- Production is still at `c65aef...`; correction deploy is pending GitHub release and guarded Host runner. The existing current rollback `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-182416-phase50-a2u-order-journey` checksum and archive checks pass. cPanel StatsBar is stale at 2020/2000 MB; a post-cleanup 64 MiB allocated+fsynced+removed probe passed.
+- Exact next task: publish the scoped 0030 correction, run `scripts/host/phase50_a2u_delivery_reconcile_deploy.sh`, then verify Order #1’s admin wizard shows all seven complete and step 7 timestamp equals the delivery record.

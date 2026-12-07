@@ -491,3 +491,6 @@ Status: `LOCAL_TESTED`; Production unchanged. Seven numbered stages, admin progr
 
 ### Phase50.A.2U final QA update
 Combined website and order-journey tests: 40/40 PASS (36 existing + 4 focused), including ownership-gated customer response and extra-payment activation/removal. Migration reversal drops the new journey tables; production rollback must use the verified MySQL backup or preserve rows before reversing. Production is not deployed.
+
+## 2026-12-07 — اصلاح تطبیق تحویل قطعی با ویزارد سفارش
+در بررسی زندهٔ سفارش #۱ مشخص شد رکورد `ServiceOrderDelivery=delivered` وجود دارد اما ویزارد مراحل ۳ تا ۷ را باز نشان می‌دهد. علت، نادیده‌گرفتن مدل مستقل تحویل در نگاشت وضعیت قدیمی بود. اصلاح Local با migration داده‌ای idempotent شمارهٔ `website.0030_reconcile_delivered_order_journey` آماده و ۴۳ تست مرتبط پاس شده است. انتشار و بررسی زنده هنوز در انتظار است؛ order/quote/payment تغییر داده نمی‌شود.
