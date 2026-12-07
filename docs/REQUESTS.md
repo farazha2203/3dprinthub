@@ -1165,3 +1165,5 @@ Owner request: show the order delivery process as a numbered, editable wizard wi
 
 ## 2026-12-07 — Correct delivered Order #1 wizard progress
 The Owner reported that `/admin/website/order/1/change/` did not show the completed and remaining stages as expected. Live inspection confirmed the wizard existed but disagreed with the authoritative delivery record. Reconcile delivered orders so admin and customer timelines show all stages complete, with an audit trail and the actual delivery timestamp. No order, quote, payment, customer, or media data may be modified. Status: Local-tested; GitHub/Production release and UI verification pending.
+
+**Closeout 2026-12-07:** GitHub correction merged and deployed at `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; migration 0030 applied with verified rollback. The live Admin order page now shows all seven stages completed and was reloaded/verified in the browser. No payment, quote, customer or media changes. Customer-facing timeline still needs separate read-only verification.
