@@ -341,3 +341,7 @@ Guarded release PASS on exact Host SHA `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a
 - The dedicated gateway health check passes. The one-minute cron entry exists, but its log last advanced on 2026-11-29. Candidate source closes fd 3 in each detached child; actual recovery is pending GitHub-first release and a fresh cron-log observation.
 - Last cPanel quota read after the two owner-requested old-backup removals: 1,934.36/2,000 MB used. A full source archive estimate is 17.1 MB and recent full MySQL dumps are about 4.1 MB; check current quota/headroom immediately before creating a rollback. Never skip `.env`, source, or full database backup verification to fit quota.
 - Keep the newer verified rollback `20261110-144004-store-variant-rma`; do not clear `.trash` or delete additional backups as part of this phase.
+
+
+## 2026-12-07 — Fresh quota evidence for A2U delivery correction
+cPanel `StatsBar get_stats display=diskusage` now reports 1948/2000 MB (~52 MB headroom); the earlier 2020 MB reading was stale after cleanup. Keep the existing current rollback. The delivery-reconciliation runner performs a fresh 48 MiB allocate+fsync+remove probe after Git fetch, then requires the new source/env/MySQL rollback package to remain below 28 MiB with verified checksums. If either gate fails, stop before promotion/migration; do not delete the current rollback or active media/data to force the deploy.

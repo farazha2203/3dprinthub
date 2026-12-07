@@ -1811,3 +1811,7 @@ The seven-stage order journey implementation is locally tested (42/42 website te
 - Verification: 43/43 website + journey tests, focused deployment-runner contract, Python compile, Bash syntax, Django checks, migration drift and `git diff --check` pass. Existing Google OAuth, CKEditor4 and realtime warnings remain.
 - Production is still at `c65aef...`; correction deploy is pending GitHub release and guarded Host runner. The existing current rollback `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-182416-phase50-a2u-order-journey` checksum and archive checks pass. cPanel StatsBar is stale at 2020/2000 MB; a post-cleanup 64 MiB allocated+fsynced+removed probe passed.
 - Exact next task: publish the scoped 0030 correction, run `scripts/host/phase50_a2u_delivery_reconcile_deploy.sh`, then verify Order #1’s admin wizard shows all seven complete and step 7 timestamp equals the delivery record.
+
+
+### Quota gate refresh — 2026-12-07
+cPanel StatsBar refreshed after cleanup and now reports 1948/2000 MB (about 52 MB remaining), replacing the earlier stale 2020 MB count. The 64 MiB canary used before refresh is historical evidence only. Deployment runner is narrowed to a fresh 48 MiB allocate+fsync probe after Git fetch, followed by a checksummed rollback capped at 28 MiB. Production still remains at `c65aef...`; no migration has run.
