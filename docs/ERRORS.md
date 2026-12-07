@@ -2653,5 +2653,5 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Symptom:** Live admin Order #1 showed stages 1–2 complete, stage 3 current and stages 4–7 pending, although the separate service delivery record was `delivered`.
 **Root cause:** `legacy_completed_count` only consulted accepted quote / coarse order status and did not read `ServiceOrderDelivery.status`.
 **Fix:** Treat an authoritative `delivered` record as completion of the seven-stage path unless the order is cancelled. Add idempotent migration 0030 to reconcile existing delivered rows and append an audit event; take the final stage timestamp from `delivered_at` only.
-**Verification:** Live read-only DB evidence on Host `c65aef...`; Local 43/43 website regressions and runner contract pass. Host migration/deploy and live UI verification remain pending.
+**Verification:** Live read-only DB evidence on Host `c65aef...`; Local 43/43 website regressions and runner contract pass. Deployed on runtime `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; migration 0030, verified backup and Passenger restart passed. Authenticated live Admin page now shows all seven steps complete. Customer-side visual verification is still pending.
 **Prevention:** Include separate fulfillment/delivery records when mapping legacy workflow state; never infer operational completion from `Order.status` alone.

@@ -1815,3 +1815,11 @@ The seven-stage order journey implementation is locally tested (42/42 website te
 
 ### Quota gate refresh — 2026-12-07
 cPanel StatsBar refreshed after cleanup and now reports 1948/2000 MB (about 52 MB remaining), replacing the earlier stale 2020 MB count. The 64 MiB canary used before refresh is historical evidence only. Deployment runner is narrowed to a fresh 48 MiB allocate+fsync probe after Git fetch, followed by a checksummed rollback capped at 28 MiB. Production still remains at `c65aef...`; no migration has run.
+
+
+## 2026-12-07 — Phase50.A2U delivered-order wizard correction / PRODUCTION_VERIFIED
+Production runtime is `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15` from GitHub release `release/phase50-a2u-order-journey-base-20261207`; migration `website.0030_reconcile_delivered_order_journey` is applied. Order #1’s authoritative delivered record (`2026-11-14 18:17:01.772537+00:00`) now renders all seven journey stages as completed in the authenticated live admin change page after reload. The admin wizard is present inline with its edit/progression link. No order, quote, payment, address, customer or media data was changed by the reconciliation beyond the journey stage/audit records.
+
+Evidence: 43 relevant website tests passed; deploy-runner safety contract, Python compile, Django checks, migration drift, Bash syntax and diff hygiene passed. Existing optional Google OAuth, CKEditor4, in-memory realtime and Host MySQL conditional-unique warnings remain. Guarded GitHub-first deployment passed its 48 MiB fresh quota probe, source/environment/full-MySQL checksummed rollback and gzip integrity checks, exact MySQL identity/migration plan, ff-only promotion and Passenger restart. Rollback: `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-185959-phase50-a2u-delivery-reconcile` (total 21,290,128 bytes, within 28 MiB cap).
+
+Current Host runtime SHA was verified by the successful deploy runner; live browser verified the Admin form and all seven states. Customer-facing wizard visibility has not yet been verified. Extra-payment actions remain blocked pending ledger-backed allocation. Exact next work: separate customer-owned Order #1 timeline review without submitting forms or changing customer/order data; then continue only the next owner-authorized phase.

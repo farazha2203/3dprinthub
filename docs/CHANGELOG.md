@@ -1419,3 +1419,9 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Fixed journey stage mapping to honor the service-order delivery record.
 - Added idempotent Website migration 0030 to mark historical delivered/non-cancelled journeys complete with an audit event and authoritative final timestamp.
 - No order or payment state is changed.
+
+### Production verification — 2026-12-07
+- Runtime SHA `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; migration 0030 applied.
+- Authenticated live Admin page now shows all seven Order #1 stages completed. Final stage timestamp agrees with the delivered record (`2026-11-14 18:17:01.772537+00:00`).
+- Guarded deployment backup, checksums/gzip, exact MySQL migration plan, ff-only promotion and Passenger restart passed. Rollback retained at `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-185959-phase50-a2u-delivery-reconcile`.
+- Customer-side timeline remains a separate read-only verification task; no payment/order/customer data was changed.
