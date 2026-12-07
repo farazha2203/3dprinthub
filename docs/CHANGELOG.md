@@ -1,3 +1,9 @@
+## 2026-12-07 — Phase50 A2S Order #1 admin media (Production-verified)
+- Staff authorized to change an order can now load its protected image previews.
+- Order admin thumbnails are bounded; the summary gallery scrolls within a 480px maximum height.
+- Local media tests 9/9 and Production protected-image probe 4/4 passed; migrations were not needed and no order/media data changed.
+- Deployed runtime SHA `a547a2b3107ad7a8e518cc61b11bdf7cc004fbb4`; rollback: `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-094529-phase50-a2s-order-media-thumbnail`.
+
 ## 2026-10-13 — Phase50.A2Z public contact links (Production-verified)
 - Added configured WhatsApp/Instagram links to desktop and mobile navigation, the Home contact section, and a reusable footer shared by Home, Store, customer account, auth, order-detail, and password-reset pages.
 - Formatted local/international WhatsApp numbers for `wa.me` without hard-coded contact data.
