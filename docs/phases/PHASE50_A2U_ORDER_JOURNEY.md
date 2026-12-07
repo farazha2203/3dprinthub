@@ -45,3 +45,10 @@ Migration adds only the two journey tables and seeds stage/event rows for existi
 5. Verify admin order #1 and customer-owned order journey at the live site; then update status to DEPLOYED/PRODUCTION_VERIFIED with receipts.
 
 **Remaining work:** GitHub delivery and gated Production deployment/verification.
+
+## Production deployment and verification - 2026-12-07
+Status: `PRODUCTION_VERIFIED` (admin wizard scope). GitHub PR #70 feature and PR #72 runner correction are merged; final Production SHA is `c65aef33a2903c6f555a5a00cbe8684fc9130ce5` on the preserved A2U release branch. The deploy fast-forwarded from `fdddc874f8654598f302746f03a8d552c27fdf9b`; the only changed file in the final correction was the runner drift-check invocation.
+
+Migration `website.0029_phase50_a2u_order_journey` was applied during the first attempt. Its post-migration drift gate then exposed the runner bug before restart. The correction was merged through GitHub; the verified source/env/MySQL rollback package was reused and preserved. Checksums and archive integrity passed. The corrected deploy confirmed migration 0029 already applied, migration plan empty, no makemigrations drift, seven valid stages for order #1, Django checks passing with existing warnings, and Passenger restart complete.
+
+Live admin verification: after reload, `/admin/website/order/1/change/` shows the wizard inline above order details. Visible status: stages 1-2 complete, stage 3 current, stages 4-7 pending, plus the admin edit/progress link. Customer-side wizard remains to be verified separately. Additional-payment actions remain disabled pending ledger-backed allocation.
