@@ -1413,3 +1413,9 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Applied migration 0029; verified no pending/drift migrations and seven stages for order #1.
 - Admin order change form now visibly shows completed/current/remaining stages and a link to edit/progress them. Passenger restarted; rollback artifacts preserved and checksummed.
 - Customer-facing journey still requires separate live browser verification. Extra payment requests remain guarded by ledger allocation.
+
+
+## 2026-12-07 — Phase50.A2U delivery reconciliation
+- Fixed journey stage mapping to honor the service-order delivery record.
+- Added idempotent Website migration 0030 to mark historical delivered/non-cancelled journeys complete with an audit event and authoritative final timestamp.
+- No order or payment state is changed.

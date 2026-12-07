@@ -2,7 +2,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
-from .models import Order, OrderJourneyEvent, OrderJourneyStep
+from .models import Order, OrderJourneyEvent, OrderJourneyStep, ServiceOrderDelivery
 
 
 DEFAULT_STEPS = [
@@ -33,7 +33,14 @@ def seed_order_journey(order, *, actor=None):
         return list(order.journey_steps.all())
     # The legacy order status is too coarse to prove operational history.
     quote = getattr(order, "quote", None)
-    completed_count = legacy_completed_count(order, quote_status=quote.status if quote else None)
+    try:
+        delivery = order.service_delivery
+    except ServiceOrderDelivery.DoesNotExist:
+        delivery = None
+    delivery_status = delivery.status if delivery else None
+    completed_count = legacy_completed_count(
+        order, quote_status=quote.status if quote else None, delivery_status=delivery_status
+    )
     steps = []
     for index, (title, description, action) in enumerate(DEFAULT_STEPS, start=1):
         if order.status == "cancelled":
@@ -47,16 +54,21 @@ def seed_order_journey(order, *, actor=None):
         steps.append(OrderJourneyStep(
             order=order, number=index, title=title,
             public_description=description, action_type=action, status=status,
+            completed_at=(
+                delivery.delivered_at
+                if delivery_status == "delivered" and delivery and index == len(DEFAULT_STEPS)
+                else None
+            ),
         ))
     OrderJourneyStep.objects.bulk_create(steps)
     record_event(order, None, actor, "created", "مسیر پیگیری سفارش ایجاد شد.")
     return list(order.journey_steps.all())
 
 
-def legacy_completed_count(order, *, quote_status=None):
+def legacy_completed_count(order, *, quote_status=None, delivery_status=None):
     if order.status == "cancelled":
         return 0
-    if order.status == "done":
+    if delivery_status == "delivered" or order.status == "done":
         return len(DEFAULT_STEPS)
     if quote_status == "accepted":
         return 2

@@ -52,3 +52,17 @@ Status: `PRODUCTION_VERIFIED` (admin wizard scope). GitHub PR #70 feature and PR
 Migration `website.0029_phase50_a2u_order_journey` was applied during the first attempt. Its post-migration drift gate then exposed the runner bug before restart. The correction was merged through GitHub; the verified source/env/MySQL rollback package was reused and preserved. Checksums and archive integrity passed. The corrected deploy confirmed migration 0029 already applied, migration plan empty, no makemigrations drift, seven valid stages for order #1, Django checks passing with existing warnings, and Passenger restart complete.
 
 Live admin verification: after reload, `/admin/website/order/1/change/` shows the wizard inline above order details. Visible status: stages 1-2 complete, stage 3 current, stages 4-7 pending, plus the admin edit/progress link. Customer-side wizard remains to be verified separately. Additional-payment actions remain disabled pending ledger-backed allocation.
+
+
+## Follow-up — delivered-order state reconciliation (2026-12-07)
+**Status:** `LOCAL_TESTED`; correction is not yet deployed.
+
+Live Production evidence at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5` showed Order #1 is paid and has an authoritative `ServiceOrderDelivery.status=delivered` timestamp, while the journey showed stages 1–2 complete, stage 3 current and stages 4–7 pending. The admin wizard was present; its persisted legacy progress was stale.
+
+The runtime mapper now treats a delivered record as completion of all seven stages, with cancellation taking precedence. Migration `website.0030_reconcile_delivered_order_journey` reconciles delivered, non-cancelled records, appends an audit event, and copies only the real delivery timestamp to stage 7. It is idempotent; no quote/payment/order status or invented historical timestamps are written.
+
+Local evidence: 43/43 relevant tests, deploy-runner safety contract, Python compile, Django system checks, no migration drift, Bash syntax and diff hygiene PASS. Existing warnings: empty optional Google OAuth, CKEditor4, and in-memory realtime channel layer.
+
+The cPanel StatsBar read remains cached at 2020/2000 MB after the Owner-authorized cleanup of three old backup directories in `.trash`; the current verified rollback was preserved and a fresh 64 MiB allocated+fsynced+removed probe passed. Recheck that probe after Git fetch and before backups in the guarded runner.
+
+Next: merge scoped code/migration/docs, deploy from exact Host baseline with checksum-verified fresh rollback, confirm migration 0030 and all seven Order #1 stages plus timestamp in the authenticated admin page. Customer-side visual verification is separate.

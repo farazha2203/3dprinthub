@@ -2,8 +2,12 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
+from store.models import ShippingMethod
 
-from .models import CustomerProfile, Order, OrderJourneyEvent, OrderJourneyStep, Quote
+from .models import (
+    CustomerProfile, Order, OrderJourneyEvent, OrderJourneyStep, Quote, ServiceOrderDelivery,
+)
 from .order_journey import legacy_completed_count, request_customer_action
 from .tests import WebsiteTestHelpers
 
@@ -55,6 +59,42 @@ class OrderJourneyPresentationTests(TestCase, WebsiteTestHelpers):
         self.assertEqual(steps, ["completed", "completed", "in_progress", "pending", "pending", "pending", "pending"])
         self.assertEqual(OrderJourneyEvent.objects.filter(order=self.order).count(), 1)
         self.order.status = old_status
+
+    def test_delivered_legacy_order_reconciles_all_steps_and_appends_audit_event(self):
+        delivery_time = timezone.now()
+        pickup, _ = ShippingMethod.objects.update_or_create(
+            code="pickup", defaults={"title": "Customer pickup", "is_active": True}
+        )
+        ServiceOrderDelivery.objects.bulk_create([ServiceOrderDelivery(
+            order_id=self.order.pk, shipping_method_id=pickup.pk,
+            status="delivered", delivered_at=delivery_time,
+        )])
+
+        from importlib import import_module
+        from django.db import connection
+        from django.db.migrations.executor import MigrationExecutor
+        migration = import_module("website.migrations.0030_reconcile_delivered_order_journey")
+        executor = MigrationExecutor(connection)
+        historical_apps = executor.loader.project_state([
+            ("website", "0030_reconcile_delivered_order_journey")
+        ]).apps
+        schema_editor = type("SchemaEditor", (), {"connection": connection})()
+        migration.reconcile_delivered_journeys(historical_apps, schema_editor)
+
+        statuses = list(self.order.journey_steps.order_by("number").values_list("status", flat=True))
+        self.assertEqual(statuses, ["completed"] * 7)
+        self.assertEqual(
+            self.order.journey_steps.get(number=7).completed_at,
+            delivery_time,
+        )
+        event = OrderJourneyEvent.objects.filter(order=self.order).latest("created_at", "id")
+        self.assertEqual(event.event_type, "edited")
+        self.assertEqual(event.metadata["source"], "service_order_delivery")
+        self.assertIn("historical delivery", event.internal_message.lower())
+        event_count = OrderJourneyEvent.objects.filter(order=self.order).count()
+
+        migration.reconcile_delivered_journeys(historical_apps, schema_editor)
+        self.assertEqual(OrderJourneyEvent.objects.filter(order=self.order).count(), event_count)
 
     def test_admin_order_change_page_renders_journey_progress_without_replacing_order_form(self):
         admin = User.objects.create_superuser(
@@ -118,6 +158,11 @@ class OrderJourneyPaymentTests(TestCase, WebsiteTestHelpers):
         self.assertEqual(legacy_completed_count(self.order, quote_status="accepted"), 7)
         self.order.status = "cancelled"
         self.assertEqual(legacy_completed_count(self.order, quote_status="accepted"), 0)
+        self.order.status = "paid"
+        self.assertEqual(
+            legacy_completed_count(self.order, quote_status="accepted", delivery_status="delivered"),
+            7,
+        )
 
 
     def test_only_order_owner_can_submit_the_active_customer_response(self):
