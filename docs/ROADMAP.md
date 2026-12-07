@@ -1,3 +1,10 @@
+## 2026-12-07 — A2S order-admin media delivery
+- [x] Merge the bounded order-admin permission and thumbnail change to GitHub at `a547a2b3107ad7a8e518cc61b11bdf7cc004fbb4` and deploy through the dedicated 3DPrintHub route.
+- [x] Verify full rollback backup and checksums, correct MySQL identity, empty migration plan, and unchanged Order #1 media inventory (4 reference photos + 1 attachment).
+- [x] Verify protected image responses for change-only staff (4/4), admin gallery rendering, final exact Host SHA and clean worktree.
+- [x] Repair the inherited watchdog lock holder using the deployed bootstrap; scheduled cron advanced the log on the next minute, bridge lock is available, and tunnel remained healthy.
+- [ ] Owner visual confirmation of Order #1 admin gallery and attachment remains pending because the browser reached the login form without an authenticated admin session.
+
 ## 2026-10-13 — Phase50.A2Z public social contact
 - [x] Isolate the contact/footer change on the current GitHub A2W Release lineage; preserve canonical dirty WIP.
 - [x] Read WhatsApp from SiteSetting; prefer configured Instagram setting/SEO `same_as`, with fallback to the already owner-verified Organization-schema profile; normalize local/international WhatsApp formats.
