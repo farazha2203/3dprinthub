@@ -1098,3 +1098,8 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - Final local verification passed: 41 website/focused journey tests, migration drift check, Django system check, compile and diff hygiene.
 - Production gap confirmed: baseline Host revision `a547a2b3107ad7a8e518cc61b11bdf7cc004fbb4` has no journey code and is migrated only through 0028.
 - Next: scoped review -> commit/push -> fresh Host quota/backup/rollback gate -> exact GitHub deploy -> migration 0029 -> admin/customer verification. Production remains unchanged until those gates pass.
+
+
+## Phase50.A2U order journey release gate
+
+Status: LOCAL_TESTED; GitHub PR #70 remains draft and Production is unchanged. Before deploy, merge only against the preserved a547a Production baseline, refresh cPanel free-space evidence (currently 65.64 MB), and create a fresh checksum-verified source, environment, and MySQL backup. Verify migration 0029 and the seven seeded stages for order #1, then verify the admin wizard page live.

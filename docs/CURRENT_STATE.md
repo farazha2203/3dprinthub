@@ -1787,3 +1787,8 @@ Canonical `D:\projects\3DPrintHub` dirty WIP remains untouched. Active isolated 
 - Final local verification after corrections: website plus focused journey suites 41/41 PASS, migration drift check reports no changes, Django check PASS with known Google OAuth/CKEditor4 warnings, `git diff --check` PASS.
 - No Host write, backup, migration, commit or deployment has been performed. Remaining work: finish diff review, commit/push this exact branch, then satisfy Host tunnel, fresh backup/quota and rollback gates before any deployment; Production verification remains required.
 - Exact next task: complete scoped source/doc audit and GitHub-first delivery; recheck Host rollback quota before considering deployment.
+
+
+## Phase50.A2U deployment checkpoint (2026-12-07)
+
+The seven-stage order journey implementation is locally tested (42/42 website tests). A dedicated Host runner now verifies the exact Production baseline, GitHub target lineage, allowlisted file delta, fresh cPanel headroom, source/env/MySQL backup checksums, and the sole pending migration. Production remains unchanged; do not run the runner until the PR is merged and a fresh cPanel quota value is supplied. The previous A2S backup is not a rollback for current source/DB because its source archive is from 0ae8d while current Host is a547a.

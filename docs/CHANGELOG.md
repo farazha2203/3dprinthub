@@ -1402,3 +1402,8 @@ The immutable original quote snapshot is preserved. An active admin-requested ex
 A prior draft incorrectly stated that journey payment requests altered the payable total. That behavior was removed before release: the wizard blocks extra-payment requests until a ledger-backed allocation is implemented. No accepted quote or historic payment capacity can be changed through journey steps. Final combined website/order-journey suite: 41/41 PASS; Production remains unchanged.
 ### Phase50.A.2U final correction (supersedes earlier draft notes)
 Journey payment requests do not change the payable total; they are blocked until a ledger-backed allocation exists. Quote snapshots and historic payment capacity remain unchanged. Final combined website/order-journey suite: 42/42 PASS, including migration seeding. Production remains unchanged.
+
+
+## 2026-12-07 — Phase50.A2U guarded order-journey deployment
+
+Added a source-controlled Host deployment runner with exact baseline/target guards, cPanel quota threshold, strict target allowlist, verified rollback artifacts, and an exact migration-plan check. Runner contract test and 42 website tests pass. No Production migration or source change has run.

@@ -2638,3 +2638,8 @@ New RMA branch broad 189-case test run exposed: (1) old `store.test_phase39.Phas
 **Verification:** Django check, migration drift check, compileall, 41 website/focused journey tests and `git diff --check` passed. No Host mutation; awaiting GitHub delivery and gated deployment.
 
 **Prevention:** Verify the exact deployed SHA and migration ledger before inferring that a feature is live from a local checkout or previous chat work.
+
+
+## 2026-12-07 — Stale GitHub release ref vs live Production lineage
+
+Symptom: a PR targeting release/phase50-a2j-hero-20260915 showed 118 commits and 251 files. Root cause: that GitHub ref was 117 commits behind the verified Host HEAD a547a2b. Fix: preserve the exact live Host SHA as release/phase50-a2u-order-journey-base-20261207 and target the PR there; verify compare reports one app commit and only intended files. Prevention: compare Host SHA to target branch ancestry before opening or merging any deploy PR.

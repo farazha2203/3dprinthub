@@ -1153,3 +1153,8 @@ Acceptance:
 - سفارش‌های موجود در زمان migration محافظه‌کارانه مرحله‌بندی شوند (پیش‌فاکتور پذیرفته‌شده فقط تأیید قیمت را ثابت می‌کند؛ فقط وضعیت صریح done همه مراحل را می‌بندد)؛ رویدادهای مسیر append-only باشند.
 - مالی/پرداخت، فایل‌های خصوصی و سفارش مشتری دیگر از این مسیر افشا یا دستکاری نشوند.
 - Production acceptance پس از انتشار فقط با SHA دقیق و بازبینی واقعی سفارش ادمین/مشتری انجام می‌شود.
+
+
+## 2026-12-07 — Order #1 delivery wizard release
+
+The seven-stage admin/customer order journey is implemented and locally tested. Release is pending PR #70 and Host migration 0029. Extra-payment collection remains disabled until ledger-backed allocation is implemented. Production remains unchanged.
