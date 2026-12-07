@@ -1792,3 +1792,13 @@ Canonical `D:\projects\3DPrintHub` dirty WIP remains untouched. Active isolated 
 ## Phase50.A2U deployment checkpoint (2026-12-07)
 
 The seven-stage order journey implementation is locally tested (42/42 website tests). A dedicated Host runner now verifies the exact Production baseline, GitHub target lineage, allowlisted file delta, fresh cPanel headroom, source/env/MySQL backup checksums, and the sole pending migration. Production remains unchanged; do not run the runner until the PR is merged and a fresh cPanel quota value is supplied. The previous A2S backup is not a rollback for current source/DB because its source archive is from 0ae8d while current Host is a547a.
+
+## Phase50.A2U order journey - Production verification (2026-12-07)
+- Status: `PRODUCTION_VERIFIED` for the admin order wizard rollout. GitHub Production branch `release/phase50-a2u-order-journey-base-20261207`, deployed SHA `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`.
+- Production Host: `nphost4.parsblog.com`, account `sfkilvrs`, application `/home/sfkilvrs/3dprinthub`; deployment used the dedicated 3DPrintHub project route.
+- Rollback package preserved at `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-182416-phase50-a2u-order-journey`; source, environment and MySQL checksums plus gzip/archive integrity verified.
+- MySQL migration `website.0029_phase50_a2u_order_journey` is applied; post-deploy migration plan is empty and `makemigrations --check --dry-run` reports no changes. Order #1 has seven ordered journey stages.
+- Passenger restart completed. Live `/admin/website/order/1/change/` visibly shows the wizard: stages 1-2 completed, stage 3 current, stages 4-7 remaining, with the admin edit/progress link.
+- Verification: website/focused journey tests 42/42 PASS (local), deploy runner contract PASS, Django check PASS with existing CKEditor4 and in-memory realtime warnings, live admin page verified after reload.
+- Known limitation: extra-payment journey actions remain disabled pending ledger-backed allocation. Customer order timeline was not separately browser-verified in this release step.
+- Exact next task: separately verify the customer-owned order timeline/actions without changing payment, address, or delivery data.

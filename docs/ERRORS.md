@@ -2643,3 +2643,7 @@ New RMA branch broad 189-case test run exposed: (1) old `store.test_phase39.Phas
 ## 2026-12-07 — Stale GitHub release ref vs live Production lineage
 
 Symptom: a PR targeting release/phase50-a2j-hero-20260915 showed 118 commits and 251 files. Root cause: that GitHub ref was 117 commits behind the verified Host HEAD a547a2b. Fix: preserve the exact live Host SHA as release/phase50-a2u-order-journey-base-20261207 and target the PR there; verify compare reports one app commit and only intended files. Prevention: compare Host SHA to target branch ancestry before opening or merging any deploy PR.
+
+## 2026-12-07 - Phase50.A2U deploy runner drift-check invocation
+
+Symptom: first guarded deploy exited 1 after code fast-forward and migration 0029 succeeded, before Passenger restart. Root cause: runner called `python makemigrations` instead of `python manage.py makemigrations`; Python treated `makemigrations` as a file path. The exact deployed DB then showed migration 0029 applied, no drift, and seven stages for order #1. Fix: one-line runner correction merged as `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`; verified the existing full rollback package checksums, fast-forwarded only the corrected runner, confirmed migration plan empty and no schema drift, then restarted Passenger. Prevention: deployment-runner contract test and live output must assert the manage.py invocation; on partial deploy, inspect source, DB ledger, worktree and backup before retrying; never blindly rerun baseline-bound scripts.

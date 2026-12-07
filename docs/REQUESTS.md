@@ -1158,3 +1158,6 @@ Acceptance:
 ## 2026-12-07 — Order #1 delivery wizard release
 
 The seven-stage admin/customer order journey is implemented and locally tested. Release is pending PR #70 and Host migration 0029. Extra-payment collection remains disabled until ledger-backed allocation is implemented. Production remains unchanged.
+
+## Phase50.A2U - Admin delivery wizard
+Owner request: show the order delivery process as a numbered, editable wizard with complete/current/remaining states. Status: `PRODUCTION_VERIFIED` for admin Order #1 at SHA `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`; seven steps appear live, with two completed, step three current, and four remaining. Customer-facing timeline verification remains the next task. Additional-payment actions stay blocked until ledger-backed allocation exists.

@@ -1407,3 +1407,9 @@ Journey payment requests do not change the payable total; they are blocked until
 ## 2026-12-07 — Phase50.A2U guarded order-journey deployment
 
 Added a source-controlled Host deployment runner with exact baseline/target guards, cPanel quota threshold, strict target allowlist, verified rollback artifacts, and an exact migration-plan check. Runner contract test and 42 website tests pass. No Production migration or source change has run.
+
+## 2026-12-07 - Phase50.A2U Order journey deployed
+- Deployed audited seven-stage order journey to Production (`c65aef33a2903c6f555a5a00cbe8684fc9130ce5`).
+- Applied migration 0029; verified no pending/drift migrations and seven stages for order #1.
+- Admin order change form now visibly shows completed/current/remaining stages and a link to edit/progress them. Passenger restarted; rollback artifacts preserved and checksummed.
+- Customer-facing journey still requires separate live browser verification. Extra payment requests remain guarded by ledger allocation.

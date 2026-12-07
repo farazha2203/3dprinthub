@@ -1103,3 +1103,6 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 ## Phase50.A2U order journey release gate
 
 Status: LOCAL_TESTED; GitHub PR #70 remains draft and Production is unchanged. Before deploy, merge only against the preserved a547a Production baseline, refresh cPanel free-space evidence (currently 65.64 MB), and create a fresh checksum-verified source, environment, and MySQL backup. Verify migration 0029 and the seven seeded stages for order #1, then verify the admin wizard page live.
+
+### Phase50.A2U Order journey - 2026-12-07
+Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Order #1's admin page visibly renders the seven-stage wizard (2 complete, 1 current, 4 pending); migration 0029 is applied, migration plan empty, Passenger restarted, and rollback package retained with verified checksums. Next: verify customer-side timeline/actions. Additional-payment journey actions stay blocked until ledger allocation exists.
