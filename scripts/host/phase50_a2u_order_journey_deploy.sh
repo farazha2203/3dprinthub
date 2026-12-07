@@ -83,7 +83,7 @@ print("MYSQL_IDENTITY_AND_EXACT_MIGRATION_PLAN=PASS")
 PY
 "$PY" manage.py migrate website 0029_phase50_a2u_order_journey || fail "migration_failed_inspect_backup_and_schema_before_retry"
 "$PY" manage.py check || fail post_deploy_check_failed
-"$PY" makemigrations --check --dry-run || fail migration_drift
+"$PY" manage.py makemigrations --check --dry-run || fail migration_drift
 "$PY" - <<'PY'
 import os
 os.environ.setdefault("DJANGO_SETTINGS_MODULE","config.settings")
