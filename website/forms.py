@@ -507,3 +507,8 @@ class QuoteGatewayPaymentForm(forms.Form):
         cleaned["payment_amount"] = int(self.payment_amounts[kind])
         return cleaned
 # END PHASE 30 ONLINE PAYMENT FORM
+
+
+class OrderJourneyCustomerResponseForm(forms.Form):
+    response = forms.CharField(required=False, max_length=4000, label="پاسخ شما", widget=forms.Textarea(attrs={"rows": 3, "class": "form-input"}))
+    address_id = forms.IntegerField(required=False, widget=forms.HiddenInput)

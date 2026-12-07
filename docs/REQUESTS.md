@@ -1141,3 +1141,20 @@ Continued development delivered on original Host source `0ae8d7851b803ddc8ab75be
 ## 2026-12-07 — Order #1 admin uploaded-media visibility
 - Request: ensure uploaded order/reference images and attachments can be previewed from the Admin order page, including for staff who have `change_order` permission without `view_order`, and keep thumbnails bounded.
 - Status: implementation is on draft PR #68; Local focused regressions pass 9/9. Production still has the verified pre-release SHA and has not been modified. Deployment requires merged exact GitHub target, full verified rollback, and the project's dedicated Host route.
+
+
+## REQ-50-ORDER-JOURNEY-001 — مرحله‌بندی ویزاردی تحویل سفارش
+Status: `LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_NOT_DEPLOYED`
+
+Acceptance:
+- فرم فعلی ادمین سفارش، مراحل شماره‌دارِ تکمیل‌شده/جاری/منتظر را در همان صفحه نشان دهد.
+- ادمین بتواند توضیح عمومی و یادداشت داخلی هر مرحله را ویرایش کند و مسیر را با ثبت رویداد ادامه دهد، رد کند یا با دلیل از مانع عبور کند.
+- مشتری فقط مراحل عمومی سفارش خودش را ببیند و فقط اقدام فعالِ درخواست‌شده (پاسخ، نشانی یا تأیید) را ثبت کند.
+- سفارش‌های موجود در زمان migration محافظه‌کارانه مرحله‌بندی شوند (پیش‌فاکتور پذیرفته‌شده فقط تأیید قیمت را ثابت می‌کند؛ فقط وضعیت صریح done همه مراحل را می‌بندد)؛ رویدادهای مسیر append-only باشند.
+- مالی/پرداخت، فایل‌های خصوصی و سفارش مشتری دیگر از این مسیر افشا یا دستکاری نشوند.
+- Production acceptance پس از انتشار فقط با SHA دقیق و بازبینی واقعی سفارش ادمین/مشتری انجام می‌شود.
+
+
+## 2026-12-07 — Order #1 delivery wizard release
+
+The seven-stage admin/customer order journey is implemented and locally tested. Release is pending PR #70 and Host migration 0029. Extra-payment collection remains disabled until ledger-backed allocation is implemented. Production remains unchanged.

@@ -436,12 +436,26 @@ def customer_order_detail_view(request, order_id):
     if order.status == "done" and review is None:
         review_form = OrderReviewForm()
 
+    from .order_journey import current_step, seed_order_journey
+    from store.models import StoreAddress
+    seed_order_journey(order)
+    journey_steps = list(order.journey_steps.all())
+    active_journey_step = current_step(order)
+    journey_addresses = (
+        StoreAddress.objects.filter(user=request.user)
+        if active_journey_step and active_journey_step.action_type == "address"
+        else StoreAddress.objects.none()
+    )
+
     return render(request, "website/customer/order_detail.html", {
         "settings": site_settings,
         "order": order,
         "quote": quote,
         "review": review,
         "review_form": review_form,
+        "journey_steps": journey_steps,
+        "active_journey_step": active_journey_step,
+        "journey_addresses": journey_addresses,
     })
 
 @login_required
@@ -1095,3 +1109,33 @@ def customer_avatar_view(request):
     response["Cache-Control"] = "private, no-store, max-age=0"
     response["X-Content-Type-Options"] = "nosniff"
     return response
+
+
+@login_required
+def customer_order_journey_response_view(request, order_id):
+    from django.core.exceptions import ValidationError
+    from store.models import StoreAddress
+    from .forms import OrderJourneyCustomerResponseForm
+    from .order_journey import current_step, seed_order_journey, submit_customer_response
+
+    if request.method != "POST":
+        return redirect("website:customer_order_detail", order_id=order_id)
+    order = get_object_or_404(Order, pk=order_id, customer=request.user)
+    seed_order_journey(order)
+    step = current_step(order)
+    if not step or step.status != "waiting_customer":
+        messages.error(request, "در حال حاضر اقدامی از طرف شما درخواست نشده است.")
+        return redirect("website:customer_order_detail", order_id=order.id)
+    form = OrderJourneyCustomerResponseForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, "اطلاعات پاسخ را بررسی کنید.")
+        return redirect("website:customer_order_detail", order_id=order.id)
+    address = None
+    if step.action_type == "address":
+        address = get_object_or_404(StoreAddress, pk=form.cleaned_data.get("address_id"), user=request.user)
+    try:
+        submit_customer_response(step, request.user, response=form.cleaned_data.get("response", ""), address=address)
+        messages.success(request, "پاسخ شما ثبت شد؛ ادامهٔ مسیر پس از بررسی ادمین انجام می‌شود.")
+    except ValidationError as exc:
+        messages.error(request, " ".join(exc.messages))
+    return redirect("website:customer_order_detail", order_id=order.id)

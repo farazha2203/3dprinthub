@@ -1386,3 +1386,24 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - Added a fail-closed, exact-baseline GitHub-first deploy runner with read-only Order #1 media checks and full source/`.env`/MySQL rollback verification.
 - Closed fd 3 for both detached reverse-tunnel children to prevent inheritance of the cron watchdog `flock`; added regressions.
 - Local order media regressions 9/9, runner contract 5/5, watchdog contract 3/3 pass. No Production code, DB, order, or uploaded media has changed yet.
+
+
+## 2026-12-07 — Phase50.A.2U Order journey wizard (LOCAL_TESTED)
+- Added seven-stage order journey models and migration/backfill, append-only audit events, admin editing/progression, customer-visible status timeline and owner-scoped response/address submission.
+- Existing order and finance forms remain in place. Legacy stages are seeded conservatively; added-payment actions are blocked until a ledger-backed adjustment/allocation flow is available, so journey edits cannot change the accepted quote or existing payment capacity.
+- Verification after correction: website plus focused journey tests 41/41; migration drift check, Django check, compile and `git diff --check` passed.
+- GitHub and Production delivery pending; no Host mutation performed.
+
+### Phase50.A.2U clarification
+The immutable original quote snapshot is preserved. An active admin-requested extra is added to the effective payable total and removed if the step is skipped. Final combined verification: 39/39 website and order-journey tests passed; Production remains unchanged.
+
+
+### Phase50.A.2U correction and final verification
+A prior draft incorrectly stated that journey payment requests altered the payable total. That behavior was removed before release: the wizard blocks extra-payment requests until a ledger-backed allocation is implemented. No accepted quote or historic payment capacity can be changed through journey steps. Final combined website/order-journey suite: 41/41 PASS; Production remains unchanged.
+### Phase50.A.2U final correction (supersedes earlier draft notes)
+Journey payment requests do not change the payable total; they are blocked until a ledger-backed allocation exists. Quote snapshots and historic payment capacity remain unchanged. Final combined website/order-journey suite: 42/42 PASS, including migration seeding. Production remains unchanged.
+
+
+## 2026-12-07 — Phase50.A2U guarded order-journey deployment
+
+Added a source-controlled Host deployment runner with exact baseline/target guards, cPanel quota threshold, strict target allowlist, verified rollback artifacts, and an exact migration-plan check. Runner contract test and 42 website tests pass. No Production migration or source change has run.

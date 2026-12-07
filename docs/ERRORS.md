@@ -2623,3 +2623,23 @@ New RMA branch broad 189-case test run exposed: (1) old `store.test_phase39.Phas
 **Correct fix:** close fd 3 on both detached child command lines (`3>&-`) after stdin/stdout/stderr are redirected; retain the same lock, cron schedule and project-only tunnel. Add static regression coverage for both launchers.
 **Verification:** Local watchdog contract 3/3 PASS after the fix. Production recovery is not yet verified; after GitHub-first deployment, confirm the watchdog log timestamp advances on a subsequent cron minute and the lock is not held by a detached child.
 **Prevention:** every process detached from the cron bootstrap must explicitly close the inherited lock descriptor; verify log freshness and lock behavior as part of tunnel recovery acceptance.
+
+
+## ERR-50-ORDER-JOURNEY-001 — Existing order page had no journey wizard
+**Date:** 2026-12-07
+**Environment:** Production Admin order #1.
+
+**Observed:** The order change page showed the existing order/finance fields but no numbered completed/current/pending stages.
+
+**Root cause:** Read-only comparison confirmed the live Host revision `a547a2b3107ad7a8e518cc61b11bdf7cc004fbb4` did not contain order-journey source or migration 0029. The earlier local prototype was not in the deployed revision.
+
+**Corrective implementation:** Isolated production-baseline branch `codex/order-journey-inline` adds seven editable/audited stages, inline admin progress, customer timeline/actions and migration 0029 for existing orders. Historical status mapping is conservative; extra-payment actions are blocked until ledger-backed allocation exists, preserving accepted quote totals and prior payment capacity.
+
+**Verification:** Django check, migration drift check, compileall, 41 website/focused journey tests and `git diff --check` passed. No Host mutation; awaiting GitHub delivery and gated deployment.
+
+**Prevention:** Verify the exact deployed SHA and migration ledger before inferring that a feature is live from a local checkout or previous chat work.
+
+
+## 2026-12-07 — Stale GitHub release ref vs live Production lineage
+
+Symptom: a PR targeting release/phase50-a2j-hero-20260915 showed 118 commits and 251 files. Root cause: that GitHub ref was 117 commits behind the verified Host HEAD a547a2b. Fix: preserve the exact live Host SHA as release/phase50-a2u-order-journey-base-20261207 and target the PR there; verify compare reports one app commit and only intended files. Prevention: compare Host SHA to target branch ancestry before opening or merging any deploy PR.

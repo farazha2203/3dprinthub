@@ -55,8 +55,9 @@
         {% if quote.discount %}<tr><td class="p-4 text-slate-400">تخفیف</td><td class="p-4 text-emerald-300">{{ quote.discount|intcomma }} تومان</td></tr>{% endif %}
         {% if quote.offer_rounding_adjustment %}<tr><td class="p-4 text-slate-400">تعدیل گردکردن مطابق نرم‌افزار دسکتاپ</td><td class="p-4">{{ quote.offer_rounding_adjustment|intcomma }} تومان</td></tr>{% endif %}
         <tr class="bg-slate-900"><td class="p-5 text-lg font-black">مبلغ نهایی پیش‌فاکتور اصلی</td><td class="p-5 text-2xl font-black text-cyan-300">{{ quote.total_price|intcomma }} تومان</td></tr>
-        {% if quote.credit_note_total %}<tr><td class="p-4 text-slate-400">اصلاحیه‌های رسمی کاهنده</td><td class="p-4 text-emerald-300">−{{ quote.credit_note_total|intcomma }} تومان</td></tr>
-        <tr><td class="p-4 font-black">مبلغ قرارداد پس از اصلاحیه</td><td class="p-4 font-black">{{ quote.effective_total_price|intcomma }} تومان</td></tr>{% endif %}
+        {% if quote.journey_additional_charges %}<tr><td class="p-4 text-slate-400">مبالغ اضافهٔ درخواستی در مراحل سفارش</td><td class="p-4">{{ quote.journey_additional_charges|intcomma }} تومان</td></tr>{% endif %}
+        {% if quote.credit_note_total %}<tr><td class="p-4 text-slate-400">اصلاحیه‌های رسمی کاهنده</td><td class="p-4 text-emerald-300">−{{ quote.credit_note_total|intcomma }} تومان</td></tr>{% endif %}
+        {% if quote.credit_note_total or quote.journey_additional_charges %}<tr><td class="p-4 font-black">مبلغ قرارداد جاری</td><td class="p-4 font-black">{{ quote.effective_total_price|intcomma }} تومان</td></tr>{% endif %}
         <tr><td class="p-4 text-slate-400">بیعانه {{ quote.deposit_percent|floatformat:0 }}٪</td><td class="p-4 font-black text-orange-300">{{ quote.deposit_amount|intcomma }} تومان</td></tr>
         <tr><td class="p-4 text-slate-400">کل دریافتی تأییدشده</td><td class="p-4">{{ quote.gross_paid_amount|intcomma }} تومان</td></tr>
         {% if quote.refunded_amount %}<tr><td class="p-4 text-slate-400">وجه بازپرداخت‌شده به مشتری</td><td class="p-4 text-emerald-300">−{{ quote.refunded_amount|intcomma }} تومان</td></tr>{% endif %}
