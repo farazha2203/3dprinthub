@@ -19,6 +19,7 @@ from .views import (
     customer_profile_view,
     customer_order_detail_view,
     customer_order_review_create_view,
+    customer_order_journey_response_view,
 )
 
 app_name = "website"
@@ -40,6 +41,7 @@ urlpatterns = [
     path("customer/dashboard/", customer_dashboard_view, name="customer_dashboard"),
     path("customer/profile/", customer_profile_view, name="customer_profile"),
     path("customer/orders/<int:order_id>/", customer_order_detail_view, name="customer_order_detail"),
+    path("customer/orders/<int:order_id>/journey/respond/", customer_order_journey_response_view, name="customer_order_journey_response"),
     path(
         "customer/orders/<int:order_id>/review/",
         customer_order_review_create_view,

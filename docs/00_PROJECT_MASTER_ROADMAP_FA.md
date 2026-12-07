@@ -483,3 +483,11 @@ No Production migration without exact MySQL vendor/name, exact plan, fresh verif
 ## 2026-09-14 - Phase50.A.2I Hero transition checkpoint
 
 A2I is Local-tested: the current managed Hero gains a dependency-free Slicebox-inspired seven-slice desktop transition while SSR Product/SEO content and mature interaction remain unchanged. Mobile/reduced-motion safely fall back. No migration or commerce-authority change. The next Production promotion must also carry the pending A2G Bridge public-media correction, then close Product #63 selector/cart/strict-ACK acceptance before bulk publishing.
+
+
+## 2026-12-07 — Phase50.A.2U checkpoint: customer order journey
+Status: `LOCAL_TESTED`; Production unchanged. Seven numbered stages, admin progression/editing/audit and customer-owned timeline/actions are implemented on an isolated branch based on the verified deployed SHA. Existing website tests 36/36 and focused journey/payment tests 3/3 pass. An active requested extra is included in payable balance without rewriting the frozen quote snapshot; skipping removes it. The live baseline lacked all journey source and migration 0029, which explains why order #1 was not wizard-based. Next: scoped GitHub release, then fresh quota/source/environment/MySQL rollback backup and production verification through the dedicated tunnel.
+
+
+### Phase50.A.2U final QA update
+Combined website and order-journey tests: 40/40 PASS (36 existing + 4 focused), including ownership-gated customer response and extra-payment activation/removal. Migration reversal drops the new journey tables; production rollback must use the verified MySQL backup or preserve rows before reversing. Production is not deployed.

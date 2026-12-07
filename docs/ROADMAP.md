@@ -1089,3 +1089,12 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - [ ] Update draft PR #68 with the exact tested candidate; verify target ancestry and GitHub checks.
 - [ ] After target is merged, recheck cPanel headroom and create/verify full rollback; deploy only with exact Host baseline and a clean tree.
 - [ ] Verify change-only staff image preview, Order #1 admin gallery, Passenger restart, clean Host SHA, and watchdog log advancement. Keep phase `ACCEPTED` pending owner-facing acceptance.
+
+
+## 2026-12-07 — Phase50.A.2U Order journey wizard
+- Status: `LOCAL_TESTED`; not yet on GitHub or Production.
+- Seven numbered stages are seeded for historical/new orders; legacy mapping is conservative (accepted quote proves only quote approval; only explicit `done` closes all stages). Admin can edit, request customer action, advance, skip with reason, or override with an audit event. Customer sees public stage details and can answer only the active requested action.
+- Extra-payment actions remain blocked until a ledger-backed adjustment/allocation flow exists; quote snapshots and payment capacity cannot be changed by journey edits.
+- Final local verification passed: 41 website/focused journey tests, migration drift check, Django system check, compile and diff hygiene.
+- Production gap confirmed: baseline Host revision `a547a2b3107ad7a8e518cc61b11bdf7cc004fbb4` has no journey code and is migrated only through 0028.
+- Next: scoped review -> commit/push -> fresh Host quota/backup/rollback gate -> exact GitHub deploy -> migration 0029 -> admin/customer verification. Production remains unchanged until those gates pass.

@@ -954,6 +954,12 @@ class Quote(models.Model):
         return int(self.credit_notes.aggregate(value=Sum("amount"))["value"] or 0)
 
     @property
+    def journey_additional_charges(self):
+        # Journey requests are informational until each charge has an explicit,
+        # ledger-backed payment allocation. Never alter the accepted quote total here.
+        return 0
+
+    @property
     def effective_total_price(self):
         return max(int(self.total_price) - self.credit_note_total, 0)
 
@@ -2083,3 +2089,77 @@ class SupportMessage(models.Model):
             status="waiting_customer" if self.sender.is_staff else "waiting_staff",
         )
 # END PHASE 19 SUPPORT CHAT AND PRIVATE ORDER ATTACHMENTS
+
+
+class OrderJourneyStep(models.Model):
+    STATUS_CHOICES = [
+        ("pending", "در انتظار"),
+        ("in_progress", "در حال انجام"),
+        ("waiting_customer", "منتظر مشتری"),
+        ("customer_replied", "پاسخ مشتری ثبت شد"),
+        ("completed", "تکمیل‌شده"),
+        ("skipped", "ردشده"),
+    ]
+    ACTION_CHOICES = [
+        ("none", "بدون اقدام مشتری"),
+        ("confirm", "تأیید مشتری"),
+        ("address", "ثبت نشانی ارسال"),
+        ("payment", "پرداخت مبلغ اضافه"),
+        ("response", "ارسال پاسخ"),
+    ]
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="journey_steps")
+    number = models.PositiveSmallIntegerField()
+    title = models.CharField(max_length=160)
+    public_description = models.TextField(blank=True)
+    internal_note = models.TextField(blank=True)
+    action_type = models.CharField(max_length=20, choices=ACTION_CHOICES, default="none")
+    status = models.CharField(max_length=24, choices=STATUS_CHOICES, default="pending")
+    requested_amount = models.PositiveBigIntegerField(default=0)
+    charge_active = models.BooleanField(default=False)
+    payment_baseline_id = models.PositiveBigIntegerField(default=0)
+    customer_response = models.TextField(blank=True)
+    address_snapshot = models.JSONField(default=dict, blank=True)
+    requested_at = models.DateTimeField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["number", "id"]
+        constraints = [models.UniqueConstraint(fields=["order", "number"], name="web_order_journey_num_uniq")]
+        verbose_name = "مرحله مسیر سفارش"
+        verbose_name_plural = "مراحل مسیر سفارش"
+
+    def __str__(self):
+        return f"{self.order_id} · {self.number}. {self.title}"
+
+class OrderJourneyEvent(models.Model):
+    EVENT_CHOICES = [
+        ("created", "ایجاد مسیر"),
+        ("edited", "ویرایش مرحله"),
+        ("requested", "درخواست اقدام"),
+        ("customer_response", "پاسخ مشتری"),
+        ("advanced", "ادامه مرحله"),
+        ("skipped", "رد مرحله"),
+        ("override", "عبور با مجوز ادمین"),
+    ]
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="journey_events")
+    step = models.ForeignKey(OrderJourneyStep, on_delete=models.SET_NULL, null=True, blank=True, related_name="events")
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+    event_type = models.CharField(max_length=24, choices=EVENT_CHOICES)
+    public_message = models.TextField(blank=True)
+    internal_message = models.TextField(blank=True)
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+        verbose_name = "رویداد مسیر سفارش"
+        verbose_name_plural = "رویدادهای مسیر سفارش"
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            raise ValueError("Order journey events are append-only.")
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValueError("Order journey events are append-only.")

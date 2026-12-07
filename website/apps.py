@@ -112,3 +112,4 @@ class WebsiteConfig(AppConfig):
 
         # Register social-auth profile hooks only after Django has loaded apps.
         from . import checks, signals  # noqa: F401
+        from . import order_journey_admin, order_journey_signals  # noqa: F401

@@ -158,6 +158,59 @@
                 </section>
             {% endif %}
 
+            <section class="glass rounded-[2rem] p-6 md:p-8 mb-6" aria-labelledby="order-journey-title">
+                <h2 id="order-journey-title" class="text-2xl font-black mb-2">مسیر مرحله‌ای تحویل سفارش</h2>
+                <p class="text-slate-500 mb-5">وضعیت هر مرحله را می‌بینید؛ ادامهٔ مسیر پس از بررسی ادمین ثبت می‌شود.</p>
+                <ol class="space-y-3">
+                    {% for step in journey_steps %}
+                        <li class="rounded-2xl border p-4 {% if step.pk == active_journey_step.pk %}border-orange-400 bg-orange-50{% else %}border-slate-200 bg-white{% endif %}">
+                            <div class="flex items-start gap-3">
+                                <span class="grid place-items-center w-9 h-9 shrink-0 rounded-full bg-slate-900 text-white font-black">{{ step.number }}</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap justify-between gap-2">
+                                        <h3 class="font-black">{{ step.title }}</h3>
+                                        <span class="text-sm font-bold">{{ step.get_status_display }}</span>
+                                    </div>
+                                    {% if step.public_description %}<p class="text-slate-600 mt-2">{{ step.public_description|linebreaksbr }}</p>{% endif %}
+                                    {% if step.customer_response %}<p class="mt-2 text-emerald-700">پاسخ ثبت‌شده: {{ step.customer_response }}</p>{% endif %}
+                                    {% if step.address_snapshot %}<p class="mt-2 text-slate-600">نشانی ثبت‌شده: {{ step.address_snapshot.full_name }}، {{ step.address_snapshot.province }}، {{ step.address_snapshot.city }}، {{ step.address_snapshot.address }} · کدپستی {{ step.address_snapshot.postal_code }}</p>{% endif %}
+                                    {% if step.pk == active_journey_step.pk and step.status == "waiting_customer" %}
+                                        {% if step.action_type == "payment" %}
+                                            {% if quote %}
+                                                <a href="{{ order.get_quote_url }}" class="inline-flex mt-3 rounded-xl btn-primary px-5 py-3 font-bold">مشاهده پیش‌فاکتور و پرداخت مبلغ اضافه {{ step.requested_amount|intcomma }} تومان</a>
+                                                {% if step.paid_for_request %}<p class="mt-2 text-slate-600">پرداخت تأییدشده برای این درخواست: {{ step.paid_for_request|intcomma }} تومان از {{ step.requested_amount|intcomma }} تومان</p>{% endif %}
+                                            {% else %}<p class="mt-3 text-amber-700">پیش‌فاکتور هنوز برای این سفارش آماده نشده است.</p>{% endif %}
+                                        {% elif step.action_type == "confirm" and quote and quote.status != "accepted" %}
+                                            <a href="{{ order.get_quote_url }}" class="inline-flex mt-3 rounded-xl btn-primary px-5 py-3 font-bold">بررسی و تأیید پیش‌فاکتور</a>
+                                        {% else %}
+                                            <form method="post" action="{% url 'website:customer_order_journey_response' order.id %}" class="mt-4 space-y-3">
+                                                {% csrf_token %}
+                                                {% if step.action_type == "address" %}
+                                                    <label for="journey-address" class="block font-bold">نشانی تحویل را انتخاب کنید</label>
+                                                    <select id="journey-address" name="address_id" required class="form-input w-full rounded-xl border p-3">
+                                                        <option value="">انتخاب نشانی ذخیره‌شده</option>
+                                                        {% for address in journey_addresses %}
+                                                            <option value="{{ address.pk }}">{{ address.title }} · {{ address.province }}، {{ address.city }} · {{ address.address|truncatechars:65 }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                    {% if not journey_addresses %}<p class="text-amber-700">ابتدا یک نشانی ثبت کنید: <a class="underline font-bold" href="{% url 'website:customer_addresses' %}">مدیریت نشانی‌ها</a></p>{% endif %}
+                                                {% elif step.action_type == "response" %}
+                                                    <label for="journey-response" class="block font-bold">پاسخ شما</label>
+                                                    <textarea id="journey-response" name="response" required maxlength="4000" rows="3" class="form-input w-full rounded-xl border p-3"></textarea>
+                                                {% endif %}
+                                                <button type="submit" class="rounded-xl btn-primary px-5 py-3 font-bold">
+                                                    {% if step.action_type == "confirm" %}ثبت تأیید مشتری{% elif step.action_type == "address" %}ثبت نشانی{% else %}ارسال پاسخ{% endif %}
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </section>
+
             <section class="glass rounded-[2rem] p-6 md:p-8 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div><h2 class="text-xl font-black mb-2">درباره این سفارش سؤال دارید؟</h2><p class="text-slate-500">در گفت‌وگوی خصوصی، تصویر یا فایل تکمیلی را برای کارشناسان ارسال کنید.</p></div>
                 <a href="{% url 'website:customer_support' %}?order={{ order.id }}" class="inline-flex justify-center rounded-2xl btn-primary px-6 py-4 font-black">گفت‌وگو با پشتیبانی</a>
@@ -203,7 +256,7 @@
                         <div class="rounded-3xl bg-orange-500 text-white p-5">
                             <div class="text-white/80 text-sm">مبلغ نهایی</div>
                             <div class="text-2xl font-black mt-2">
-                                {{ quote.total_price|intcomma }} تومان
+                                {{ quote.effective_total_price|intcomma }} تومان
                             </div>
                         </div>
 

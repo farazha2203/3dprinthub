@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+.journey-wrap{max-width:1180px;margin:18px auto;padding:0 12px}.journey-head{background:linear-gradient(120deg,#10283a,#174867);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px}.journey-head a{color:white}.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.journey-card{background:var(--body-bg,#fff);border:1px solid var(--hairline-color,#d7e0e8);border-radius:16px;padding:16px;box-shadow:0 6px 20px #16324a12}.journey-card.active{border:2px solid #2286a8}.journey-title{display:flex;align-items:center;gap:12px}.journey-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e8f4f8;color:#15526e;font-weight:800}.journey-card textarea,.journey-card input,.journey-card select{box-sizing:border-box;width:100%;margin:4px 0 10px;padding:9px;border:1px solid #ccd7e0;border-radius:8px}.journey-actions{display:flex;flex-wrap:wrap;gap:7px}.journey-actions button{border:0;border-radius:8px;padding:9px 12px;cursor:pointer}.primary{background:#164b68;color:white}.secondary{background:#e8edf1}.danger{background:#fff0ee;color:#8c2921}.journey-events{margin-top:20px}.journey-event{border-right:3px solid #80aabe;padding:8px 12px;margin:8px 0;background:#f7fafb}@media(max-width:600px){.journey-grid{grid-template-columns:1fr}.journey-actions button{flex:1}}
+</style>{% endblock %}
+{% block content %}
+<div class="journey-wrap">
+  <header class="journey-head">
+    <h1>مسیر تحویل سفارش #{{ order.pk }}</h1>
+    <p>{{ order.first_name }} {{ order.last_name }} · {{ order.get_status_display }}</p>
+  </header>
+  {% if messages %}{% for message in messages %}<div class="messagelist"><div class="{{ message.tags }}">{{ message }}</div></div>{% endfor %}{% endif %}
+  <div class="journey-grid">
+  {% for step in steps %}
+    <article class="journey-card {% if step.pk == active_step.pk %}active{% endif %}">
+      <div class="journey-title"><span class="journey-num">{{ step.number }}</span><div><h2>{{ step.title }}</h2><strong>{{ step.get_status_display }}</strong></div></div>
+      {% if step.customer_response %}<p><b>پاسخ مشتری:</b> {{ step.customer_response }}</p>{% endif %}
+      {% if step.address_snapshot %}<p><b>نشانی ثبت‌شده:</b> {{ step.address_snapshot.full_name }}، {{ step.address_snapshot.province }}، {{ step.address_snapshot.city }}، {{ step.address_snapshot.address }}</p>{% endif %}
+      {% if step.action_type == "payment" %}<p>مبلغ مرحله: {{ step.requested_amount }} تومان{% if step.charge_active %} · وارد پیش‌فاکتور شده{% endif %}</p>{% endif %}
+      <form class="journey-form" method="post">
+        {% csrf_token %}<input type="hidden" name="step_id" value="{{ step.pk }}">
+        {{ step.journey_form.as_p }}
+        <label for="reason-{{ step.pk }}">دلیل عبور اجباری یا رد مرحله</label>
+        <textarea id="reason-{{ step.pk }}" name="reason" rows="2"></textarea>
+        <div class="journey-actions">
+          <button class="secondary" name="operation" value="save">ذخیره ویرایش</button>
+          {% if step.pk == active_step.pk %}
+            {% if step.action_type != "none" and step.status != "waiting_customer" and step.status != "customer_replied" %}
+              <button class="primary" name="operation" value="request">درخواست اقدام از مشتری</button>
+            {% endif %}
+            <button class="primary" name="operation" value="advance">تکمیل و ادامه</button>
+            <button class="secondary" name="operation" value="override">عبور با دلیل</button>
+            <button class="danger" name="operation" value="skip">رد مرحله با دلیل</button>
+          {% endif %}
+        </div>
+      </form>
+      {% if step.internal_note %}<details><summary>یادداشت داخلی</summary><p>{{ step.internal_note }}</p></details>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+  <section class="journey-events"><h2>تاریخچهٔ تغییرات</h2>
+  {% for event in events %}<div class="journey-event"><b>{{ event.get_event_type_display }}</b> · {{ event.created_at|date:"Y/m/d H:i" }} · {{ event.actor|default:"سیستم" }}{% if event.step %} · مرحله {{ event.step.number }}{% endif %}{% if event.public_message %}<p>{{ event.public_message }}</p>{% endif %}{% if event.internal_message %}<small>{{ event.internal_message }}</small>{% endif %}</div>{% empty %}<p>هنوز رویدادی ثبت نشده است.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}
