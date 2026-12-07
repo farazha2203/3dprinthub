@@ -1079,4 +1079,13 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - [x] Push the scoped implementation and permission-fix commits plus documentation closeout on `codex/phase50-a2s-order-admin-thumbnails-release`; draft PR #68 is GitHub-mergeable (recheck current head/file count after each push).
 - [ ] GitHub CI has no status/workflow run for this SHA; deployment and Production verification remain pending.
 - [ ] Resolve cPanel capacity gate: fresh usage 1,998.25/2,000 MB, deployment-backups 545.81 MB, `.trash` 72.37 MB, MySQL 43.84/43.84 MB. Do not deploy without a fresh verified full rollback.
-- [ ] Permanently remove only the two previously identified old rollback directories after action-time confirmation; otherwise arrange hosting capacity. Recheck quota and exact Host baseline, then guarded deploy and Production smoke.
+- [x] Remove the two owner-authorized obsolete rollback directories after exact path verification; retain the newer complete rollback. Recheck quota and exact Host baseline before guarded deploy and Production smoke.
+## 2026-12-07 — Phase50 A2S order media visibility + watchdog persistence
+- [x] Reverify exact Host branch/SHA/database/order upload inventory read-only through the dedicated 3DPrintHub gateway.
+- [x] Reproduce the stale watchdog log and add regression coverage for inherited cron `flock` fd 3.
+- [x] Close fd 3 on detached bridge and reverse-SSH launchers; Local watchdog contract 3/3 PASS.
+- [x] Confirm order preview/thumbnail regressions 9/9 and deploy-runner safety contract 5/5 PASS.
+- [x] Finish Local Django check (known warnings only), no-migration check, runner syntax and documentation review.
+- [ ] Update draft PR #68 with the exact tested candidate; verify target ancestry and GitHub checks.
+- [ ] After target is merged, recheck cPanel headroom and create/verify full rollback; deploy only with exact Host baseline and a clean tree.
+- [ ] Verify change-only staff image preview, Order #1 admin gallery, Passenger restart, clean Host SHA, and watchdog log advancement. Keep phase `ACCEPTED` pending owner-facing acceptance.

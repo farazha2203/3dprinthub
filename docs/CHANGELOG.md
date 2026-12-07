@@ -1381,3 +1381,8 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - Host source `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a`, clean; Store.0043 migration applied with no pending, full source/env/MySQL rollback SHA256/gzip verified at `/home/sfkilvrs/3dprinthub-deploy-backups/20261110-144004-store-variant-rma`.
 - Physical return, original variant sale/stock proof, quantity-specific inspection and only healthy inventory restock, externally proven refund/debit ledger and customer/admin RMA flow active. No fake payout or price rewrite.
 - 176/176 relevant regression PASS; three unchanged pre-existing baseline tests documented separately. Independent finance reconciliation PASS, Store Admin HTTP200, Home/Store/Admin Login HTTP200; 3798 Variant stock/reservation fingerprints identical before/after, one real StoreOrder/payment and no return/refund/stock movement changed.
+## 2026-12-07 — Phase50 A2S order media and watchdog recovery (Local-tested, deployment pending)
+- Added bounded admin thumbnails and aligned private order-file access with staff `view_order` / `change_order` permissions.
+- Added a fail-closed, exact-baseline GitHub-first deploy runner with read-only Order #1 media checks and full source/`.env`/MySQL rollback verification.
+- Closed fd 3 for both detached reverse-tunnel children to prevent inheritance of the cron watchdog `flock`; added regressions.
+- Local order media regressions 9/9, runner contract 5/5, watchdog contract 3/3 pass. No Production code, DB, order, or uploaded media has changed yet.

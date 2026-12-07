@@ -1,6 +1,6 @@
 # PHASE50 A2S — Admin order media thumbnails
 
-Status: GITHUB_UPDATED / DEPLOYMENT_PENDING. Candidate commit `5f9e6a9a4aea03144b506a45ac9f95533dad00f4` is a direct child of the reviewed `fix/store-variant-rma-20261110` tip `4d6a344d04bf073f4a47ac2cc4bc9b6b5c6bd496`, whose runtime parent is verified Production `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a`.
+Status: IN_PROGRESS / GITHUB PR #68 DRAFT / DEPLOYMENT_PENDING. Production was freshly reverified at `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a`; no candidate source has been promoted. The current worktree is extending the PR with a dedicated guarded runner and a reverse-tunnel watchdog fd 3 fix. Update candidate SHA after commit/push.
 
 ## Requested delta
 Make uploaded order images and private attachments visible to staff who can edit an order, and constrain previews in the order admin summary gallery, order image inline, reference photo inline, and private attachment inline so large uploads do not expand the admin layout.
@@ -24,4 +24,6 @@ Image previews render at 120x120 CSS pixels, `object-fit:contain`, responsive `m
 ## Delivery state
 Committed and pushed on `codex/phase50-a2s-order-admin-thumbnails-release` through latest source SHA `d0f83b634be4356e81abe73f5b238db7e870e3ab`; draft PR [#68](https://github.com/farazha2203/3dprinthub/pull/68) is open. Production remains unchanged.
 
-A fresh cPanel Disk Usage read on 2026-12-07 reports 1,998.25 MB used of 2,000 MB and the maximum-allotment warning; the deployment-backups directory uses 545.81 MB, `.trash` uses 72.37 MB, and MySQL is at 43.84/43.84 MB. The mandatory full rollback bundle cannot safely be created under this quota. Owner previously requested removal of old backups, but action-time confirmation is still required before permanently deleting the two identified rollback directories `20260923-225920-a2z-625-prepublish` and `20260924-113619-a2z-phase1-accepted`; neither has been deleted. Do not deploy or bypass rollback verification. Next: restore sufficient quota through an explicitly confirmed cleanup or hosting-capacity change, then recheck exact Host baseline and perform the guarded deploy.
+The owner requested cleanup of old backups and the two exact obsolete directories `20260923-225920-a2z-625-prepublish` and `20260924-113619-a2z-phase1-accepted` were subsequently removed after path verification. The newer rollback `20261110-144004-store-variant-rma` remains intact. Last cPanel read after cleanup reported 1,934.36/2,000 MB used (about 65.64 MB free); recheck immediately before a full backup. Production upload counts and files were reverified read-only. Do not deploy or bypass full rollback verification.
+
+The one-minute cron watchdog is configured but its log is stale since 2026-11-29. Code inspection identified inherited fd 3 on detached bridge and SSH launchers as a likely lock-retention cause. Local regression now passes after both launchers close fd 3; Production log freshness after deployment is a required operational acceptance check.

@@ -1138,3 +1138,6 @@ Owner requested continued development. Focus: existing ready-to-sell StoreOrder 
 
 ## 2026-11-10 — Owner next-step Store ProductVariant inventory/RMA / completed release
 Continued development delivered on original Host source `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a`: original SKU pricing/reservation/physical sale now joined to a controlled buyer return quantity, staff inspection and traceable returned stock and actual externally refunded money. Original customer and Store Invoice/Payment values remain intact; live read-only QA confirms no real stock/payment change. Next separate step: maker-checker approval, warranty exchanges and PSP payout APIs, plus unrelated known legacy tests.
+## 2026-12-07 — Order #1 admin uploaded-media visibility
+- Request: ensure uploaded order/reference images and attachments can be previewed from the Admin order page, including for staff who have `change_order` permission without `view_order`, and keep thumbnails bounded.
+- Status: implementation is on draft PR #68; Local focused regressions pass 9/9. Production still has the verified pre-release SHA and has not been modified. Deployment requires merged exact GitHub target, full verified rollback, and the project's dedicated Host route.
