@@ -1115,3 +1115,8 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] 43/43 focused/relevant website tests; runner safety contract, Python compile, Django checks, migration drift and Bash syntax PASS.
 - [ ] Merge the isolated correction to the A2U release branch and deploy migration 0030 from exact Host baseline `c65aef33a2903c6f555a5a00cbe8684fc9130ce5` with fresh checksummed rollback.
 - [ ] Verify Order #1 admin stage states/timestamp live; then separately verify customer-facing progress.
+
+### Phase50.A2U delivered-order correction closeout — 2026-12-07
+- [x] Merge and deploy the exact GitHub release SHA `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; apply migration 0030 with verified rollback and exact Host identity.
+- [x] Verify the live authenticated Admin order form after reload: all seven steps completed, matching the authoritative delivery record and timestamp.
+- [ ] Verify customer-owned timeline read-only; payment actions remain blocked until ledger allocation exists.
