@@ -36,7 +36,7 @@ git merge-base --is-ancestor "$BASELINE" "$FETCHED" || fail target_not_fast_forw
 git diff --name-only "$BASELINE" "$FETCHED" > "$TMP"
 while IFS= read -r p; do
  case "$p" in
- docs/00_PROJECT_MASTER_ROADMAP_FA.md|docs/CHANGELOG.md|docs/CURRENT_STATE.md|docs/ERRORS.md|docs/REQUESTS.md|docs/ROADMAP.md|docs/phases/PHASE50_A2U_ORDER_JOURNEY.md|scripts/host/phase50_a2u_delivery_reconcile_deploy.sh|scripts/host/test_phase50_a2u_delivery_reconcile_deploy.py|website/migrations/0030_reconcile_delivered_order_journey.py|website/order_journey.py|website/test_order_journey.py) ;;
+ docs/00_PROJECT_MASTER_ROADMAP_FA.md|docs/CHANGELOG.md|docs/CURRENT_STATE.md|docs/ERRORS.md|docs/HOST_CONSTRAINTS.md|docs/REQUESTS.md|docs/ROADMAP.md|docs/phases/PHASE50_A2U_ORDER_JOURNEY.md|scripts/host/phase50_a2u_delivery_reconcile_deploy.sh|scripts/host/test_phase50_a2u_delivery_reconcile_deploy.py|website/migrations/0030_reconcile_delivered_order_journey.py|website/order_journey.py|website/test_order_journey.py) ;;
  *) fail "unexpected_target_delta:$p" ;;
  esac
 done < "$TMP"
@@ -52,13 +52,13 @@ p=sys.argv[1]
 fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
 try:
     block=b'Q'*(1024*1024)
-    for _ in range(64): os.write(fd,block)
+    for _ in range(48): os.write(fd,block)
     os.fsync(fd)
 finally:
     os.close(fd)
-if os.path.getsize(p)!=64*1024*1024: raise SystemExit("QUOTA_PROBE_SIZE_MISMATCH")
+if os.path.getsize(p)!=48*1024*1024: raise SystemExit("QUOTA_PROBE_SIZE_MISMATCH")
 os.unlink(p)
-print("FRESH_64_MIB_CPANEl_QUOTA_PROBE=PASS")
+print("FRESH_48_MIB_CPANEL_QUOTA_PROBE=PASS")
 PY
 mkdir "$BACKUP"
 chmod 700 "$BACKUP"

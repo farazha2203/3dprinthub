@@ -66,3 +66,7 @@ Local evidence: 43/43 relevant tests, deploy-runner safety contract, Python comp
 The cPanel StatsBar read remains cached at 2020/2000 MB after the Owner-authorized cleanup of three old backup directories in `.trash`; the current verified rollback was preserved and a fresh 64 MiB allocated+fsynced+removed probe passed. Recheck that probe after Git fetch and before backups in the guarded runner.
 
 Next: merge scoped code/migration/docs, deploy from exact Host baseline with checksum-verified fresh rollback, confirm migration 0030 and all seven Order #1 stages plus timestamp in the authenticated admin page. Customer-side visual verification is separate.
+
+
+### Quota evidence refresh — 2026-12-07
+The cPanel StatsBar has refreshed to 1948/2000 MB (~52 MB remaining); the earlier 2020 MB value was stale. The prior 64 MiB probe is not a fresh guarantee after this refresh. The SHA-pinned deploy runner now requires a fresh 48 MiB allocated+fsynced+removed probe after fetch and a checksummed rollback under 28 MiB. Production remains at `c65aef...`; deployment has not started.

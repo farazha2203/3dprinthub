@@ -5,7 +5,7 @@ script = Path(__file__).with_name("phase50_a2u_delivery_reconcile_deploy.sh").re
 assert 'BASELINE="c65aef33a2903c6f555a5a00cbe8684fc9130ce5"' in script
 assert 'TARGET_BRANCH="release/phase50-a2u-order-journey-base-20261207"' in script
 assert 'HOST_BRANCH="release/phase50-a2j-hero-20260915"' in script
-assert "FRESH_64_MIB_CPANEl_QUOTA_PROBE=PASS" in script
+assert "FRESH_48_MIB_CPANEL_QUOTA_PROBE=PASS" in script
 assert "website/migrations/0030_reconcile_delivered_order_journey.py" in script
 assert 'git merge-base --is-ancestor "$BASELINE" "$FETCHED"' in script
 assert 'git merge --ff-only "$FETCHED"' in script
