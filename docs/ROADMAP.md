@@ -1069,3 +1069,23 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - [x] Published exact SHA `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a` and only Store.0043 migration via SHA-pinned dedicated reverse Host runner, before/after variant stock/Store money fingerprint unchanged.
 - [x] Verified complete source/env/SQL rollback `20261110-144004-store-variant-rma`, independent live RMA Admin 200/finance reconcile PASS/public smoke, zero real money, stock or RMA events mutated.
 - [ ] Evaluate legal Store tax credit notes, two-person approval and automated PSP refunds/label printing only as separately controlled projects.
+
+## 2026-12-07 Phase50 A2S order admin media thumbnails
+- [x] Isolated candidate from exact verified Production source without staging canonical WIP.
+- [x] Align staff file-preview authorization with Admin's `view_order` / `change_order` contract after reproducing 404 for change-only staff; preserve customer ownership enforcement.
+- [x] Reproduced oversized previews with four failing focused regression tests.
+- [x] Bound image previews while preserving private/secure preview routes; capped gallery height.
+- [x] Combined media permission + thumbnail regressions 9/9, Django check and `git diff --check` passed.
+- [x] Push the scoped implementation and permission-fix commits plus documentation closeout on `codex/phase50-a2s-order-admin-thumbnails-release`; draft PR #68 is GitHub-mergeable (recheck current head/file count after each push).
+- [ ] GitHub CI has no status/workflow run for this SHA; deployment and Production verification remain pending.
+- [ ] Resolve cPanel capacity gate: fresh usage 1,998.25/2,000 MB, deployment-backups 545.81 MB, `.trash` 72.37 MB, MySQL 43.84/43.84 MB. Do not deploy without a fresh verified full rollback.
+- [x] Remove the two owner-authorized obsolete rollback directories after exact path verification; retain the newer complete rollback. Recheck quota and exact Host baseline before guarded deploy and Production smoke.
+## 2026-12-07 — Phase50 A2S order media visibility + watchdog persistence
+- [x] Reverify exact Host branch/SHA/database/order upload inventory read-only through the dedicated 3DPrintHub gateway.
+- [x] Reproduce the stale watchdog log and add regression coverage for inherited cron `flock` fd 3.
+- [x] Close fd 3 on detached bridge and reverse-SSH launchers; Local watchdog contract 3/3 PASS.
+- [x] Confirm order preview/thumbnail regressions 9/9 and deploy-runner safety contract 5/5 PASS.
+- [x] Finish Local Django check (known warnings only), no-migration check, runner syntax and documentation review.
+- [ ] Update draft PR #68 with the exact tested candidate; verify target ancestry and GitHub checks.
+- [ ] After target is merged, recheck cPanel headroom and create/verify full rollback; deploy only with exact Host baseline and a clean tree.
+- [ ] Verify change-only staff image preview, Order #1 admin gallery, Passenger restart, clean Host SHA, and watchdog log advancement. Keep phase `ACCEPTED` pending owner-facing acceptance.

@@ -2598,3 +2598,28 @@ The original contact/map area A is the owner-designated footer; adding dark B du
 
 ## 2026-11-10 — Known earlier commerce tests failing on UNMODIFIED e9a source
 New RMA branch broad 189-case test run exposed: (1) old `store.test_phase39.Phase39CommerceTests.test_shipping_weight_rule` tries to insert Store ShippingMethod `code="post"` although seeded Store shipping already includes `post` (SQLite unique violation); (2) `test_variant_price_includes_color_bom_assembly_and_profit` expects 70000 vs current pricing authority returns 60000; (3) `store.test_phase49_3f_pricing...test_public_product_page_hides_internal_source_username_and_raw_codes` rejects generic `Username` in rendered HTML, not necessarily confidential source data. Independently re-ran the EXACT three tests on the original deployed e9a source worktree, all three FAILED IDENTICALLY (1 error, 2 failures, 3 tests). These issues predates RMA and are not a new return/inventory regression. Do NOT adjust production money calculations merely to satisfy stale expected values; fix fixture and specifically validate source-privacy separately in another safe patch.
+
+## ERR-2026-12-07-A2S — oversized images in order admin
+**Observed:** order admin image previews could render at source dimensions and expand the page. Focused tests failed for order images, reference photos, private attachments, and summary gallery.
+**Root cause:** markup relied on an unconstrained shared thumbnail class without an effective size contract in this Admin rendering context.
+**Fix:** render bounded inline thumbnail styles (120x120, responsive max width, contain) and constrain the summary gallery height; preserve secure preview endpoints.
+**Verification:** four focused regressions pass; Django check passes with known warnings; diff hygiene passes. No Host mutation.
+**Prevention:** test each admin inline and summary renderer separately and assert secure route usage alongside visual bounds.
+
+## ERR-2026-12-07-A2S-PR — candidate PR used a non-aligned base
+**Observed:** the first draft PR was based on a later finance/RMA branch and GitHub showed a large unrelated comparison plus `mergeable=false`.
+**Root cause:** the candidate was recreated from the exact Production runtime commit, while the chosen PR base had a different descendant history and overlapping documentation changes.
+**Correction:** rebuild the candidate as one commit directly on the reviewed base tip `4d6a344d04bf073f4a47ac2cc4bc9b6b5c6bd496`, preserving both documentation histories; verify GitHub compare reports one commit, six intended files, `ahead_by=1`, `behind_by=0`, and `mergeable=true`. Close the obsolete PRs unmerged.
+**Prevention:** before opening a PR, verify base/head ancestry and the exact changed-file list against the intended Production baseline; treat initial `mergeable` snapshots as provisional and fetch them again after GitHub recalculates.
+
+## ERR-2026-12-07-A2S-FILES — staff could edit an order but could not preview its uploads
+**Observed:** order image preview returned HTTP 404 for a staff account that could open/change the order in Django Admin; the existing regression covered only a superuser and did not reveal the role-specific failure.
+**Root cause:** `_can_access_order_file` required `website.view_order` for every staff user, while Django Admin permits access through `website.change_order` as well. The UI therefore rendered protected image/file URLs that the same operator was not authorized to fetch.
+**Correction:** allow staff with either `view_order` or `change_order` to use the order's protected image/attachment endpoints; keep customer ownership and non-staff checks unchanged. The new change-only staff test failed first with 404, then passed after the permission contract was aligned. Combined order-media and thumbnail regressions pass 9/9.
+**Prevention:** test each protected admin media path using least-privilege staff permissions, not only superuser fixtures; keep admin UI permission and preview endpoint authorization contracts aligned.
+## 2026-12-07 — Reverse-tunnel watchdog log stalled with cron flock configured
+**Observed:** Host crontab contains the required one-minute watchdog command, but the per-project watchdog log remained at `2026-11-29 16:09:12 +0330`. The dedicated authenticated bridge is healthy and the Host checkout is clean at the verified baseline.
+**Likely cause:** both detached children in `phase50_reverse_tunnel_bootstrap.sh` inherited descriptor 3 from cron's `flock` wrapper. A long-lived bridge/SSH child can retain that descriptor and keep the lock held, causing later `flock -n` invocations to skip the bootstrap. The stale log alone does not prove which child held the lock.
+**Correct fix:** close fd 3 on both detached child command lines (`3>&-`) after stdin/stdout/stderr are redirected; retain the same lock, cron schedule and project-only tunnel. Add static regression coverage for both launchers.
+**Verification:** Local watchdog contract 3/3 PASS after the fix. Production recovery is not yet verified; after GitHub-first deployment, confirm the watchdog log timestamp advances on a subsequent cron minute and the lock is not held by a detached child.
+**Prevention:** every process detached from the cron bootstrap must explicitly close the inherited lock descriptor; verify log freshness and lock behavior as part of tunnel recovery acceptance.

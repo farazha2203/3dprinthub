@@ -37,7 +37,7 @@ def _can_access_support_file(user, conversation):
 
 def _can_access_order_file(user, order):
     if user.is_staff:
-        return user.has_perm("website.view_order")
+        return user.has_perm("website.view_order") or user.has_perm("website.change_order")
     return order.customer_id == user.id
 
 

@@ -328,3 +328,10 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - Host code SHA `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a`, clean, migration `store.0043_store_variant_rma_stock_refund_audit`.
 - Full verified source, `.env` and MySQL backup `/home/sfkilvrs/3dprinthub-deploy-backups/20261110-144004-store-variant-rma`; before/after live StoreRow fingerprint `824818d557a813b56df163d7308dfabf11fcc026f468ba145a4c0af570b46f12`.
 - Source worktree `D:\projects\3DPrintHub-store-rma-20261110` on `fix/store-variant-rma-20261110`. GitHub docs-only closeout may be newer than live Host SHA. Dedicated tunnel `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub`.
+## 2026-12-07 Phase50 A2S order media release
+- Active isolated worktree: `C:\Users\Emad-PC\.codex\worktrees\phase50-a2s-order-admin-thumbnails\3DPrintHub`; branch `codex/phase50-a2s-order-admin-thumbnails-release`.
+- Canonical local checkout remains `D:\projects\3DPrintHub` and its unrelated dirty WIP is preserved.
+- Production Host root `/home/sfkilvrs/3dprinthub`; branch `release/phase50-a2j-hero-20260915`; verified baseline `0ae8d7851b803ddc8ab75be3adf35ac2a2d76a5a`.
+- Use only `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub`; loopback 22024 forwards to project Host bridge 22224.
+- Deploy runner: `scripts/host/phase50_order_media_thumbnail_deploy.sh`; exact GitHub branch `fix/store-variant-rma-20261110`. Do not reuse the older attachment/preview runner pinned to `a8796c...`.
+- Last verified cPanel quota after the owner-requested old-backup cleanup: 1,934.36/2,000 MB; recheck before making a new full rollback.

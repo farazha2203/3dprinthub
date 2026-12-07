@@ -1,6 +1,9 @@
 ## Permanent operator rule — 2026-09-15
 This transport is the normal Production execution path for 3DPrintHub. ChatGPT operates the Local repository through the connected Windows Remote Desktop device and operates Production through this dedicated reverse tunnel. When `127.0.0.1:22024` is healthy, routine Host/deploy commands must be executed through the tunnel rather than handed to the owner. The one-minute cPanel cron watchdog is mandatory; owner-side cPanel bootstrap is break-glass recovery only.
 
+## 2026-12-07 watchdog lock-descriptor regression
+The Host cron entry and dedicated bridge health were present, but `watchdog.log` had not advanced since 2026-11-29. The two `nohup` children launched by `phase50_reverse_tunnel_bootstrap.sh` now redirect and close fd 3 (`3>&-`) so bridge/SSH processes cannot keep the cron `flock` descriptor alive. Local regression checks both launch lines. Production acceptance still requires observing a fresh watchdog log entry after GitHub-first deployment; the stale log by itself does not identify which child retained the lock.
+
 # Reverse SSH Remote Management Standard
 
 Date: 2026-09-13
