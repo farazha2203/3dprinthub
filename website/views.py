@@ -441,6 +441,9 @@ def customer_order_detail_view(request, order_id):
     seed_order_journey(order)
     journey_steps = list(order.journey_steps.all())
     active_journey_step = current_step(order)
+    journey_step_count = len(journey_steps)
+    journey_closed_count = sum(step.status in {"completed", "skipped"} for step in journey_steps)
+    journey_progress_percent = round(100 * journey_closed_count / journey_step_count) if journey_step_count else 0
     journey_addresses = (
         StoreAddress.objects.filter(user=request.user)
         if active_journey_step and active_journey_step.action_type == "address"
@@ -455,6 +458,9 @@ def customer_order_detail_view(request, order_id):
         "review_form": review_form,
         "journey_steps": journey_steps,
         "active_journey_step": active_journey_step,
+        "journey_step_count": journey_step_count,
+        "journey_closed_count": journey_closed_count,
+        "journey_progress_percent": journey_progress_percent,
         "journey_addresses": journey_addresses,
     })
 

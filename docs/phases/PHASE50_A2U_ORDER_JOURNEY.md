@@ -1,9 +1,9 @@
 # Phase50.A.2U — ویزارد مسیر تحویل سفارش
 
-**Status:** LOCAL_TESTED
-**Production:** NOT DEPLOYED
+**Status:** ADMIN_WIZARD_PRODUCTION_VERIFIED / CUSTOMER_PRESENTATION_IN_PROGRESS
+**Production:** Existing admin/data journey is deployed; customer presentation follow-up is pending deployment.
 **Baseline:** `a547a2b3107ad7a8e518cc61b11bdf7cc004fbb4`
-**Branch:** `codex/order-journey-inline`
+**Branch:** `codex/order-customer-polish-release-20261208` (follow-up; based on current release head `3137bf95faac4f36c2900a3e59ef3b7f30fac9ea`)
 
 ## Requested delta
 در صفحهٔ فعلی سفارش ادمین و حساب مشتری، مسیر مرحله‌ای شماره‌دار برای ثبت و مشاهدهٔ مراحل تکمیل‌شده، جاری و منتظر اضافه شود. ادمین مالک پیشبرد مسیر است؛ مشتری فقط اقدام فعالِ درخواست‌شده را انجام می‌دهد.
@@ -70,3 +70,10 @@ Next: merge scoped code/migration/docs, deploy from exact Host baseline with che
 
 ### Quota evidence refresh — 2026-12-07
 The cPanel StatsBar has refreshed to 1948/2000 MB (~52 MB remaining); the earlier 2020 MB value was stale. The prior 64 MiB probe is not a fresh guarantee after this refresh. The SHA-pinned deploy runner now requires a fresh 48 MiB allocated+fsynced+removed probe after fetch and a checksummed rollback under 28 MiB. Production remains at `c65aef...`; deployment has not started.
+
+## Customer presentation follow-up — 2026-12-08
+- Replaces the plain customer timeline with a compact responsive stepper, progress summary, accessible progress bar, distinct state treatments and completion timestamps. Current-stage customer actions remain in the step card; customer responses still require admin review before progression.
+- Adds server-computed journey counts only; no model, migration, payment, address, order status or transition changes.
+- Local focused presentation tests pass 5/5; `manage.py check` and migration drift check pass with existing optional OAuth, CKEditor4 and in-memory realtime warnings.
+- Production baseline re-read through the dedicated tunnel: clean Host at `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; deployment is pending.
+- Live customer session currently belongs to a different customer with no orders. Order #1 remains owner-protected; verify its detail page only after authenticating the rightful customer.
