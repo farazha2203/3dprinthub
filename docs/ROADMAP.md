@@ -1,3 +1,11 @@
+## 2026-12-08 — Phase50.A2U customer order journey visual completion
+- [x] Preserve the existing seven-stage admin-owned workflow and owner-scoped customer actions.
+- [x] Add customer progress summary, visually distinct completed/current/pending/skipped states, timestamps and responsive action panel.
+- [x] Add regressions for accessible progress, completed journey state and internal-note privacy; focused presentation suite 5/5 PASS.
+- [ ] Run full related website regressions and local responsive browser review.
+- [ ] Publish exact tested SHA to the A2U release branch, deploy with fresh checksummed rollback, and verify live assets/routes.
+- [ ] Verify Order #1 in its rightful customer account session; no ownership bypass.
+
 ## 2026-10-13 — Phase50.A2Z public social contact
 - [x] Isolate the contact/footer change on the current GitHub A2W Release lineage; preserve canonical dirty WIP.
 - [x] Read WhatsApp from SiteSetting; prefer configured Instagram setting/SEO `same_as`, with fallback to the already owner-verified Organization-schema profile; normalize local/international WhatsApp formats.

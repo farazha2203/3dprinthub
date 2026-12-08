@@ -1,3 +1,8 @@
+## 2026-12-08 — Phase50.A2U customer journey polish
+- Isolated worktree: `C:\Users\Emad-PC\.codex\worktrees\order-customer-polish\3DPrintHub`, branch `codex/order-customer-polish-release-20261208`.
+- Host runtime baseline verified through the 3DPrintHub-only router: `/home/sfkilvrs/3dprinthub`, `release/phase50-a2j-hero-20260915`, SHA `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`.
+- No-migration release runner: `scripts/host/phase50_a2u_customer_journey_polish_deploy.sh`; target `release/phase50-a2u-order-journey-base-20261207`; do not run before tests, push and CI pass.
+
 ## 2026-10-13 Phase50.A2Z public contact release
 - Isolated worktree: `D:\projects\3DPrintHub-contact-current`.
 - Candidate branch: `codex/site-contact-social-current`; release target `release/phase50-a2w-service-seo-20261010`.

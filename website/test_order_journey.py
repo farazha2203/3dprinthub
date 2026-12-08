@@ -39,6 +39,26 @@ class OrderJourneyPresentationTests(TestCase, WebsiteTestHelpers):
         self.assertContains(response, "مسیر مرحله‌ای تحویل سفارش")
         self.assertContains(response, steps[0].title)
         self.assertContains(response, "در حال انجام")
+        self.assertContains(response, 'aria-label="پیشرفت مسیر سفارش"')
+        self.assertContains(response, 'data-step-status="in_progress"')
+        self.assertEqual(response.context["journey_progress_percent"], 0)
+        self.assertEqual(response.context["journey_step_count"], 7)
+
+    def test_customer_journey_shows_completion_and_never_renders_internal_notes(self):
+        for step in self.order.journey_steps.all():
+            step.status = "completed"
+            step.internal_note = "یادداشت محرمانه تیم"
+            step.save(update_fields=["status", "internal_note", "updated_at"])
+
+        self.client.login(username=self.customer.username, password="StrongPass123!")
+        response = self.client.get(
+            reverse("website:customer_order_detail", kwargs={"order_id": self.order.pk})
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "مسیر سفارش تکمیل شده")
+        self.assertContains(response, 'data-step-status="completed"', count=7)
+        self.assertNotContains(response, "یادداشت محرمانه تیم")
 
     def test_migration_seeds_conservative_journey_for_existing_orders(self):
         old_status = self.order.status

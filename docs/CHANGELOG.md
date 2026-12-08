@@ -1,3 +1,9 @@
+## 2026-12-08 — Phase50.A2U customer order journey presentation
+- Reworked the customer order detail journey as a clear seven-stage responsive wizard with current/completed/waiting/pending states, progress summary, completion times and focused action requests.
+- Kept journey transitions, customer ownership, quote/payment flow and database schema unchanged; no migration.
+- Added regressions for accessible progress, completion rendering and internal-note privacy. Focused 5/5 presentation tests pass; Django check and migration drift check pass with existing warnings.
+- Production deployment and rightful-customer browser verification are pending.
+
 ## 2026-10-13 — Phase50.A2Z public contact links (Production-verified)
 - Added configured WhatsApp/Instagram links to desktop and mobile navigation, the Home contact section, and a reusable footer shared by Home, Store, customer account, auth, order-detail, and password-reset pages.
 - Formatted local/international WhatsApp numbers for `wa.me` without hard-coded contact data.

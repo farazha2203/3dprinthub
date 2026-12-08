@@ -1,3 +1,8 @@
+## 2026-12-08 — Phase50.A2U customer journey no-migration follow-up
+- Current exact Host baseline: `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`, clean branch `release/phase50-a2j-hero-20260915`; identity and dedicated tunnel verified read-only.
+- Candidate release branch: `release/phase50-a2u-order-journey-base-20261207`; guarded runner `scripts/host/phase50_a2u_customer_journey_polish_deploy.sh` is pinned to the baseline and enforces a strict no-migration delta, current cPanel StatsBar headroom, 48/32 MiB real reservation probes, changed-source/.env/full-MySQL checksums, a 28 MiB backup cap, ff-only promotion and public CSS/private-route smoke.
+- Deployment is not yet run. Execute only after the release branch contains the exact tested commit and all checks pass; stop on quota, Host identity, migration, backup or ancestry mismatch.
+
 ## 2026-10-13 A2Z public contact successor
 - Host identity was reverified through the dedicated project router: `sfkilvrs@nphost4.parsblog.com`, `/home/sfkilvrs/3dprinthub`, clean branch `release/phase50-a2j-hero-20260915`, exact source `f9d7968d0e157326bff3c060cfa67230432b91ac`.
 - That exact Host source is an ancestor of live GitHub branch `release/phase50-a2w-service-seo-20261010`; the isolated candidate is based on its current GitHub tip `9a546de40fa3bce0d13dc50b06fc21f2b551741f`.

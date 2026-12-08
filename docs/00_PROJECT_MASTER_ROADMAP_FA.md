@@ -1,3 +1,8 @@
+## 2026-12-08 — تکمیل نمایش ویزارد مسیر سفارش مشتری
+- نمایش هفت مرحله برای مشتری با خلاصه پیشرفت، تفکیک دیداری مرحله جاری/تکمیل/انتظار/ردشده، زمان تکمیل و اقدام محدود به مرحله فعال در حال تکمیل است.
+- گردش کار ادمین، مالکیت سفارش، پرداخت و schema پایگاه داده دست‌نخورده می‌ماند؛ مهاجرتی لازم نیست.
+- آزمون‌های نمایشی ۵/۵، بررسی Django و نبود تغییر مهاجرت موفق‌اند. بررسی responsive مرورگر، انتشار GitHub/Host و تأیید با حساب صاحب سفارش باقی است.
+
 ## 2026-09-16 - Phase50.A.2J standalone Hero is Production verified
 The client-facing Store is intentionally empty (`Product/Variant/ProductImage = 0/0/0`) while the new top Hero is live from release source `859b9e77de1c8ecd5c53a9c395382b35579f78b4`. Exactly four safe source-backed slides are active (`119,120,135,136`). ERR-49-147 corrected a later runtime-patch description bound mismatch without schema change; failed seed state rolled back completely before recovery. Verified rollback root is `/home/sfkilvrs/3dprinthub-deploy-backups/20260916-030333-phase50-a2j-description-seed`.
 

@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="{% static 'css/tailwind-production.css' %}">
     <link rel="stylesheet" href="{% static 'css/main.css' %}?v=contact-footer-20261013">
+    <link rel="stylesheet" href="{% static 'css/phase50-a2u-customer-order-journey.css' %}?v=20261208-1">
 </head>
 
 <body class="bg-[#f6f7f9] text-slate-950 min-h-screen">
@@ -158,54 +159,86 @@
                 </section>
             {% endif %}
 
-            <section class="glass rounded-[2rem] p-6 md:p-8 mb-6" aria-labelledby="order-journey-title">
-                <h2 id="order-journey-title" class="text-2xl font-black mb-2">مسیر مرحله‌ای تحویل سفارش</h2>
-                <p class="text-slate-500 mb-5">وضعیت هر مرحله را می‌بینید؛ ادامهٔ مسیر پس از بررسی ادمین ثبت می‌شود.</p>
-                <ol class="space-y-3">
+            <section class="order-journey glass mb-6" aria-labelledby="order-journey-title">
+                <header class="order-journey__header">
+                    <div class="order-journey__heading">
+                        <span class="order-journey__eyebrow">پیگیری سفارش #{{ order.id }}</span>
+                        <h2 id="order-journey-title">مسیر مرحله‌ای تحویل سفارش</h2>
+                        <p>همهٔ مرحله‌ها را اینجا می‌بینید؛ ادامهٔ مسیر با بررسی و ثبت ادمین انجام می‌شود.</p>
+                    </div>
+                    <div class="order-journey__summary" aria-live="polite">
+                        {% if journey_progress_percent == 100 and order.status != "cancelled" %}
+                            <span class="order-journey__summary-label">مسیر سفارش تکمیل شده</span>
+                            <strong>همهٔ {{ journey_step_count }} مرحله پایان یافته</strong>
+                        {% elif order.status == "cancelled" %}
+                            <span class="order-journey__summary-label">این سفارش متوقف شده است</span>
+                            <strong>{{ journey_closed_count }} از {{ journey_step_count }} مرحله بسته شده</strong>
+                        {% elif active_journey_step %}
+                            <span class="order-journey__summary-label">مرحلهٔ جاری</span>
+                            <strong>{{ active_journey_step.number }} از {{ journey_step_count }} مرحله</strong>
+                        {% else %}
+                            <span class="order-journey__summary-label">وضعیت مسیر</span>
+                            <strong>{{ journey_closed_count }} از {{ journey_step_count }} مرحله</strong>
+                        {% endif %}
+                        <div class="order-journey__progress" role="progressbar" aria-label="پیشرفت مسیر سفارش" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ journey_progress_percent }}">
+                            <span style="width: {{ journey_progress_percent }}%"></span>
+                        </div>
+                        <small>{{ journey_progress_percent }}٪ پیشرفت</small>
+                    </div>
+                </header>
+
+                <ol class="order-journey__steps">
                     {% for step in journey_steps %}
-                        <li class="rounded-2xl border p-4 {% if step.pk == active_journey_step.pk %}border-orange-400 bg-orange-50{% else %}border-slate-200 bg-white{% endif %}">
-                            <div class="flex items-start gap-3">
-                                <span class="grid place-items-center w-9 h-9 shrink-0 rounded-full bg-slate-900 text-white font-black">{{ step.number }}</span>
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex flex-wrap justify-between gap-2">
-                                        <h3 class="font-black">{{ step.title }}</h3>
-                                        <span class="text-sm font-bold">{{ step.get_status_display }}</span>
+                        <li class="order-journey__step{% if step.status == 'completed' %} is-complete{% elif step.status == 'skipped' %} is-skipped{% elif active_journey_step and step.pk == active_journey_step.pk %} is-current{% else %} is-pending{% endif %}" data-step-status="{{ step.status }}">
+                            <span class="order-journey__marker" aria-hidden="true">{% if step.status == "completed" %}✓{% elif step.status == "skipped" %}–{% else %}{{ step.number }}{% endif %}</span>
+                            <article class="order-journey__card">
+                                <div class="order-journey__step-head">
+                                    <div>
+                                        <span class="order-journey__step-number">مرحلهٔ {{ step.number }}</span>
+                                        <h3>{{ step.title }}</h3>
                                     </div>
-                                    {% if step.public_description %}<p class="text-slate-600 mt-2">{{ step.public_description|linebreaksbr }}</p>{% endif %}
-                                    {% if step.customer_response %}<p class="mt-2 text-emerald-700">پاسخ ثبت‌شده: {{ step.customer_response }}</p>{% endif %}
-                                    {% if step.address_snapshot %}<p class="mt-2 text-slate-600">نشانی ثبت‌شده: {{ step.address_snapshot.full_name }}، {{ step.address_snapshot.province }}، {{ step.address_snapshot.city }}، {{ step.address_snapshot.address }} · کدپستی {{ step.address_snapshot.postal_code }}</p>{% endif %}
-                                    {% if step.pk == active_journey_step.pk and step.status == "waiting_customer" %}
+                                    <span class="order-journey__status">{{ step.get_status_display }}</span>
+                                </div>
+                                {% if step.public_description %}<p class="order-journey__description">{{ step.public_description|linebreaksbr }}</p>{% endif %}
+                                {% if step.completed_at %}<p class="order-journey__date">ثبت تکمیل: {{ step.completed_at|date:"Y/m/d H:i" }}</p>{% endif %}
+                                {% if step.customer_response %}<p class="order-journey__response"><strong>پاسخ ثبت‌شدهٔ شما:</strong> {{ step.customer_response }}</p>{% endif %}
+                                {% if step.address_snapshot %}<p class="order-journey__response"><strong>نشانی ثبت‌شده:</strong> {{ step.address_snapshot.full_name }}، {{ step.address_snapshot.province }}، {{ step.address_snapshot.city }}، {{ step.address_snapshot.address }} · کدپستی {{ step.address_snapshot.postal_code }}</p>{% endif %}
+                                {% if active_journey_step and step.pk == active_journey_step.pk and step.status == "waiting_customer" %}
+                                    <div class="order-journey__action">
+                                        <span class="order-journey__action-label">اقدام موردنیاز شما</span>
                                         {% if step.action_type == "payment" %}
                                             {% if quote %}
-                                                <a href="{{ order.get_quote_url }}" class="inline-flex mt-3 rounded-xl btn-primary px-5 py-3 font-bold">مشاهده پیش‌فاکتور و پرداخت مبلغ اضافه {{ step.requested_amount|intcomma }} تومان</a>
-                                                {% if step.paid_for_request %}<p class="mt-2 text-slate-600">پرداخت تأییدشده برای این درخواست: {{ step.paid_for_request|intcomma }} تومان از {{ step.requested_amount|intcomma }} تومان</p>{% endif %}
-                                            {% else %}<p class="mt-3 text-amber-700">پیش‌فاکتور هنوز برای این سفارش آماده نشده است.</p>{% endif %}
+                                                <a href="{{ order.get_quote_url }}" class="order-journey__button">مشاهدهٔ پیش‌فاکتور و پرداخت {{ step.requested_amount|intcomma }} تومان</a>
+                                                {% if step.paid_for_request %}<p class="order-journey__hint">پرداخت تأییدشده: {{ step.paid_for_request|intcomma }} تومان از {{ step.requested_amount|intcomma }} تومان</p>{% endif %}
+                                            {% else %}<p class="order-journey__hint is-warning">پیش‌فاکتور هنوز برای این سفارش آماده نشده است.</p>{% endif %}
                                         {% elif step.action_type == "confirm" and quote and quote.status != "accepted" %}
-                                            <a href="{{ order.get_quote_url }}" class="inline-flex mt-3 rounded-xl btn-primary px-5 py-3 font-bold">بررسی و تأیید پیش‌فاکتور</a>
+                                            <a href="{{ order.get_quote_url }}" class="order-journey__button">بررسی و تأیید پیش‌فاکتور</a>
                                         {% else %}
-                                            <form method="post" action="{% url 'website:customer_order_journey_response' order.id %}" class="mt-4 space-y-3">
+                                            <form method="post" action="{% url 'website:customer_order_journey_response' order.id %}" class="order-journey__form">
                                                 {% csrf_token %}
                                                 {% if step.action_type == "address" %}
-                                                    <label for="journey-address" class="block font-bold">نشانی تحویل را انتخاب کنید</label>
-                                                    <select id="journey-address" name="address_id" required class="form-input w-full rounded-xl border p-3">
+                                                    <label for="journey-address">نشانی تحویل را انتخاب کنید</label>
+                                                    <select id="journey-address" name="address_id" required class="form-input">
                                                         <option value="">انتخاب نشانی ذخیره‌شده</option>
                                                         {% for address in journey_addresses %}
                                                             <option value="{{ address.pk }}">{{ address.title }} · {{ address.province }}، {{ address.city }} · {{ address.address|truncatechars:65 }}</option>
                                                         {% endfor %}
                                                     </select>
-                                                    {% if not journey_addresses %}<p class="text-amber-700">ابتدا یک نشانی ثبت کنید: <a class="underline font-bold" href="{% url 'website:customer_addresses' %}">مدیریت نشانی‌ها</a></p>{% endif %}
+                                                    {% if not journey_addresses %}<p class="order-journey__hint is-warning">ابتدا یک نشانی ثبت کنید: <a href="{% url 'website:customer_addresses' %}">مدیریت نشانی‌ها</a></p>{% endif %}
                                                 {% elif step.action_type == "response" %}
-                                                    <label for="journey-response" class="block font-bold">پاسخ شما</label>
-                                                    <textarea id="journey-response" name="response" required maxlength="4000" rows="3" class="form-input w-full rounded-xl border p-3"></textarea>
+                                                    <label for="journey-response">پاسخ شما</label>
+                                                    <textarea id="journey-response" name="response" required maxlength="4000" rows="3" class="form-input"></textarea>
                                                 {% endif %}
-                                                <button type="submit" class="rounded-xl btn-primary px-5 py-3 font-bold">
+                                                <button type="submit" class="order-journey__button">
                                                     {% if step.action_type == "confirm" %}ثبت تأیید مشتری{% elif step.action_type == "address" %}ثبت نشانی{% else %}ارسال پاسخ{% endif %}
                                                 </button>
                                             </form>
                                         {% endif %}
-                                    {% endif %}
-                                </div>
-                            </div>
+                                    </div>
+                                {% elif active_journey_step and step.pk == active_journey_step.pk and step.status == "customer_replied" %}
+                                    <p class="order-journey__hint is-review">پاسخ شما ثبت شد؛ ادامهٔ مسیر پس از بررسی ادمین انجام می‌شود.</p>
+                                {% endif %}
+                            </article>
                         </li>
                     {% endfor %}
                 </ol>
