@@ -1,3 +1,5 @@
+## 2026-12-12 — Enamad trust seal on the homepage
+Status: LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING. The exact owner-supplied official Enamad markup is below the Home footer only. The dedicated deployment runner is limited to this template delta, no DB/static/media changes, and quota-safe verified rollback. Close after live Home HTTP/markup verification. See docs/phases/PHASE50_ENAMAD_HOME_EMBED.md.
 ## 2026-12-08 — Phase50.A2U customer order journey visual completion
 - [x] Preserve the existing seven-stage admin-owned workflow and owner-scoped customer actions.
 - [x] Add customer progress summary, visually distinct completed/current/pending/skipped states, timestamps and responsive action panel.

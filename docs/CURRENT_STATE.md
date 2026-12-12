@@ -1,3 +1,10 @@
+## 2026-12-12 — Enamad trust seal on homepage (LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING)
+- Production identity was read through the dedicated 3DPrintHub tunnel: clean Host branch release/phase50-a2j-hero-20260915, SHA 82fd59d0f99ab8ec2283ea9d0f94dafae2acfe89; corresponding GitHub release base verified.
+- Canonical D:\\projects\\3DPrintHub contains unrelated WIP and is preserved. Isolated Windows worktree is based on the verified Production release.
+- Change scope: render the exact owner-provided Enamad anchor/image markup below the Home footer only. No database, migrations, media, static collection, credentials, or Instagram actions.
+- cPanel quota check: 2,075,529,216 / 2,097,152,000 bytes used (~20.6 MiB free). Standard deploy reserve is incompatible; a dedicated template-only runner uses an 8 MiB floor, a real 4 MiB probe, checksummed template rollback, and no DB backup because no database state changes.
+- Local Bash syntax and fail-closed invalid-SHA gate pass; exact owner snippet source/render equality and Home-template compilation pass; Django system check passes with the existing Google-membership and CKEditor warnings. The cPanel logo endpoint returned HTTP 403 to a direct Windows fetch; the official snippet remains unchanged, and final display must be confirmed from the live page/browser.
+- Exact next task: push and merge the scoped candidate, deploy from GitHub through the dedicated tunnel, verify live Home HTTP/markup and logo rendering, then close this phase.
 ## 2026-12-08 — Phase50.A2U customer journey visual completion (IN_PROGRESS)
 - Starting release base: GitHub `release/phase50-a2u-order-journey-base-20261207` at `3137bf95faac4f36c2900a3e59ef3b7f30fac9ea`; isolated worktree `C:\Users\Emad-PC\.codex\worktrees\order-customer-polish\3DPrintHub`, branch `codex/order-customer-polish-release-20261208`. Canonical `D:\projects\3DPrintHub` has unrelated dirty WIP and remains untouched.
 - Production read-only identity: dedicated project route healthy; Host branch `release/phase50-a2j-hero-20260915`, runtime `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`, clean worktree, correct account/host.
