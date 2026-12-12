@@ -1,3 +1,5 @@
+## 2026-12-12 — Owner: place official Enamad seal on homepage
+Owner supplied the exact Enamad anchor/image code and asks it to be placed unchanged on 3dprinthub.ir homepage. Add it below the Home footer, keep the official remote logo and record code intact, publish through the dedicated GitHub-first Host route, and verify the live rendered Home. Do not alter the official snippet. No database, media, or social change.
 ## 2026-12-08 — Finish and publish the customer order wizard
 Status: `LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING`. Owner requested the seven-stage customer order workflow be visibly wizard-like, well designed, and published. Admin owns progression; the customer sees completed/current/waiting/pending states and can only submit the action requested for the active stage. Existing journey logic is already live; this follow-up polishes the customer detail surface only. Focused web tests 44/44 and runner contract 3/3 pass. Customer Order #1 browser UAT remains restricted to its rightful owner session; no ownership bypass or live order mutation.
 

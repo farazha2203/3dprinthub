@@ -1,3 +1,9 @@
+## 2026-12-12 — Host quota inspection for template-only deployment
+Observed: the Host shell has no quota command, and generic UAPI DiskUsage module loading fails. The account-level Quota get_local_quota_info read succeeded and showed 2,075,529,216 of 2,097,152,000 bytes used; filesystem df alone understates cPanel account quota.
+
+Correct handling: use cPanel StatsBar get_stats display=diskusage for the deploy gate. Keep the existing standard deployer's large reserve intact. For this no-database template-only change, use its dedicated runner with a real 4 MiB account probe, minimum free headroom, exact changed-file allowlist, source backup, and source rollback. Do not delete retained backups to force the release.
+
+Verification: live account quota was read through the 3DPrintHub reverse tunnel; deployment remains pending until runner and production checks complete.
 ## 2026-10-13 — Isolated worktree test environment has no `.env`
 **Observed:** the first Django test invocation from the clean Release worktree stopped during settings initialization because `DJANGO_SECRET_KEY` was absent. This was a Local test-environment setup issue, not an application/test failure.
 

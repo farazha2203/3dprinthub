@@ -1,3 +1,7 @@
+## 2026-12-12 — Enamad trust seal (in progress)
+- Added a Home-only partial containing the owner-provided Enamad HTML unchanged and included it below the homepage footer.
+- Added a narrowly scoped, quota-aware GitHub-to-Host deploy and rollback runner; no database, media, or static asset operation is in scope.
+- Production verification pending.
 ## 2026-12-08 — Phase50.A2U customer order journey presentation
 - Reworked the customer order detail journey as a clear seven-stage responsive wizard with current/completed/waiting/pending states, progress summary, completion times and focused action requests.
 - Kept journey transitions, customer ownership, quote/payment flow and database schema unchanged; no migration.
