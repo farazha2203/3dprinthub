@@ -187,3 +187,10 @@ The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b2
 - PR #80 was compared by tree content against the Release integration worktree. `ADMIN_UI_ORDERS_REPORTS_FA.md`, `TOOLCHAIN_AND_REFERENCES_FA.md`, and `ZARINPAL_INTEGRATION_FA.md` are byte-identical; `MASTER_WORKER_MISSION_FA.md` differs only by two trailing-space cleanups. Its `AGENTS.md` patch adds Remote Desktop as mandatory and removes 96 existing lines/rules, so the PR cannot be cherry-picked wholesale under the owner's explicit no-RDP instruction. Keep #80 Draft pending a safe branch/AGENTS reconciliation; no library doc is missing from this Release worktree.
 - GitHub PRs #34, #28, #26 and #25 were confirmed as marker-only validation probes explicitly labeled “do not merge”; all had no status checks. Closed them without merging or deleting their branches. PRs #79, #80, #84 and #85 remain open; #64 and #65 remain open for separate registry/library reconciliation.
 - Worktree list currently reports 14 checkouts. The old canonical manifest's changed-file inventory and protected Catalog parent row are historical only; no refreshed file-level status was collected for that protected checkout. Do not inspect or refresh it. The canonical `D:\projects\3DPrintHub` checkout itself remains owner WIP; its current branch/HEAD and six-behind relation were read earlier, but no file changes were made.
+
+
+### 2026-12-15 — Direct GitHub refresh
+
+- GitHub confirms PR #84 is open/Draft/mergeable at `e9ff2c8ccc925c9c20eeed06495e043e257d1473` and PR #85 is open/Draft/mergeable at `d4b186ec06b4b99e04d47e71439716035caf5269`; neither has status checks. The prior `6b88a96...` #85 SHA in an earlier checkpoint is superseded.
+- This check used direct Codex GitHub and local checkout access. Remote Desktop was not used. No protected Catalog Center path, Host state, Production setting, payment record, customer data, or backup was accessed or changed.
+- PR #84 payment/Admin/Store regressions: 52/52 PASS; isolated no-charge Store and service Sandbox E2E pass. Full fulfillment acceptance and Production activation remain open.

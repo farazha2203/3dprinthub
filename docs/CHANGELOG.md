@@ -1522,3 +1522,9 @@ Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR 
 - Reconciled current PR #84/#85 metadata and corrected delivery statuses: both Store and service Sandbox payment paths pass; payment edge cases and full order fulfillment remain open.
 - Replaced the stale next-work package with bounded payment/release gates. Explicitly excluded the owner's protected Windows app and all possible dependencies from further inspection/inventory/testing/cleanup; no Remote Desktop.
 - Production remains gateway-disabled; last recorded cPanel headroom is below deploy reserve. No deployment or backup deletion.
+
+
+## 2026-12-15 — Delivery state reconciliation
+
+- Refreshed the current GitHub PR #84/#85 head SHAs in the active work package and final delivery record; clarified that an earlier #85 SHA was a historical snapshot.
+- Recorded that verification proceeded through direct Codex local/GitHub access without Remote Desktop, preserving the protected Windows Catalog Center boundary.

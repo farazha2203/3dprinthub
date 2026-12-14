@@ -1936,3 +1936,12 @@ Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR 
 - Store and service quote no-charge ZarinPal Sandbox E2E passed; the combined code regression passed 49/49 on the preceding PR #84 code head. Remaining provider edge-case and full fulfillment acceptance are incomplete.
 - Production remains at the last recorded SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; gateway disabled. Last quota evidence is about 29 MB free, below required deployment reserve. No Host mutation, deploy, backup deletion, or live payment occurred in this continuation.
 - Exact next task: complete isolated payment edge-case acceptance, then refresh dedicated Host quota/rollback evidence; continue the G0-G6 matrix. Overall status remains IN_PROGRESS.
+
+
+## 2026-12-15 — Direct Codex state reconciliation
+
+- No Remote Desktop was used. Work continues from the isolated Codex checkout; the protected final Windows Catalog Center and its possible runtime/data dependencies remain completely excluded.
+- Fresh GitHub metadata: PR #84 remains open/Draft/mergeable at `e9ff2c8ccc925c9c20eeed06495e043e257d1473`; PR #85 remains open/Draft/mergeable at `d4b186ec06b4b99e04d47e71439716035caf5269`. Neither reports status checks. Local delivery worktree is `codex/final-delivery-route-20261214` at the matching #85 SHA, with no pending changes before this documentation refresh.
+- The preceding `6b88a96...` reference was an earlier snapshot and is superseded. Production remains at the last verified SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no Host, Production, payment, backup, or customer data was changed in this refresh.
+- Payment regression evidence remains 52/52 PASS at PR #84 head, plus isolated no-charge Store and service Sandbox E2E. Do not equate this with Production activation or complete order/fulfillment acceptance.
+- Exact next task: continue isolated payment and order-fulfillment acceptance; separately refresh dedicated Host capacity/rollback evidence before considering any release. Keep gateway disabled and preserve all backups.
