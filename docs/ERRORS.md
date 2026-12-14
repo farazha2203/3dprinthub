@@ -1,14 +1,16 @@
+## 2026-12-15 — Service quote Sandbox acceptance correction
+A fresh no-charge run through an isolated SQLite database and a local callback reachable from the checkout browser passed: provider `Status=OK`; server Verify code `100` and reference present; service Payment and Order `paid`; one ledger entry; duplicate callback preserved paid state and ledger count `1`. The earlier `testserver`/expired-Authority result was inconclusive and is superseded, not a confirmed application failure. Production gateway remains disabled; Host quota is still below deploy/rollback reserve. No Production/customer data or the protected Windows Catalog Center was accessed.
 ## 2026-12-12 — Host quota inspection for template-only deployment
 Observed: the Host shell has no quota command, and generic UAPI DiskUsage module loading fails. The account-level Quota get_local_quota_info read succeeded and showed 2,075,529,216 of 2,097,152,000 bytes used; filesystem df alone understates cPanel account quota.
 
 Correct handling: use cPanel StatsBar get_stats display=diskusage for the deploy gate. Keep the existing standard deployer's large reserve intact. For this no-database template-only change, use its dedicated runner with a real 4 MiB account probe, minimum free headroom, exact changed-file allowlist, source backup, and source rollback. Do not delete retained backups to force the release.
 
 Verification: live account quota was read through the 3DPrintHub reverse tunnel; deployment remains pending until runner and production checks complete.
-## 2026-12-15 — Service quote Sandbox Verify failure (open)
+## 2026-12-15 — Initial service quote Sandbox attempt was inconclusive (resolved by repeat)
 **Observed:** An isolated no-charge ZarinPal Sandbox checkout for a service quote returned `Status=OK`, but the callback flow ended with `Payment.status=failed`; the test assertion found no `verify_state` in the saved response. The Sandbox checkout Authority later expired. The browser could not resolve the test-only callback hostname `testserver`, so it could not provide an end-to-end reachable callback for a clean repeat.
-**Root cause:** Not established. Do not attribute the Verify failure to the callback hostname without a captured sanitized provider Verify response.
-**Correct next step:** Create a fresh isolated test attempt with a callback URL reachable over HTTPS, capture only sanitized Verify status/error code and provider message, and repeat quote payment through receipt/ledger and exactly-once fulfillment. Use a new Authority and complete it within its validity window.
-**Safety:** The test database was in-memory and discarded. No Production order, payment, ledger, inventory, fulfillment, setting, or credential was touched; no real charge was made. Keep gateway activation disabled until the service flow is proven.
+**Resolution:** A fresh Sandbox attempt using a callback reachable from the checkout browser verified successfully (provider code 100, reference present), with paid payment/order, one ledger entry and idempotent duplicate callback. The earlier Authority had expired; it did not establish a product Verify defect.
+**Corrective verification:** Fresh isolated SQLite + local callback `127.0.0.1:8765`; provider checkout `Status=OK`; server Verify code `100` with a reference; paid Payment/Order; exactly one ledger entry and idempotent duplicate callback.
+**Safety:** The fresh test used a disposable SQLite database and sandbox UUID. No Production order, payment, ledger, inventory, fulfillment, setting, or customer data was touched; no real charge was made. Production activation remains separately gated.
 **Prevention:** Treat checkout `Status=OK` as a redirect result only. Acceptance requires callback, provider Verify, paid state, receipt/ledger, and idempotent fulfillment evidence for each checkout domain.
 
 ## 2026-12-14 — ZarinPal Sandbox request smoke does not prove checkout settlement

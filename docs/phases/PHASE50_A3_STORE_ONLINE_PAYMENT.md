@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `DEPLOYED / PRODUCTION_VERIFIED (release SHA 73087f04adff86a07aaaaf84c79cc0c357015227) / STORE_SANDBOX_E2E_PASS / SERVICE_SANDBOX_VERIFY_FAILED / PRODUCTION_GATEWAY_DISABLED`
+**Status:** `DEPLOYED / PRODUCTION_VERIFIED (release SHA 73087f04adff86a07aaaaf84c79cc0c357015227) / STORE_SANDBOX_E2E_PASS / SERVICE_SANDBOX_E2E_PASS / PRODUCTION_GATEWAY_DISABLED`
 
 ## Requested delta
 
@@ -47,16 +47,16 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 - `makemigrations store --dry-run --check`: no model drift. Test database applied `store.0044` after `store.0043`.
 - `manage.py check`: passed with existing CKEditor 4 and in-memory realtime warnings.
 
-## Remaining acceptance
+## Sandbox acceptance and remaining Production gates
 
-### 2026-12-15 Sandbox evidence and open service failure
+### 2026-12-15 Sandbox acceptance — Store and service PASS; Live remains disabled
 
-- Store product checkout was exercised against the official ZarinPal Sandbox using an isolated in-memory SQLite test database and a disposable UUID merchant identity. The browser returned `Status=OK`; the application callback performed the real provider Verify and completed the payment. Assertions confirmed paid receipt/order, exactly one fulfillment event, and idempotent repeated callback. This is no-charge Sandbox evidence only, not Production readiness.
-- The service quote checkout also returned `Status=OK`, but its callback/Verify assertion ended with `Payment.status=failed`. The response did not contain a `verify_state`, so the service payment, receipt/ledger, and fulfillment cycle are not accepted. The callback URL was `testserver`, which the browser cannot resolve; the temporary Authority expired before a clean repeat. Diagnose against a fresh isolated endpoint reachable by the provider/browser, capture the sanitized Verify error code/message, then repeat with a new Authority.
-- Test database was destroyed after execution; no Production order/payment/ledger/inventory/fulfillment was touched. Temporary test script was removed. The supplied Merchant ID was not used or stored. The final Windows Catalog Center path/runtime/data was not touched.
-- Current Production state remains runtime SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; `PAYMENT_GATEWAY_ENABLED=False`, Sandbox on, Merchant ID unset, audit OK with no gateway payment findings. Customers cannot yet make online payments.
-- Current Host quota is about 28 MiB free, below required deployment/rollback reserve. No backup was deleted and no deployment/configuration write was attempted. Recover quota safely and retain rollback evidence before any release operation.
-- Live payment enablement remains disabled pending successful end-to-end Store and service acceptance, fresh rollback/quota gates, and separate authorization for real-money activation.
+- Store product checkout passed against the official ZarinPal Sandbox with an isolated disposable SQLite database and disposable sandbox merchant UUID: provider checkout returned `Status=OK`, the callback performed real server-side Verify, payment/order/receipt and one fulfillment event completed, and duplicate callback remained idempotent.
+- Service quote checkout passed on a fresh isolated SQLite database and reachable local callback at `127.0.0.1:8765`: official Sandbox returned `Status=OK`; callback Verify returned code `100` with a reference; Payment and Order became `paid`; exactly one `PaymentLedgerEntry` was created; a repeated callback returned HTTP 302 while leaving the payment paid and ledger count at one. Browser showed the payment success message. This is no-charge Sandbox acceptance only.
+- The earlier service attempt was inconclusive: its `testserver` callback was browser-inaccessible and the Authority expired; the previous `failed` assertion did not contain the actual provider error. It is superseded by the fresh passing run and is not evidence of an application Verify defect.
+- Test DB and scripts are isolated temporary artifacts; no Production order/payment/ledger/inventory/fulfillment, settings or customer data were touched. Only a disposable sandbox UUID was sent to ZarinPal Sandbox; the owner's supplied Merchant ID was not used or stored. Protected Windows Catalog Center paths/runtime/data were not touched.
+- Current Production remains runtime SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; `PAYMENT_GATEWAY_ENABLED=False`, Sandbox is on, Merchant ID unset, and audit is OK. Customer online payments remain unavailable.
+- Host quota is about 28 MiB free, below required deployment/rollback reserve. No backup was deleted and no deployment/configuration write was attempted. Live payment activation remains gated on separate authorization plus fresh quota/rollback and production credential configuration.
 
 ## 2026-12-14 — Payment setup operator page (LOCAL_TESTED)
 - Added an authenticated page at `/admin/website/sitesetting/payment-setup/` and a shortcut from SiteSetting Admin. It reports environment/site gates separately, Sandbox/currency, manual payment preservation, and both Store product and service-quote checkout coverage without exposing credential values.

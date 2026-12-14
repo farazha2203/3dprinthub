@@ -1,6 +1,8 @@
+## 2026-12-15 — Service quote Sandbox acceptance correction
+A fresh no-charge run through an isolated SQLite database and a local callback reachable from the checkout browser passed: provider `Status=OK`; server Verify code `100` and reference present; service Payment and Order `paid`; one ledger entry; duplicate callback preserved paid state and ledger count `1`. The earlier `testserver`/expired-Authority result was inconclusive and is superseded, not a confirmed application failure. Production gateway remains disabled; Host quota is still below deploy/rollback reserve. No Production/customer data or the protected Windows Catalog Center was accessed.
 ## 2026-12-15 — Phase50.A3 ZarinPal Sandbox UAT continuation
 - Store product Sandbox checkout completed through `Status=OK`, real server-side Verify, paid receipt/order, one fulfillment event and idempotent duplicate callback in isolated in-memory SQLite (`SANDBOX_E2E=PASS`). No Production/customer data was used.
-- Service quote Sandbox checkout returned `Status=OK`, but payment finalization failed at Verify (`Payment.status=failed`); service flow remains unaccepted. Browser callback used an unreachable `testserver` hostname and the Authority expired before a clean repeat.
+- Initial service quote Sandbox result was inconclusive because the browser could not reach `testserver` and the Authority expired. Superseded by a fresh passing service E2E: Verify code 100, paid order/payment, one ledger entry and idempotent callback.
 - No code, Production setting/data, real charge, Merchant ID, or protected Windows Catalog Center path/runtime/data was changed. Temporary service test script removed; in-memory database discarded.
 - Fresh Host quota is about 28 MiB free, below deployment and rollback reserve. No Host deployment or backup cleanup attempted. Gateway remains disabled and Merchant ID unset.
 

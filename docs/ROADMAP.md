@@ -1,3 +1,5 @@
+## 2026-12-15 — Service quote Sandbox acceptance correction
+A fresh no-charge run through an isolated SQLite database and a local callback reachable from the checkout browser passed: provider `Status=OK`; server Verify code `100` and reference present; service Payment and Order `paid`; one ledger entry; duplicate callback preserved paid state and ledger count `1`. The earlier `testserver`/expired-Authority result was inconclusive and is superseded, not a confirmed application failure. Production gateway remains disabled; Host quota is still below deploy/rollback reserve. No Production/customer data or the protected Windows Catalog Center was accessed.
 ## 2026-12-12 — Enamad trust seal on the homepage
 Status: LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING. The exact owner-supplied official Enamad markup is below the Home footer only. The dedicated deployment runner is limited to this template delta, no DB/static/media changes, and quota-safe verified rollback. Close after live Home HTTP/markup verification. See docs/phases/PHASE50_ENAMAD_HOME_EMBED.md.
 ## 2026-12-08 — Phase50.A2U customer order journey visual completion
@@ -1165,7 +1167,7 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 
 ## 2026-12-14 — Payment Admin reliability and ZarinPal setup
 - [x] Prove Store product Sandbox checkout, real callback Verify, paid receipt/order, exactly-once fulfillment event and idempotent repeated callback in isolated in-memory SQLite (2026-12-15; no Production data).
-- [ ] Diagnose service quote Sandbox Verify failure; use a fresh reachable HTTPS callback target and fresh Authority, then verify receipt/ledger and fulfillment exactly once.
+- [x] Verify service quote Sandbox callback using a fresh reachable local target and Authority; Verify code 100, paid Payment/Order, exactly one ledger entry and duplicate callback idempotency.
 - [ ] Refresh Host quota to the documented deploy/rollback reserve before any release; preserve existing rollback artifacts.
 - [ ] Keep Production gateway disabled until Store and service acceptance are complete and live activation is separately authorized.
 - [x] Add authenticated, secret-safe Payment Setup page and SiteSetting shortcut; display Store/service coverage and separate server/site readiness gates (Local 42 focused regressions pass).
