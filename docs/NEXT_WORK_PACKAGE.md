@@ -85,13 +85,17 @@ The owner clarified that the final Windows application is `D:\projects\3DPrintHu
 ### Refreshed Sandbox and execution evidence — 2026-12-15
 
 - Store Sandbox path passed through provider checkout, `Status=OK`, real server-side Verify, paid receipt/order, one fulfillment event and idempotent duplicate callback. Test used disposable UUID settings and in-memory SQLite; no Production/customer data or real-money charge.
-- Service quote Sandbox returned `Status=OK` but ended with `Payment.status=failed`. The response diagnostic did not establish the Verify failure code; the browser could not resolve the local `testserver` callback and the short-lived Authority expired. Do not mark service payment accepted.
-- Attempting a diagnostic with system Python 3.13 failed before Django setup (`allauth` missing); Python 3.12 also stopped before setup (`pymysql` missing; installed Django 5.2.16). No Sandbox request was sent. The temporary diagnostic script was removed. Do not install duplicate dependencies; locate the established Django 6.0.7 environment.
+- Fresh service quote Sandbox E2E passed through a browser-reachable callback: Verify code 100 with reference, paid Payment/Order, exactly one ledger entry, and idempotent duplicate callback. Earlier testserver/expired-Authority attempt was inconclusive and is superseded.
+- The first environment probes using system Python 3.13/3.12 failed before setup; the documented project venv at `D:\projects\3DPrintHub\.venv` is Django 6.0.7 and was used successfully for the isolated UAT.
 - Fresh project-router Health and read-only StatsBar passed. Production SHA remains `73087f04adff86a07aaaaf84c79cc0c357015227`; cPanel reports 1,971/2,000 MB and ~29 MB free, below required reserve. Preserve all rollback copies.
 - Direct local access only; no Remote Desktop. Protected final Windows Catalog Center remains untouched.
 
-Next executable sequence: identify the established Django 6.0.7 interpreter from existing project/runtime configuration without entering the protected Catalog Center or installing dependencies; reproduce service Verify with a fresh Sandbox Authority and capture sanitized provider error details; refresh G0 PR/worktree metadata inventories; continue the G2/G3 acceptance evidence. Keep online payments disabled, and do not deploy until the Host quota reserve gate passes.
+Next executable sequence: continue G0-G6 acceptance; refresh metadata-only GitHub/worktree inventories, resolve remaining exact-route Admin reports, and verify deployment capacity/rollback before any release consideration. Both Store and service Sandbox UAT now pass. Keep online payments disabled until live activation requirements and quota gates are met.
 
 ### Full payment regression — 2026-12-15
 
 Fresh full combined suite on exact PR #84 head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`: 49/49 PASS on Django 6.0.7 with in-memory SQLite, covering Admin readiness, Phase30 service payment, ZarinPal provider, Store gateway, and Store checkout. No external provider call or real transaction. Proceed to isolated Sandbox UAT only after resolving deployment capacity and using the protected credential path.
+
+### Service Sandbox retest — 2026-12-15
+
+Fresh official no-charge Sandbox checkout completed from an isolated SQLite database with a browser-reachable local callback. Provider returned `Status=OK`; server Verify code 100 with reference; Payment and Order became paid; one ledger entry remained one after duplicate callback. The browser displayed the success message. No Production/customer data or owner-supplied Merchant ID was used. The disposable test folder remains under `D:\projects\expert-runtime\temp\3dprinthub-service-sandbox-uat-20261215` after safe cleanup outside the repository was rejected; test server is stopped.
