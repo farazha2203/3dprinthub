@@ -1154,7 +1154,11 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Add customer/operator Verify-again for saved attempts, isolate manual receipts from Gateway entries, and gate late verified callbacks on the locked order/payment state; focused regression 40/40 PASS.
 - [x] Reproduce and identify Admin 500 causes: MySQL timezone conversion fails without Asia/Tehran timezone data; StoreOrder profit method has a bound-signature bug; ProductionJob profit uses a numeric format on escaped text.
 - [x] Add local correction and regression for 13 affected date-filter lists and both profit display bugs; 46 related tests PASS and read-only Host in-memory simulation renders all 13 lists HTTP 200.
-- [x] Commit/push the Admin correction and update Draft PR #82 at `2d8ef3b8108e1f68e0907191425b9c7075baf644`; GitHub reports mergeable and no CI checks.
+- [x] Commit/push the Admin correction at `2d8ef3b8108e1f68e0907191425b9c7075baf644`; latest docs-only PR #82 head `d474b8bffc2a1291f08bba7b7e5be5bc06d17348` is Draft/Open/MERGEABLE, no CI checks; PR body clarifies both SHAs.
+- [x] Authenticated Production read-only review of SiteSetting list and payment tab; confirmed existing payment switch is off, made no edits.
+- [x] Reopened owner URL `/admin/store/storepayment/`; HTTP 500 persists because candidate fix is not deployed; isolated 46-test suite passes.
+- [ ] Recover the dedicated Host tunnel/quota gate, then deploy the reviewed GitHub candidate and verify each reported 500 route.
+- [ ] Scope and implement the next local Admin onboarding/operations workflow phase (payment setup, orders and separate imported/manual products).
 - [ ] Complete responsive RTL browser QA and ZarinPal sandbox UAT.
 - [ ] Refresh cPanel quota/rollback reserve through the dedicated tunnel.
 - [ ] Only after Host gates pass, deploy approved GitHub commit and verify payment Admin, customer order, receipt and gateway readiness. Real-money/live merchant activation requires separate authorization.

@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `LOCAL_TESTED / GITHUB_UPDATED (Draft PR #82 head 2d8ef3b8108e1f68e0907191425b9c7075baf644) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
+**Status:** `LOCAL_TESTED / GITHUB_UPDATED (Draft PR #82 latest head d474b8bffc2a1291f08bba7b7e5be5bc06d17348; code verified at 2d8ef3b8108e1f68e0907191425b9c7075baf644) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
 
 ## Requested delta
 
@@ -49,8 +49,8 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 ## Remaining acceptance
 
-- Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout.
-- Push and review the local Admin correction in PR #82; verify the exact deployed candidate later on Production. Until then the observed Host 500s remain live.
+- Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout. The latest PR head is a docs-only checkpoint; the tested application change is commit `2d8ef3b8108e1f68e0907191425b9c7075baf644`. The latest PR head is a docs-only checkpoint; the tested application change is commit `2d8ef3b8108e1f68e0907191425b9c7075baf644`.
+- Reopened `/admin/store/storepayment/` on Production and confirmed HTTP 500 still persists because the local Admin correction is not deployed. Dedicated Host health now fails with a forcibly closed bridge transport; recover the 22024 route and verify reserve/rollback before deployment.
 - Verify exact Admin action visibility and responsive customer checkout/status-check views in an authenticated disposable browser session at desktop/mobile sizes.
 - Exercise the merchant sandbox with explicit test account procedure. Keep live merchant mode off until owner-authorized live UAT.
 - Resolve the refreshed Host quota/rollback reserve gate before any deploy. Do not edit MySQL timezone tables or Production source directly.

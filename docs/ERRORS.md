@@ -2695,3 +2695,10 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Verification:** 46 Admin/checkout/ZarinPal regression tests PASS on Django 6.0.7; `manage.py check` PASS with existing optional Google/CKEditor warnings; `makemigrations --check --dry-run` reports no changes; compile and `git diff --check` PASS. A read-only in-process Host simulation applied the candidate corrections only to memory and rendered all 13 affected changelists with HTTP 200 against current Production data.
 
 **Production safety/status:** no Host source, MySQL tables, settings, orders, payments, credentials, or cPanel state were changed. The actual live routes remain on the old deployed code and still need GitHub review, approved rollout, and post-deploy browser verification. cPanel quota reserve remains unverified. Do not directly alter shared MySQL timezone tables from the application account.
+
+
+## 2026-12-14 — `/admin/store/storepayment/` still returns Production 500; candidate fix not deployed
+**Observed:** Fresh authenticated browser navigation to the owner's exact StorePayment URL still renders the generic `Server Error (500)` page. This is expected because the date-range-filter correction is only in Draft PR #82 and Production was not changed. The earlier read-only in-process Production simulation rendered all 13 affected changelists with candidate changes applied in memory; that is not deployment evidence.
+**Local verification:** 46 Admin/Store/checkout/provider regressions pass on Django 6.0.7; system check passes with known Google/CKEditor warnings; migration drift check and diff check pass.
+**Rollout blocker:** the dedicated `project-host.ps1 -Project 3dprinthub -Health` request failed when the Host bridge forcibly closed the transport. No alternate route or direct Production edit was attempted. Current live failure remains open.
+**Prevention/next action:** recover only the project-owned 22024 route and verify Host identity/quota/rollback before an approved GitHub-based deployment; after release, check StorePayment and each exact owner-supplied route in authenticated browser.

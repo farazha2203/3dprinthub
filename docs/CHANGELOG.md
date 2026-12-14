@@ -1455,3 +1455,21 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Fixed the StoreOrder profit display's bound-method signature and ProductionJob profit formatting.
 - Confirmed on the live Host, read-only, that `CONVERT_TZ()` for `Asia/Tehran` returns `NULL`; with candidate corrections applied only in memory, all 13 live-data changelists rendered HTTP 200.
 - 46 related tests passed on Django 6.0.7. Production source, DB, settings and payment data remain unchanged; rollout is pending PR review and Host rollback gates.
+
+
+## 2026-12-14 — Admin payment setup read-only review
+- Reviewed the authenticated live SiteSetting list and payment tab. Payment settings were already separated into a form tab; the online-payment switch is off. No live settings were changed and no credentials were inspected.
+- Updated Draft PR #82 description and phase state to distinguish tested code SHA `2d8ef3b8108e1f68e0907191425b9c7075baf644` from latest docs-only PR head `d474b8bffc2a1291f08bba7b7e5be5bc06d17348`.
+- Next: define and implement a separate local Admin onboarding/workflow phase for payment readiness, orders, and product-source separation.
+
+
+## 2026-12-14 — Admin payment setup read-only review
+- Reviewed the authenticated live SiteSetting list and payment tab. Payment settings were already separated into a form tab; the online-payment switch is off. No live settings were changed and no credentials were inspected.
+- Updated Draft PR #82 description and phase state to distinguish tested code SHA `2d8ef3b8108e1f68e0907191425b9c7075baf644` from latest docs-only PR head `d474b8bffc2a1291f08bba7b7e5be5bc06d17348`.
+- Next: define and implement a separate local Admin onboarding/workflow phase for payment readiness, orders, and product-source separation.
+
+
+## 2026-12-14 — StorePayment Production 500 remains open
+- Reproduced the exact `/admin/store/storepayment/` error in the authenticated browser. Candidate fix remains local to PR #82; no Production mutation occurred.
+- Re-ran 46 related regressions, Django check, migration drift and diff hygiene; passed with documented optional warnings.
+- Dedicated Host health transport closed; deployment cannot proceed until that project route and fresh rollback capacity are verified.
