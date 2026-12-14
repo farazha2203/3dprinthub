@@ -1486,3 +1486,9 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Runner writes a separately invoked source/schema rollback script and checks backup size and free quota after all rollback artifacts have been created.
 - Added offline runner contract assertions and direct RequestFactory rendering for all 13 affected Admin changelists. Combined payment/Admin regressions pass 47/47.
 - Production unchanged; merge/release, actual Host reserve probe, deployment, live page verification and Sandbox UAT remain pending. Windows has no WSL distro, so local `bash -n` could not run.
+
+## 2026-12-14 — Phase 50.A.3 deployed and Admin 500s resolved
+- Merged PR #82 and deployed exact release SHA `73087f04adff86a07aaaaf84c79cc0c357015227` through the dedicated 3DPrintHub tunnel.
+- Passed real 48/32 MiB quota probes and created a verified source/.env/full-MySQL rollback (21,317,527 bytes) at `/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment`.
+- Applied Store.0044; empty migration plan, unchanged live order/payment state, callback token uniqueness, 13/13 Admin render smoke and public Home/Store checks all passed.
+- Authenticated browser verified StorePayment, Website Payment, Payment Ledger and SiteSetting pages now load. Gateway remains safely disabled because Merchant ID is not configured; Sandbox transaction UAT and live-payment acceptance remain pending.

@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `LOCAL_TESTED / GITHUB_UPDATED (Draft PR #82 current head 7e857986587fc5a63a105af656564bd0af7de823) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
+**Status:** `DEPLOYED / PRODUCTION_VERIFIED (release SHA 73087f04adff86a07aaaaf84c79cc0c357015227) / SANDBOX_UAT_BLOCKED_MERCHANT_ID_UNSET / LIVE_PAYMENTS_DISABLED`
 
 ## Requested delta
 
@@ -49,16 +49,16 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 ## Remaining acceptance
 
-- Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout. The branch now includes the scoped guarded A3 migration/deployment runner and its offline contract test.
-- Production `/admin/store/storepayment/` remains HTTP 500 until release. Dedicated Host route and identity are currently healthy; cPanel UAPI reports about 49.63 MiB nominal free. The runner must pass real 48/32 MiB reserve probes, create and verify a complete source/.env/MySQL rollback package under its size/headroom caps, and pass all identity/delta/payment guards before promotion. It stops before Git promotion if those conditions fail.
-- Verify exact Admin action visibility and responsive customer checkout/status-check views in an authenticated disposable browser session at desktop/mobile sizes.
-- Exercise the merchant sandbox with explicit test account procedure. Keep live merchant mode off until owner-authorized live UAT.
-- Do not edit MySQL timezone tables or Production source directly. Any Store.0044 schema change is applied only by the guarded runner after a fresh full backup.
-- Merge/release the tested PR from GitHub, invoke the guarded runner only through the dedicated tunnel, then verify every affected route live. After that, configure Merchant ID via hidden prompt, keep Sandbox enabled and complete provider Sandbox UAT; live payments stay disabled.
+- [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) merged; Production is deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- Guarded deployment passed real 48/32 MiB quota probes, full verified source/.env/MySQL backup (`/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment`, 21,317,527 bytes), Store.0044 migration, empty migration plan, unchanged real order/payment states, unique callback-token backfill, 13/13 read-only changelist renders, and public Home/Store HTTP 200.
+- Authenticated browser verified `/admin/store/storepayment/`, `/admin/website/payment/`, `/admin/website/paymentledgerentry/`, and `/admin/website/sitesetting/` now render. Payment settings form is available at `/admin/website/sitesetting/2/change/#phase49-admin-panel-5`.
+- Post-deploy masked configuration: SiteSetting switch is on, global `PAYMENT_GATEWAY_ENABLED=False`, Sandbox on, `ZARINPAL_MERCHANT_ID` unset. Therefore the checkout does not offer a live/online charge yet. Credentials are not entered through Django Admin; no credential value was supplied in this session.
+- Remaining: owner enters merchant ID through a secure, masked server-side secret channel; then run provider Sandbox request/callback/receipt/fulfillment UAT. Keep live charges disabled pending separate live acceptance. Other alleged 500 pages without exact URLs remain to be identified and checked.
+- Do not edit MySQL timezone tables or Production source directly. Any further Host change must come from GitHub through the dedicated tunnel with rollback evidence.
 
 ## 2026-12-14 — Admin 500 / merchant setup follow-up
 The dedicated 22024 route is now healthy. Production MySQL `CONVERT_TZ()` failure and related Admin rendering defects were reproduced; isolated no-schema correction passes 6/6 tests and covers 13 affected changelists. Production still returns 500 until deployment. Current quota is ~49.65 MiB nominally free; inspected same-phase rollback snapshots differ, so none was removed.
 
 Masked gateway state: SiteSetting online switch true; environment gateway disabled; `ZARINPAL_MERCHANT_ID` unset; Sandbox enabled; effective gateway readiness false. Credentials are intentionally supplied through Host `.env`, not Django Admin. `ZARINPAL_ACCESS_TOKEN` is not consumed by current provider adapter.
 
-Exact next: finish review and GitHub release of PR #82, then run `scripts/host/phase50_a3_store_online_payment_deploy.sh` through the dedicated project tunnel. If reserve/backup gate fails, stop and retain all rollback evidence. On success, verify live Admin routes, configure the Merchant ID using a hidden prompt, and run Sandbox checkout/callback/receipt UAT while live mode stays off.
+Exact next: establish an approved masked secret-entry channel for the owner-provided Merchant ID, without sending it in chat or storing it in Django Admin; then complete ZarinPal Sandbox checkout/callback/receipt UAT. Production Admin 500 repair and Store.0044 rollout are verified at `73087f04adff86a07aaaaf84c79cc0c357015227`.

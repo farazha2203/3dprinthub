@@ -1174,3 +1174,5 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Do not enable live charges until separately authorized live-merchant UAT.
 
 **2026-12-14 release-preparation update:** Scoped A3 deploy runner and rollback contract are implemented and covered by an offline self-test. A direct `RequestFactory` regression renders all 13 affected changelists. Combined payment/Admin tests pass 47/47. PR #82 remains Draft until this tested delta is pushed/reviewed. Dedicated tunnel is healthy; live cPanel reserve/backup proof is still required before promotion. No Production mutation has occurred.
+
+**2026-12-14 Production closeout:** PR #82 merged and A3 deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`. Real quota reserves, complete rollback, Store.0044, unchanged financial states, 13 Admin renders and authenticated checks of the four reported Admin routes passed. Remaining phase work is masked Merchant ID configuration and provider Sandbox UAT; live charges remain disabled. Diagnose further reported 500s from exact URLs only.
