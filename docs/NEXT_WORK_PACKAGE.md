@@ -44,3 +44,7 @@ Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Productio
 - Host refresh: clean Production at `73087f04adff86a07aaaaf84c79cc0c357015227`; filesystem 44%; 44 backup directories / 565284 KiB. `quota` utility is unavailable, so account quota remains unknown. No backup was deleted.
 - Review exact rollback checksums and restore coverage before any cleanup. Catalog Center is a live data directory, not Git; do not remove its database, logs, diagnostics, evidence or social assets based on name alone.
 - Semantic mapping and tests/PR/deploy attribution are still required before staging canonical or other dirty worktrees.
+
+
+- Verified latest A3 DB/env/source/rollback-script manifests, gzip, and source tar read-only; all pass. Older A2U and Enamad source manifests reference source files absent from those directories; classify intended historical restore scope before any deletion.
+- Filesystem is at 44% use. cPanel quota unavailable through Host shell (`quota` not installed); no cleanup is justified by capacity evidence alone.
