@@ -4,6 +4,12 @@ Observed: the Host shell has no quota command, and generic UAPI DiskUsage module
 Correct handling: use cPanel StatsBar get_stats display=diskusage for the deploy gate. Keep the existing standard deployer's large reserve intact. For this no-database template-only change, use its dedicated runner with a real 4 MiB account probe, minimum free headroom, exact changed-file allowlist, source backup, and source rollback. Do not delete retained backups to force the release.
 
 Verification: live account quota was read through the 3DPrintHub reverse tunnel; deployment remains pending until runner and production checks complete.
+## 2026-12-14 — ZarinPal Sandbox request smoke does not prove checkout settlement
+**Observed:** A direct request to the official ZarinPal Sandbox endpoint returned an Authority and sandbox checkout URL when run with a disposable UUID under temporary Django settings. Production `phase30_payment_audit` remains `OK`, while `gateway_ready=0` and `PAYMENT_GATEWAY_ENABLED=False`.
+**Boundary:** The smoke exercised only request creation. It did not visit checkout, execute callback Verify, create a StorePayment/ledger event, issue a receipt, or trigger fulfillment. No Production business state or setting changed.
+**Correct next step:** Configure the owner-provided Merchant ID through a masked Host secret channel and run the complete Sandbox path against an isolated test order/environment. Keep global Production checkout disabled until end-to-end acceptance. Do not equate Authority creation with a successful payment.
+**Prevention:** Record provider request, browser checkout, server Verify, ledger/receipt, and fulfillment as separate acceptance gates; a request-only probe is not Sandbox UAT.
+
 ## 2026-10-13 — Isolated worktree test environment has no `.env`
 **Observed:** the first Django test invocation from the clean Release worktree stopped during settings initialization because `DJANGO_SECRET_KEY` was absent. This was a Local test-environment setup issue, not an application/test failure.
 

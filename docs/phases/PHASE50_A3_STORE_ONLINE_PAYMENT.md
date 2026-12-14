@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `DEPLOYED / PRODUCTION_VERIFIED (release SHA 73087f04adff86a07aaaaf84c79cc0c357015227) / SANDBOX_UAT_BLOCKED_MERCHANT_ID_UNSET / LIVE_PAYMENTS_DISABLED`
+**Status:** `DEPLOYED / PRODUCTION_VERIFIED (release SHA 73087f04adff86a07aaaaf84c79cc0c357015227) / SANDBOX_REQUEST_SMOKE_PASS / FULL_SANDBOX_UAT_PENDING / LIVE_PAYMENTS_DISABLED`
 
 ## Requested delta
 
@@ -53,7 +53,10 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 - Guarded deployment passed real 48/32 MiB quota probes, full verified source/.env/MySQL backup (`/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment`, 21,317,527 bytes), Store.0044 migration, empty migration plan, unchanged real order/payment states, unique callback-token backfill, 13/13 read-only changelist renders, and public Home/Store HTTP 200.
 - Authenticated browser verified `/admin/store/storepayment/`, `/admin/website/payment/`, `/admin/website/paymentledgerentry/`, and `/admin/website/sitesetting/` now render. Payment settings form is available at `/admin/website/sitesetting/2/change/#phase49-admin-panel-5`.
 - Post-deploy masked configuration: SiteSetting switch is on, global `PAYMENT_GATEWAY_ENABLED=False`, Sandbox on, `ZARINPAL_MERCHANT_ID` unset. Therefore the checkout does not offer a live/online charge yet. Credentials are not entered through Django Admin; no credential value was supplied in this session.
-- Remaining: owner enters merchant ID through a secure, masked server-side secret channel; then run provider Sandbox request/callback/receipt/fulfillment UAT. Keep live charges disabled pending separate live acceptance. Other alleged 500 pages without exact URLs remain to be identified and checked.
+- Fresh Production audit: `phase30_payment_audit` returns `PHASE30_AUDIT=OK`, `gateway_ready=0`, with no gateway payments, pending attempts, stale attempts, paid-without-reference, missing ledger, or duplicate-reference findings. Existing Django warnings are CKEditor 4 support and in-memory realtime channels.
+- Authenticated live browser verified StorePayment, Website Payment, PaymentLedgerEntry, StorePaymentSettings, BusinessFinanceDashboard, StoreInvoice, CostEntry, and Command Center pages load. The online-payment readiness panel still correctly reports the gateway disabled and Merchant credential unset.
+- A direct provider request to the official Sandbox endpoint returned an Authority and a `sandbox.zarinpal.com` checkout URL using a disposable UUID under temporary Django settings. This was request-connectivity smoke only: no Production setting, order, payment row, ledger, receipt, stock, or fulfillment state changed. The Authority was not used for checkout or verification.
+- Remaining: securely configure the owner-provided Merchant ID through a masked Host secret channel; then run Sandbox checkout, callback verification, receipt/ledger, and exactly-once fulfillment against an isolated test order/environment. No isolated end-to-end test environment has yet been verified. Keep live charges disabled. Other reported 500s require their exact URLs for targeted diagnosis.
 - Do not edit MySQL timezone tables or Production source directly. Any further Host change must come from GitHub through the dedicated tunnel with rollback evidence.
 
 ## 2026-12-14 — Admin 500 / merchant setup follow-up

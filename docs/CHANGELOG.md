@@ -1,3 +1,9 @@
+## 2026-12-14 — Phase50.A3 Sandbox request smoke and live Admin recheck
+- Rechecked eight authenticated Production payment/finance Admin routes; all rendered. The known date-hierarchy Admin 500 repair is deployed at runtime SHA `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- `phase30_payment_audit` is `OK`; online gateway remains disabled, Sandbox remains enabled, and Merchant ID is not configured.
+- ZarinPal Sandbox request endpoint accepted a disposable UUID and returned an Authority/official Sandbox checkout host under temporary runtime settings. No order, StorePayment, ledger, inventory, or fulfillment state changed; checkout and callback were not exercised.
+- Full Sandbox UAT and masked Merchant ID configuration remain pending. No real charge or Production payment activation occurred.
+
 ## 2026-12-12 — Enamad trust seal (in progress)
 - Added a Home-only partial containing the owner-provided Enamad HTML unchanged and included it below the homepage footer.
 - Added a narrowly scoped, quota-aware GitHub-to-Host deploy and rollback runner; no database, media, or static asset operation is in scope.

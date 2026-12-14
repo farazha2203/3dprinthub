@@ -1167,10 +1167,11 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Reproduce the live Admin HTTP 500 and confirm the MySQL timezone-table/date-hierarchy root cause.
 - [x] Implement the no-schema Admin correction; add changelist render coverage for 13 payment/order/finance/source lists and two profit display regressions.
 - [x] Audit the credential contract and masked live state. Site switch is on, but the environment gateway and merchant credential are unset; Sandbox remains on.
-- [ ] Publish/review the minimal no-migration hotfix PR against the Production release base.
-- [ ] Resolve official cPanel quota headroom without deleting valid rollback evidence; meet project reserve and full-backup gates.
-- [ ] Deploy through the dedicated route and verify all affected Admin pages in Production.
-- [ ] Set the merchant ID through a masked Host prompt and complete provider-authorized Sandbox checkout, callback, receipt and fulfillment UAT.
+- [x] Publish/review and deploy the minimal no-migration Admin hotfix through the dedicated route; Production runtime is `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- [x] Resolve deploy quota/rollback gates and verify all 13 affected Admin changelists plus owner-reported payment routes in Production.
+- [x] Verify direct provider Sandbox request connectivity with a disposable UUID under temporary settings; no app or Production business state changed.
+- [ ] Set the owner-provided Merchant ID through a masked Host secret channel and complete Sandbox checkout, callback, receipt/ledger and exactly-once fulfillment UAT against an isolated test target.
+- [ ] Inspect any other reported 500 pages after their exact URLs are supplied; the eight verified finance/payment pages currently load.
 - [ ] Do not enable live charges until separately authorized live-merchant UAT.
 
 **2026-12-14 release-preparation update:** Scoped A3 deploy runner and rollback contract are implemented and covered by an offline self-test. A direct `RequestFactory` regression renders all 13 affected changelists. Combined payment/Admin tests pass 47/47. PR #82 remains Draft until this tested delta is pushed/reviewed. Dedicated tunnel is healthy; live cPanel reserve/backup proof is still required before promotion. No Production mutation has occurred.

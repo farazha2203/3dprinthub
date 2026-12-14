@@ -1,3 +1,8 @@
+## 2026-12-14 — Owner: finish ZarinPal online sales and fix remaining Admin errors
+Status: `ADMIN_500_REPAIR_PRODUCTION_VERIFIED / SANDBOX_REQUEST_SMOKE_PASS / FULL_UAT_PENDING`.
+
+Owner requests online ZarinPal checkout, payment receipt and completion of the sale cycle, and reports more Admin 500s. The known finance/payment 500 routes are repaired in Production at `73087f04adff86a07aaaaf84c79cc0c357015227`; eight authenticated finance/payment Admin pages currently load. A direct disposable-UUID Sandbox request passed without creating an application order/payment or changing Production business state. Merchant ID is not configured, online gateway remains disabled, and full Sandbox checkout/callback/receipt/ledger/fulfillment acceptance remains pending. Other reported 500s require their exact URLs.
+
 ## 2026-12-12 — Owner: place official Enamad seal on homepage
 Owner supplied the exact Enamad anchor/image code and asks it to be placed unchanged on 3dprinthub.ir homepage. Add it below the Home footer, keep the official remote logo and record code intact, publish through the dedicated GitHub-first Host route, and verify the live rendered Home. Do not alter the official snippet. No database, media, or social change.
 ## 2026-12-08 — Finish and publish the customer order wizard
