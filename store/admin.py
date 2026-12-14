@@ -286,14 +286,15 @@ class StorePaymentAdmin(admin.ModelAdmin):
         "order", "amount", "method", "status", "authority", "ref_id", "receipt_image",
         "idempotency_key", "callback_token", "raw_response", "note", "created_at", "updated_at", "paid_at",
     ]
-    actions = ["approve_payments", "reject_payments"]
+    actions = ["approve_payments", "reject_payments", "retry_gateway_verification"]
 
     @admin.display(description="وضعیت اتصال درگاه")
     def gateway_state(self, obj):
         if obj.method != "gateway":
             return "—"
         state = (obj.raw_response or {}).get("request_state", "") if isinstance(obj.raw_response, dict) else ""
-        if state in {"requesting", "unknown"}:
+        verify_state = (obj.raw_response or {}).get("verify_state", "") if isinstance(obj.raw_response, dict) else ""
+        if state in {"requesting", "unknown"} or verify_state in {"unknown", "not_verified", "amount_mismatch", "verified_order_terminal"}:
             return "نیازمند بررسی اپراتور"
         if state == "ready" and obj.status == "pending":
             return "منتظر بازگشت از درگاه"
@@ -302,6 +303,25 @@ class StorePaymentAdmin(admin.ModelAdmin):
         if obj.status == "paid":
             return "تأییدشده"
         return "در انتظار پرداخت"
+
+    @admin.action(description="تطبیق مجدد وضعیت با زرین‌پال (بدون ایجاد پرداخت جدید)")
+    def retry_gateway_verification(self, request, queryset):
+        from .phase50_store_gateway import reconcile_gateway_payment
+
+        counts = {"paid": 0, "unknown": 0, "not_verified": 0, "other": 0}
+        for payment in queryset.select_related("order"):
+            if payment.method != "gateway":
+                continue
+            result = reconcile_gateway_payment(payment.pk, actor=request.user)
+            if result in counts:
+                counts[result] += 1
+            else:
+                counts["other"] += 1
+        self.message_user(
+            request,
+            f"تطبیق زرین‌پال: تأییدشده {counts['paid']}، همچنان نامشخص {counts['unknown']}، تأییدنشده {counts['not_verified']}، خارج از شرایط {counts['other']}",
+            level=messages.INFO,
+        )
 
     def has_add_permission(self, request):
         return False

@@ -446,11 +446,17 @@ def checkout_view(request):
 @login_required
 def manual_payment_view(request, order_number):
     order = get_object_or_404(StoreOrder, order_number=order_number, user=request.user)
-    payment = order.payments.order_by("-created_at").first()
-    if not payment:
-        payment = StorePayment.objects.create(order=order, amount=order.total_amount, method="bank_transfer")
     if order.payment_status == "paid":
         return redirect(order.get_absolute_url())
+    if order.payments.filter(method="gateway", status="pending").exists():
+        messages.warning(request, "وضعیت پرداخت آنلاین این سفارش هنوز نهایی نشده است؛ برای جلوگیری از پرداخت تکراری، ابتدا وضعیت آن را در صفحه سفارش بررسی کنید.")
+        return redirect("store:order_detail", order_number=order.order_number)
+    payment = order.payments.filter(method="bank_transfer", status__in=["pending", "awaiting_review"]).order_by("-created_at").first()
+    if payment and payment.status == "awaiting_review":
+        messages.info(request, "رسید قبلی ثبت شده و در انتظار بررسی است؛ تا اعلام نتیجه رسید دیگری جایگزین نکنید.")
+        return redirect("store:order_detail", order_number=order.order_number)
+    if not payment:
+        payment = StorePayment.objects.create(order=order, amount=order.total_amount, method="bank_transfer")
     form = ManualPaymentForm(request.POST or None, request.FILES or None, instance=payment)
     if request.method == "POST" and form.is_valid():
         payment = form.save(commit=False)
@@ -822,12 +828,21 @@ def order_detail_view(request, order_number):
     )
     shipment = getattr(order, "shipment", None)
     invoice = getattr(order, "invoice", None)
+    gateway_payments = [payment for payment in order.payments.all() if payment.method == "gateway" and payment.status == "pending"]
+    pending_gateway_payment = next((payment for payment in gateway_payments if payment.authority), None)
+    latest_bank_receipt = next(
+        (payment for payment in order.payments.all() if payment.method == "bank_transfer" and payment.status == "awaiting_review"),
+        None,
+    )
     return render(request, "store/order_detail.html", {
         "order": order,
         "shipment": shipment,
         "invoice": invoice,
         "events": order.events.filter(is_public=True),
         "return_requests": order.return_requests.all(),
+        "pending_gateway_payment": pending_gateway_payment,
+        "gateway_attempt_incomplete": bool(gateway_payments),
+        "latest_bank_receipt": latest_bank_receipt,
     })
 
 

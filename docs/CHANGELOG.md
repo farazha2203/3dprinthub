@@ -1444,3 +1444,8 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Implemented the Store checkout ZarinPal request/verify flow, callback token, amount/currency snapshot, idempotent fulfillment, safe payload redaction, and operator attention for ambiguous attempts. 28 focused gateway/payment tests passed; draft PR #82 is at `327eb4096c5f44d4d5cca3d1e5d5dd35f0f380c2`.
 - cPanel Errors was read after session recovery; latest visible messages were Passenger restart markers without a correlated Admin payment traceback. Previous quota was 99.04%; estimated safe compaction recovered about 31.8 MB, but refreshed account quota remains unavailable and deployment is blocked on the runner reserve check.
 - Production source/database and merchant credentials remain unchanged. Live charges/refunds, merge, deployment, browser sandbox UAT and Admin 500 diagnosis remain pending.
+## 2026-12-14 — Store payment reconciliation and receipt isolation (local tested)
+- Added safe customer and operator Verify-again actions for saved ZarinPal attempts; reconciliation reuses the saved Authority and amount and cannot create a duplicate payment request.
+- Kept ambiguous provider results pending and visible for review; the existing idempotent payment completion remains the only path to paid/fulfillment state.
+- Prevented manual bank-transfer receipt submission from overwriting or changing a pending/failed Gateway ledger record.
+- Full focused payment/checkout regression: 40 tests passed after callback-state, customer ownership, and receipt-review safeguards. No live charge, credential change, Production mutation, or deployment.

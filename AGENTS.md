@@ -41,3 +41,21 @@ Use PLANNED, IN_PROGRESS, IMPLEMENTED, LOCAL_TESTED, GITHUB_UPDATED, DEPLOYED, P
 At session end `docs/CURRENT_STATE.md` must show what changed, what passed/failed, current branch/approved commit, production status, known issues, remaining work and exact next task.
 
 READ DOCS -> VERIFY STATE -> CHECK PREVIOUS ERRORS -> IMPLEMENT -> TEST LOCAL/CI -> DOCUMENT -> COMMIT/PUSH -> DEPLOY FROM GITHUB -> VERIFY PRODUCTION
+
+## Shared UI/UX library — mandatory for meaningful interface changes
+
+Before a meaningful Admin, customer portal, dashboard, form, wizard, navigation, table/card, or design-system change, read the applicable documents under `docs/library/ui-ux/`, starting with its index, engineering playbook, adoption checklist and topic map. Preserve this repository's current design system; verify RTL/LTR, responsive behavior, keyboard/focus, contrast, real operational states and actionable error/success feedback. Do not use placeholder operational data. Use screenshots and browser QA for meaningful visual changes.
+
+## Shared engineering reference library
+
+Before relevant engineering work, consult `docs/library/engineering/ENGINEERING_REFERENCE_LIBRARY_FA.md`, `shared/REGISTRY.md` and the official documentation for the installed version. Repository/runtime/Host evidence and current official docs outrank book examples. Do not import a new framework or dependency just because a reference suggests it.
+
+## 3D Print Hub project-specific toolchain and delivery rules
+
+Before meaningful admin, customer portal, wizard, order, quote, dashboard/report, 3D-file or payment work, read the applicable project library and master mission:
+- `docs/library/3dprinthub/MASTER_WORKER_MISSION_FA.md`
+- `docs/library/3dprinthub/TOOLCHAIN_AND_REFERENCES_FA.md`
+- `docs/library/3dprinthub/ADMIN_UI_ORDERS_REPORTS_FA.md`
+- `docs/library/3dprinthub/ZARINPAL_INTEGRATION_FA.md` for payment/finance work, alongside `docs/PHASE30_ONLINE_PAYMENT_GATEWAY_FA.md`.
+
+Preserve SmartBase Admin and Django/Tailwind architecture unless a separately justified decision is approved. Use Context7/official versioned docs and Build Web Apps/Figma for meaningful design work where available, then verify actual browser flows with Browser/Playwright and relevant DevTools diagnostics. Prefer native SmartBase components and real data. Follow bounded specialist-review, security, visual and operational acceptance requirements. Do not expose secrets or perform live gateway transactions/Production activation without applicable explicit authorization. Tool availability must be verified; do not claim use of an unavailable integration.

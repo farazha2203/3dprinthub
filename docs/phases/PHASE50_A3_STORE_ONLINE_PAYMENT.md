@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `LOCAL_TESTED / GITHUB_UPDATED (DRAFT PR #82) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
+**Status:** `LOCAL_TESTED (current local candidate) / GITHUB_UPDATED (prior Draft PR #82 checkpoint only) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
 
 ## Requested delta
 
@@ -27,11 +27,17 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 - Callback token and exact Authority must match. Only a successful provider Verify with `ref_id` marks the order paid.
 - Repeated callbacks do not re-consume reserved stock or create duplicate invoice/commission/production/event work.
 - Provider PAN/hash values are redacted before persistence. A network-ambiguous create request is blocked from automatic retry to avoid duplicate charges.
-- Existing manual receipt route remains available.
+- Existing manual receipt route remains available as a separate payment record; it cannot overwrite an unresolved Gateway attempt.
+- Customer and operator reconciliation only Verify the saved Authority and amount. A timeout stays pending and is surfaced for review; a confirmed result uses the existing idempotent fulfillment boundary.
+- Callback finalization rechecks payment/order state under locks. A verified late payment for a cancelled/refunded order is recorded with verify state `verified_order_terminal` and its provider reference while order/payment status remains pending and is not auto-fulfilled. Incomplete/mismatched callbacks cannot cancel a valid pending attempt.
+- Manual receipts already awaiting review cannot be replaced from a stale form; paid orders no longer create a fresh transfer row when their payment page is opened.
+- Customer order detail exposes a CSRF-protected, owner-scoped status-check action when a usable Authority exists. Ambiguous create requests without an Authority direct the customer to support instead of starting another potentially chargeable attempt.
+- Gateway Verify states `unknown`, `not_verified`, and `amount_mismatch` are visible to operators and available through a permission-protected Admin reconciliation action.
 
 ## Regression evidence
 
-- `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 28 passed.
+- The four focused suites `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 40 passed on the current local candidate, including the final callback/UI hardening.
+- Added regressions for order ownership, stale bank-receipt resubmission, accurate receipt-review success messaging, incomplete callbacks, cancelled-order late verification, and state change during provider verification.
 - `store.test_phase50_store_gateway.StorePaymentAdminRouteTests`: passed within the suite; four Admin list URLs and the SiteSetting change form returned 200 locally.
 - `makemigrations store --dry-run --check`: no model drift. Test database applied `store.0044` after `store.0043`.
 - `manage.py check`: passed with existing CKEditor 4 and in-memory realtime warnings.
@@ -40,7 +46,7 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 - Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout.
 - Investigate Host 500s from a fresh correlated traceback; local GET smoke test does not identify/fix the Production exception.
-- Add operator reconciliation for uncertain provider requests and verification timeouts.
-- Render checkout, payment review, receipt and invoice pages in an authenticated disposable browser session at desktop/mobile sizes.
+- Verify exact Admin action visibility and responsive customer checkout/status-check views in an authenticated disposable browser session at desktop/mobile sizes.
 - Exercise the merchant sandbox with explicit test account procedure. Keep live merchant mode off until owner-authorized live UAT.
-- Push an isolated reviewed commit, deploy from GitHub using the dedicated 3DPrintHub reverse tunnel, run migration and Production smoke checks, then document exact runtime SHA.
+- Resolve the refreshed Host quota/rollback reserve gate and obtain a fresh correlated traceback for the reported Admin 500s before any deploy.
+- Push an isolated reviewed commit; deploy from GitHub using the dedicated 3DPrintHub reverse tunnel only after the documented Host reserve and rollback gates pass. Run migration and Production smoke checks, then document exact runtime SHA.

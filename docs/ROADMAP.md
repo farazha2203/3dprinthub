@@ -1144,8 +1144,14 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Add Store checkout ZarinPal path with existing manual payment preserved and server-side verification/idempotent fulfillment; draft PR #82 at `327eb4096c5f44d4d5cca3d1e5d5dd35f0f380c2`.
 - [x] Add secret-safe gateway readiness and operator attention visibility for ambiguous requests.
 - [ ] Review/merge PR after exact-source review and available CI evidence.
-- [ ] Implement operator reconciliation and safe customer recovery for request/verification timeouts.
+- [x] Implement operator reconciliation and safe customer recovery for request/verification timeouts; expanded local suite includes customer recovery and receipt state checks.
 - [ ] Capture fresh correlated exceptions for reported Production Admin 500s and fix the root cause locally.
 - [ ] Authenticated desktop/mobile RTL browser QA and ZarinPal sandbox UAT.
 - [ ] Refresh cPanel account quota; proceed only if exact guarded deploy reserve and rollback requirements pass.
 - [ ] Deploy approved GitHub SHA through the dedicated tunnel, verify migrations/runtime/checkout receipt cycle; keep live-money activation gated on separate explicit authorization.
+## 2026-12-14 — Phase 50.A.3 Store payment and Admin workflow
+- [x] Add gated Store ZarinPal checkout with server-side verification, idempotent fulfillment, invoice/receipt and preserved manual transfer.
+- [x] Add customer/operator Verify-again for saved attempts, isolate manual receipts from Gateway entries, and gate late verified callbacks on the locked order/payment state; focused regression 40/40 PASS.
+- [ ] Complete local Admin/order UI browser review and final code gates; update PR #82.
+- [ ] Capture fresh correlated evidence for reported Production Admin 500s and refresh cPanel quota/rollback reserve through the dedicated tunnel.
+- [ ] Only after Host gates pass, deploy approved GitHub commit and verify payment Admin, customer order, receipt and gateway readiness. Real-money/live merchant activation requires separate authorization.
