@@ -1480,3 +1480,9 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Added regression coverage for all 13 affected changelist routes and both profit helpers; 6/6 focused Admin tests pass.
 - Related Store checkout/provider integration suites pass 46/46 on the isolated payment candidate. No schema or Production state changed.
 - Production deployment awaits verified quota reserve and rollback capacity.
+
+## 2026-12-14 — A3 guarded release preparation
+- Added a Host identity/SHA-pinned GitHub-only runner for Store.0044 with strict delta, real quota reserve, rollback backup/checksum, no-live-gateway, financial-state preservation, migration and 13-list Admin render gates.
+- Runner writes a separately invoked source/schema rollback script and checks backup size and free quota after all rollback artifacts have been created.
+- Added offline runner contract assertions and direct RequestFactory rendering for all 13 affected Admin changelists. Combined payment/Admin regressions pass 47/47.
+- Production unchanged; merge/release, actual Host reserve probe, deployment, live page verification and Sandbox UAT remain pending. Windows has no WSL distro, so local `bash -n` could not run.

@@ -366,3 +366,10 @@ The guarded runner passed with a fresh 48 MiB quota probe. Verified rollback `/h
 - Fresh cPanel UAPI quota: 2,045,063,168 / 2,097,152,000 bytes used (~49.65 MiB nominal free); filesystem `df` is not account quota authority.
 - Compared current same-phase A2U rollback snapshots: source and SQL checksums differ. Do not delete these, `.trash`, media, logs or other rollback evidence to force deployment.
 - Payment Admin correction has no migration or DB write. Still require official quota plus real reserve and fresh verified rollback before GitHub promotion. Production remains unchanged.
+
+## 2026-12-14 — Phase 50.A.3 guarded Store payment rollout
+- Candidate runner: `scripts/host/phase50_a3_store_online_payment_deploy.sh`, invoked only through `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub` after GitHub release-branch merge.
+- Pinned baseline `ffacd85efb97a056d5065207e02b9afaf02b0c25`, Host branch `release/phase50-a2j-hero-20260915`, project root `/home/sfkilvrs/3dprinthub`, MySQL `sfkilvrs_EmiAdmin_3dprinthub`. It requires strict allowlisted ancestry and exactly Store.0044; it does not use another route or direct file transfer.
+- Fresh UAPI nominal free reading during preparation: 52,088,832 bytes (~49.63 MiB). Runner must prove sequential real 48 and 32 MiB reservations, retain at least 16 MiB after full source/.env/MySQL rollback, and keep rollback package below 28 MiB. No backup cleanup is part of this phase.
+- Before migration it verifies exact live payment/order states and keeps `PAYMENT_GATEWAY_ENABLED=False`, `ZARINPAL_SANDBOX=True`; after migration it verifies payment/order states unchanged, unique callback-token backfill, 13 Admin renders, public GETs, preserved stderr SHA and exact clean target SHA.
+- No runner execution or Host/Production mutation has occurred yet. Local Python contract self-test and 47 Django regressions pass. Local Bash syntax was unavailable because WSL has no installed distro.

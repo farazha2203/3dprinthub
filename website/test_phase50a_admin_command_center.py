@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 from django.contrib import admin
 from django.contrib.auth import get_user_model
-from django.test import TestCase, override_settings
+from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 
 from store.models import (
@@ -120,6 +120,36 @@ class Phase50AAdminCommandCenterTests(TestCase):
                     f"admin:{model._meta.app_label}_{model._meta.model_name}_changelist"
                 )
                 response = self.client.get(route)
+                self.assertEqual(response.status_code, 200)
+
+    def test_direct_changelist_view_render_matches_readonly_production_smoke(self):
+        models = (
+            Payment,
+            PaymentLedgerEntry,
+            StorePayment,
+            StoreOrder,
+            FilamentPurchase,
+            CostEntry,
+            ProductionJob,
+            AffiliatePayout,
+            ExchangeRateSnapshot,
+            MaterialMarketPriceSnapshot,
+            ExternalSourceFetchLog,
+            BambuFilamentCatalogItem,
+            BambuFilamentPriceHistory,
+        )
+        factory = RequestFactory()
+        for model in models:
+            with self.subTest(model=model.__name__):
+                model_admin = admin.site._registry[model]
+                request = factory.get(
+                    f"/admin/{model._meta.app_label}/{model._meta.model_name}/"
+                )
+                request.user = self.admin_user
+                request.session = {}
+                request._messages = []
+                response = model_admin.changelist_view(request)
+                response.render()
                 self.assertEqual(response.status_code, 200)
 
     def test_existing_order_and_production_profit_columns_render(self):

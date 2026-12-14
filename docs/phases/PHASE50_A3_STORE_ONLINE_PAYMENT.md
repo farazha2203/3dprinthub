@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `LOCAL_TESTED / GITHUB_UPDATED (Draft PR #82 latest head d474b8bffc2a1291f08bba7b7e5be5bc06d17348; code verified at 2d8ef3b8108e1f68e0907191425b9c7075baf644) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
+**Status:** `LOCAL_TESTED / GITHUB_UPDATED (Draft PR #82 current head 7e857986587fc5a63a105af656564bd0af7de823) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
 
 ## Requested delta
 
@@ -40,7 +40,7 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 - Fresh Host reproduction confirmed MySQL `CONVERT_TZ(..., 'Asia/Tehran')` returns `NULL` while `USE_TZ=True`; affected Admin lists failed in `date_hierarchy` conversion with Django's “Are time zone definitions for your database installed?” ValueError. MySQL migration plan is empty; this is not schema drift.
 - All date-hierarchy Admins now use Django's date-range list filter instead. Fixed two additional live changelist render errors: the StoreOrder profit display had an incorrect bound-method signature, and ProductionJob profit applied numeric formatting after `format_html()` escaped the number to text.
 - Host read-only in-process changelist rendering, with the candidate fixes applied only in memory, returned HTTP 200 for all 13 affected payment/order/finance/source lists. Production files, settings and database were not changed.
-- Combined local Admin, ZarinPal provider, Store gateway and Store checkout regression: 46 tests passed on Django 6.0.7. The Admin regression renders all 13 relevant lists and checks both profit display helpers.
+- Combined local Admin, ZarinPal provider, Store gateway and Store checkout regression: 47 tests passed on Django 6.0.7. The Admin regression directly renders all 13 relevant ModelAdmin changelists and checks both profit display helpers.
 - The four focused suites `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 40 passed on the current local candidate, including the final callback/UI hardening.
 - Added regressions for order ownership, stale bank-receipt resubmission, accurate receipt-review success messaging, incomplete callbacks, cancelled-order late verification, and state change during provider verification.
 - `store.test_phase50_store_gateway.StorePaymentAdminRouteTests`: passed within the suite; four Admin list URLs and the SiteSetting change form returned 200 locally.
@@ -49,16 +49,16 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 ## Remaining acceptance
 
-- Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout. The latest PR head is a docs-only checkpoint; the tested application change is commit `2d8ef3b8108e1f68e0907191425b9c7075baf644`. The latest PR head is a docs-only checkpoint; the tested application change is commit `2d8ef3b8108e1f68e0907191425b9c7075baf644`.
-- Reopened `/admin/store/storepayment/` on Production and confirmed HTTP 500 still persists because the local Admin correction is not deployed. Dedicated Host health now fails with a forcibly closed bridge transport; recover the 22024 route and verify reserve/rollback before deployment.
+- Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout. The branch now includes the scoped guarded A3 migration/deployment runner and its offline contract test.
+- Production `/admin/store/storepayment/` remains HTTP 500 until release. Dedicated Host route and identity are currently healthy; cPanel UAPI reports about 49.63 MiB nominal free. The runner must pass real 48/32 MiB reserve probes, create and verify a complete source/.env/MySQL rollback package under its size/headroom caps, and pass all identity/delta/payment guards before promotion. It stops before Git promotion if those conditions fail.
 - Verify exact Admin action visibility and responsive customer checkout/status-check views in an authenticated disposable browser session at desktop/mobile sizes.
 - Exercise the merchant sandbox with explicit test account procedure. Keep live merchant mode off until owner-authorized live UAT.
-- Resolve the refreshed Host quota/rollback reserve gate before any deploy. Do not edit MySQL timezone tables or Production source directly.
-- Push an isolated reviewed commit; deploy from GitHub using the dedicated 3DPrintHub reverse tunnel only after the documented Host reserve and rollback gates pass. Run migration and Production smoke checks, then document exact runtime SHA.
+- Do not edit MySQL timezone tables or Production source directly. Any Store.0044 schema change is applied only by the guarded runner after a fresh full backup.
+- Merge/release the tested PR from GitHub, invoke the guarded runner only through the dedicated tunnel, then verify every affected route live. After that, configure Merchant ID via hidden prompt, keep Sandbox enabled and complete provider Sandbox UAT; live payments stay disabled.
 
 ## 2026-12-14 — Admin 500 / merchant setup follow-up
 The dedicated 22024 route is now healthy. Production MySQL `CONVERT_TZ()` failure and related Admin rendering defects were reproduced; isolated no-schema correction passes 6/6 tests and covers 13 affected changelists. Production still returns 500 until deployment. Current quota is ~49.65 MiB nominally free; inspected same-phase rollback snapshots differ, so none was removed.
 
 Masked gateway state: SiteSetting online switch true; environment gateway disabled; `ZARINPAL_MERCHANT_ID` unset; Sandbox enabled; effective gateway readiness false. Credentials are intentionally supplied through Host `.env`, not Django Admin. `ZARINPAL_ACCESS_TOKEN` is not consumed by current provider adapter.
 
-Exact next: publish and deploy the minimal Admin fix only after official quota/reserve and verified rollback gates pass. Then set merchant ID through a masked Host prompt and perform Sandbox checkout/callback/receipt UAT. Keep live mode off.
+Exact next: finish review and GitHub release of PR #82, then run `scripts/host/phase50_a3_store_online_payment_deploy.sh` through the dedicated project tunnel. If reserve/backup gate fails, stop and retain all rollback evidence. On success, verify live Admin routes, configure the Merchant ID using a hidden prompt, and run Sandbox checkout/callback/receipt UAT while live mode stays off.
