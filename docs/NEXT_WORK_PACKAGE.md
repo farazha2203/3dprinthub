@@ -7,13 +7,13 @@ Scope: read-only GitHub/Local/Host reconciliation plus documentation in isolated
 
 ## Verified baseline
 
-- Remote Desktop device Emad-NewCom is online.
 - Canonical Local: `D:\projects\3DPrintHub`, branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723`, 94 status entries.
 - Canonical branch is six commits behind origin.
-- 13 worktrees: canonical plus seven dirty noncanonical and five clean worktrees.
-- GitHub PR #84 is open/Draft at `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`; #80 and #79 are also open/Draft. Older CI-probe PRs need classification.
+- Current `git worktree list` reports 14 checkouts; committed inventory CSVs still describe 13 and require a safe metadata-only refresh. Do not enter or inspect the protected final Windows Catalog Center checkout or its related paths.
+- GitHub PR #84 is open/Draft at `4ea8b92bd41156abcfe0859510bf219092cfc602`; it remains mergeable with no status/check runs. PR #80 and #79 remain open/Draft at the last verified snapshot; refresh before disposition. Older CI-probe PRs need classification.
 - Release base: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`.
 - Last historical Production evidence: `73087f04adff86a07aaaaf84c79cc0c357015227`; refresh required.
+- Owner explicitly prohibited Remote Desktop. Use direct local command-line execution only; do not invoke Remote Desktop tools.
 
 ## Steps
 
@@ -33,8 +33,8 @@ Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Productio
 ## New evidence and corrections
 
 - Exact canonical inventory is 96 unique paths (65 modified, 31 untracked); see docs/g0-canonical-wip-manifest.csv. It includes byte length and SHA-256 for each current working-copy file; it does not assert ownership or approval.
-- Host refresh confirms clean Production HEAD 73087f04adff86a07aaaaf84c79cc0c357015227 on elease/phase50-a2j-hero-20260915 via the project router.
-- D:\projects\3dprinthub-catalog-manager is data storage, not a Git checkout; identify its executable/runtime owner read-only before any cleanup.
+- Host refresh confirms clean tracked Production HEAD `73087f04adff86a07aaaaf84c79cc0c357015227` on `release/phase50-a2j-hero-20260915` via the project router. Current StatsBar reports 1,971/2,000 MB used (~29 MB free), below the 32/48 MiB deployment reserve; no deployment or backup deletion.
+- The final Windows Catalog Center and possible runtime/data dependencies are excluded from inspection, testing, edits and cleanup by the owner's explicit instruction.
 
 
 ## Refreshed inventory / cleanup gate
@@ -82,7 +82,15 @@ The owner clarified that the final Windows application is `D:\projects\3DPrintHu
 - Owner supplied the Merchant ID in chat, but Production Host has not been configured with it. Keep the environment gateway disabled and do not copy the value into Git, logs, or documentation.
 - Final Windows Catalog Center plus possible runtime/data dependencies remain completely excluded from inspection, tests, changes, and cleanup.
 
-Next executable sequence: continue exact-URL Admin error triage; separately review and prepare PR #84 for acceptance; establish authorized deploy headroom without deleting verified backups; then configure the provider through the protected masked Host path and run isolated Sandbox payment/receipt/fulfillment acceptance. No live charge before Sandbox acceptance and independent live authorization.
+### Refreshed Sandbox and execution evidence — 2026-12-15
+
+- Store Sandbox path passed through provider checkout, `Status=OK`, real server-side Verify, paid receipt/order, one fulfillment event and idempotent duplicate callback. Test used disposable UUID settings and in-memory SQLite; no Production/customer data or real-money charge.
+- Service quote Sandbox returned `Status=OK` but ended with `Payment.status=failed`. The response diagnostic did not establish the Verify failure code; the browser could not resolve the local `testserver` callback and the short-lived Authority expired. Do not mark service payment accepted.
+- Attempting a diagnostic with system Python 3.13 failed before Django setup (`allauth` missing); Python 3.12 also stopped before setup (`pymysql` missing; installed Django 5.2.16). No Sandbox request was sent. The temporary diagnostic script was removed. Do not install duplicate dependencies; locate the established Django 6.0.7 environment.
+- Fresh project-router Health and read-only StatsBar passed. Production SHA remains `73087f04adff86a07aaaaf84c79cc0c357015227`; cPanel reports 1,971/2,000 MB and ~29 MB free, below required reserve. Preserve all rollback copies.
+- Direct local access only; no Remote Desktop. Protected final Windows Catalog Center remains untouched.
+
+Next executable sequence: identify the established Django 6.0.7 interpreter from existing project/runtime configuration without entering the protected Catalog Center or installing dependencies; reproduce service Verify with a fresh Sandbox Authority and capture sanitized provider error details; refresh G0 PR/worktree metadata inventories; continue the G2/G3 acceptance evidence. Keep online payments disabled, and do not deploy until the Host quota reserve gate passes.
 
 ### Full payment regression — 2026-12-15
 

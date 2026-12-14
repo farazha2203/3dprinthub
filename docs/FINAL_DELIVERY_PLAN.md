@@ -28,7 +28,7 @@ The canonical dirty status was grouped as 21 website, 14 store, 17 admin, 22 Cat
 
 ### Worktree snapshot
 
-Remote Desktop inventory, 2026-12-14: 13 worktrees, including canonical. Seven noncanonical worktrees were dirty; five were clean.
+Read-only Git worktree metadata inventory, 2026-12-14: 13 worktrees, including canonical. Seven noncanonical worktrees were dirty; five were clean. Owner subsequently prohibited Remote Desktop; continue with direct local command-line access only and do not invoke Remote Desktop tools.
 
 | Worktree | Branch / HEAD | Dirty entries | Disposition |
 |---|---|---:|---|
@@ -38,7 +38,7 @@ Remote Desktop inventory, 2026-12-14: 13 worktrees, including canonical. Seven n
 | `phase50-a2s-order-admin-thumbnails\3DPrintHub` | `codex/phase50-a2s-order-admin-thumbnails-release @ 0a585704` | 0 | Trace PR and deployed parity |
 | `storepayment-admin-hotfix-20261214\3DPrintHub` | `codex/storepayment-admin-hotfix-20261214 @ ffacd85e` | 10 | Preserve; no upstream |
 | `worker-mission-20261214\3DPrintHub` | `codex/phase50-worker-mission-20261214 @ 33ed2543` | 95 | Preserve; overlaps canonical |
-| `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ ef8c7c8a` | 0 | PR #84; focused Local tests 42/42 |
+| `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ 4ea8b92b` | 0 | PR #84; code tests 49/49 at prior code head; Store Sandbox E2E pass; service Verify open/fail |
 | `zarinpal-store-20261214\3DPrintHub` | `codex/a3-prod-closeout-20261214 @ bb03b090` | 0 | Trace PR/base and deployed parity |
 | `D:\projects\3DPrintHub-a2z-a2r-converge` | `wip/phase50-a2z-w5-manual-product-20260927 @ 2946a6cb` | 57 | Preserve; 48 Catalog, 9 docs |
 | `D:\projects\3DPrintHub-a2z-a2r-converge-social-assets` | `social-assets-buffer @ ba948841` | 8 | Preserve; 7 docs, 1 other |
@@ -48,7 +48,7 @@ Remote Desktop inventory, 2026-12-14: 13 worktrees, including canonical. Seven n
 
 ### GitHub pull request snapshot
 
-- PR #84: open/Draft, head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`; payment setup readiness page. Its title/body were corrected to match the actual change.
+- PR #84: open/Draft, current head `4ea8b92bd41156abcfe0859510bf219092cfc602`; authenticated payment setup/readiness page plus latest Sandbox evidence docs. Code regression is 49/49 at the code candidate; Store Sandbox E2E passes, service Verify remains unresolved.
 - PR #80: open/Draft worker UI/payment documentation; based on `main@834ba6c`, not the current release base. Do not retarget or merge by assumption.
 - PR #79: open/Draft Enamad closeout.
 - Several older CI/validation PRs still need individual classification by changed files, checks, and ancestry.
@@ -75,7 +75,7 @@ With isolated test data, prove:
 
 Preserve the existing seven-stage workflow, immutable financial ledger, canonical Catalog product/variant identity, and reconciliation. Do not use real orders, customer files, or social publication as test fixtures.
 
-## G4 — ZarinPal Sandbox and financial integrity (IN_PROGRESS; Sandbox UAT pending)
+## G4 — ZarinPal Sandbox and financial integrity (IN_PROGRESS; Store Sandbox passed, service Verify unresolved)
 
 Last verified evidence says Production gateway disabled and Merchant ID unset. PR #84 adds an authenticated secret-safe setup/readiness page and does not collect credentials. The owner supplied a Merchant ID in chat; never copy it to Git, logs, tests, database, or browser fields. Use protected Host secret operations. Do not enable live mode or charge/refund real money before Sandbox and independent acceptance.
 
@@ -163,6 +163,16 @@ The final Windows Catalog Center and its possible runtime/data dependencies rema
 - Owner boundary remains in force: the final Windows Catalog Center and its possible runtime/data dependencies were not inspected, tested, changed, or deleted.
 
 Exact next work: resolve the insufficient cPanel deploy reserve through an authorized capacity/retention decision while preserving verified rollback copies; continue read-only Admin 500 triage for exact URLs not yet supplied; then complete secret-safe Sandbox setup and isolated request/callback/Verify/receipt/fulfillment UAT before any live enablement.
+
+### Live-state continuation — 2026-12-15
+
+- Canonical `D:\projects\3DPrintHub` is still branch `wip/phase50-a2l-owner-qa-20260917` at `77067a0902669a47f40dbdd28e6b231b581ba723`, 94 status entries and six commits behind origin. It remains untouched. `git worktree list` currently reports 14 checkouts; prior CSV inventories record 13, so the inventory needs a fresh metadata-only refresh. Do not query or inspect the protected final Windows Catalog Center checkout or its runtime/data dependencies.
+- PR #84 is still open, Draft, and mergeable. Its current head is `4ea8b92bd41156abcfe0859510bf219092cfc602`; this adds only payment evidence/roadmap documentation to the existing setup/readiness implementation. GitHub reports no status/check runs. The PR #84 code regression evidence remains 49/49 at its prior code head; those tests did not exercise the new documentation commit as code.
+- Official no-charge Sandbox UAT now proves the Store path through checkout, `Status=OK`, real provider Verify, paid receipt/order, one fulfillment event, and duplicate-callback idempotency in isolated in-memory SQLite. A separate service-quote checkout returned `Status=OK` but ended with `Payment.status=failed`; the saved diagnostic did not establish the provider failure code, so service acceptance remains FAIL/OPEN. The temporary DB was destroyed; no Production/customer data or real charge was involved.
+- A fresh read-only Host router Health passed. Host remains `nphost4.parsblog.com`, release branch `release/phase50-a2j-hero-20260915`, HEAD `73087f04adff86a07aaaaf84c79cc0c357015227`. cPanel StatsBar reports 1,971/2,000 MB and 99% used, leaving about 29 MB, below the guarded 32/48 MiB deployment reserves. No deployment or backup deletion occurred.
+- Direct system execution used no Remote Desktop. The final Windows Catalog Center and its related paths were not opened, tested, edited, or cleaned.
+- The fresh diagnostic-script attempt selected system Python 3.13 (missing `allauth`) and then Python 3.12 (missing `pymysql`, Django 5.2.16); both stopped before Django setup/provider request. No new Sandbox transaction was created. The exact temporary script was removed. Use the already verified project test environment; do not install duplicate dependencies to force a diagnostic.
+- Next: identify the established Django 6.0.7 test interpreter without inspecting protected app paths; rerun service Sandbox diagnostics with a new Authority and safely captured provider error code/message. Continue G0 by refreshing metadata-only worktree/PR inventories and advancing the acceptance matrix. Keep payments disabled and preserve all backups/WIP.
 
 ### PR #84 payment regression refresh — 2026-12-15
 
