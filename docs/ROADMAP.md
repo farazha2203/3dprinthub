@@ -1164,6 +1164,10 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Only after Host gates pass, deploy approved GitHub commit and verify payment Admin, customer order, receipt and gateway readiness. Real-money/live merchant activation requires separate authorization.
 
 ## 2026-12-14 — Payment Admin reliability and ZarinPal setup
+- [x] Prove Store product Sandbox checkout, real callback Verify, paid receipt/order, exactly-once fulfillment event and idempotent repeated callback in isolated in-memory SQLite (2026-12-15; no Production data).
+- [ ] Diagnose service quote Sandbox Verify failure; use a fresh reachable HTTPS callback target and fresh Authority, then verify receipt/ledger and fulfillment exactly once.
+- [ ] Refresh Host quota to the documented deploy/rollback reserve before any release; preserve existing rollback artifacts.
+- [ ] Keep Production gateway disabled until Store and service acceptance are complete and live activation is separately authorized.
 - [x] Add authenticated, secret-safe Payment Setup page and SiteSetting shortcut; display Store/service coverage and separate server/site readiness gates (Local 42 focused regressions pass).
 - [ ] Enter Merchant ID through protected Host Environment (owner action); Sandbox E2E all the way through callback, verify, receipt/ledger and fulfillment.
 - [x] Reproduce the live Admin HTTP 500 and confirm the MySQL timezone-table/date-hierarchy root cause.

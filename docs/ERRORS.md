@@ -4,6 +4,13 @@ Observed: the Host shell has no quota command, and generic UAPI DiskUsage module
 Correct handling: use cPanel StatsBar get_stats display=diskusage for the deploy gate. Keep the existing standard deployer's large reserve intact. For this no-database template-only change, use its dedicated runner with a real 4 MiB account probe, minimum free headroom, exact changed-file allowlist, source backup, and source rollback. Do not delete retained backups to force the release.
 
 Verification: live account quota was read through the 3DPrintHub reverse tunnel; deployment remains pending until runner and production checks complete.
+## 2026-12-15 — Service quote Sandbox Verify failure (open)
+**Observed:** An isolated no-charge ZarinPal Sandbox checkout for a service quote returned `Status=OK`, but the callback flow ended with `Payment.status=failed`; the test assertion found no `verify_state` in the saved response. The Sandbox checkout Authority later expired. The browser could not resolve the test-only callback hostname `testserver`, so it could not provide an end-to-end reachable callback for a clean repeat.
+**Root cause:** Not established. Do not attribute the Verify failure to the callback hostname without a captured sanitized provider Verify response.
+**Correct next step:** Create a fresh isolated test attempt with a callback URL reachable over HTTPS, capture only sanitized Verify status/error code and provider message, and repeat quote payment through receipt/ledger and exactly-once fulfillment. Use a new Authority and complete it within its validity window.
+**Safety:** The test database was in-memory and discarded. No Production order, payment, ledger, inventory, fulfillment, setting, or credential was touched; no real charge was made. Keep gateway activation disabled until the service flow is proven.
+**Prevention:** Treat checkout `Status=OK` as a redirect result only. Acceptance requires callback, provider Verify, paid state, receipt/ledger, and idempotent fulfillment evidence for each checkout domain.
+
 ## 2026-12-14 — ZarinPal Sandbox request smoke does not prove checkout settlement
 **Observed:** A direct request to the official ZarinPal Sandbox endpoint returned an Authority and sandbox checkout URL when run with a disposable UUID under temporary Django settings. Production `phase30_payment_audit` remains `OK`, while `gateway_ready=0` and `PAYMENT_GATEWAY_ENABLED=False`.
 **Boundary:** The smoke exercised only request creation. It did not visit checkout, execute callback Verify, create a StorePayment/ledger event, issue a receipt, or trigger fulfillment. No Production business state or setting changed.
