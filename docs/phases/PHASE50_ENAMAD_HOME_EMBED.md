@@ -1,6 +1,6 @@
 # Phase50 — Enamad trust seal on Home
 Date: 2026-12-12
-Status: LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING
+Status: PRODUCTION_VERIFIED
 
 ## Requested delta
 Place the owner-provided Enamad HTML unchanged on the public homepage so visitors can open the official trust record by clicking its official remotely served logo.
@@ -27,5 +27,8 @@ A separate Home partial contains the exact HTML supplied by the owner. It is inc
 - Requested code literal and placement reviewed against the provided snippet.
 - Bash syntax and fail-closed invalid-SHA check pass. Exact source/render snippet comparison and Home-template compilation pass. Django system check passes with existing Google-membership and CKEditor warnings.
 - A direct Windows request to the Enamad logo endpoint received HTTP 403. The supplied official URL is unchanged; final logo rendering must be checked from the live page/browser, noting the Enamad notice allows up to 24 hours for display.
-- GitHub CI, git hygiene, and live Home HTML remain release gates.
-- Final status and exact GitHub/Production SHAs are recorded after deployment.
+- GitHub release / Host runtime SHA: `ffacd85efb97a056d5065207e02b9afaf02b0c25` (PR #78 merged).
+- The dedicated Host runner passed after a fresh quota check (1979/2000 MiB; bounded 4 MiB reserve probe passed). It retained rollback at `/home/sfkilvrs/3dprinthub-deploy-backups/20261212-194758-phase50-enamad-home` (26,949 bytes); no DB/media/static writes.
+- Live Home returned HTTP 200 (68,455 HTML bytes) and contained the exact official logo URL, verification code, and anchor. Production `manage.py check` passed with pre-existing CKEditor4 and in-memory realtime warnings.
+- The logo endpoint returned HTTP 403 to a direct request without the site referrer. The exact official markup is in the live HTML; visible logo rendering may take up to 24 hours per Enamad's supplied notice. Browser pixel-level rendering is not independently verified.
+- Deployment and live HTML verification are complete; visual logo verification is the only follow-up, after Enamad's propagation window.
