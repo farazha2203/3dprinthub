@@ -1438,5 +1438,5 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 ## 2026-12-14 — Store ZarinPal online checkout (local tested)
 - Added a gated online-payment choice to Store checkout, preserving the existing manual-transfer flow.
 - Added callback-token-based ZarinPal start/verify flow, exact amount/currency snapshots, safe provider-data redaction, and idempotent order/invoice/fulfillment completion.
-- Added a customer invoice/receipt link after successful payment and regression coverage for callback replay and Authority mismatch.
-- 27 focused existing/new payment tests passed; migration check reported no model drift. Draft [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) is open. No merchant credential, live payment, or Production deployment was performed. See `docs/phases/PHASE50_A3_STORE_ONLINE_PAYMENT.md`.
+- Added a customer invoice/receipt link after successful payment, a safe gateway-readiness message in SiteSetting Admin, and an operator attention status for ambiguous gateway requests.
+- 28 focused existing/new payment tests passed; migration check reported no model drift. Draft [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) is open. No merchant credential, live payment, or Production deployment was performed. See `docs/phases/PHASE50_A3_STORE_ONLINE_PAYMENT.md`.

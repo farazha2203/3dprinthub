@@ -1133,6 +1133,7 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 ## 2026-12-14 — Store online payment and financial completion
 - [x] Add an environment and SiteSetting gated ZarinPal option to Store checkout while preserving bank transfer.
 - [x] Add per-payment callback token, store the exact provider amount/currency snapshot, verify callback server-to-server, and finalize invoice/inventory/production once.
+- [x] Show secret-safe gateway readiness in SiteSetting Admin and flag ambiguous gateway attempts in the payment queue.
 - [x] Add local mocked checkout, callback, idempotency, and Admin changelist regression coverage.
 - [x] Publish isolated implementation for review in draft [PR #82](https://github.com/farazha2203/3dprinthub/pull/82); merge remains pending.
 - [ ] Add operator reconciliation and clear customer recovery for provider request/verification timeouts; keep ambiguous requests blocked from duplicate initiation.

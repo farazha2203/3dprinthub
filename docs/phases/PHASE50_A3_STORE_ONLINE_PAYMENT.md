@@ -31,8 +31,8 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 ## Regression evidence
 
-- `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 27 passed.
-- `store.test_phase50_store_gateway.StorePaymentAdminRouteTests`: passed within the suite; the four Admin list URLs returned 200 locally.
+- `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 28 passed.
+- `store.test_phase50_store_gateway.StorePaymentAdminRouteTests`: passed within the suite; four Admin list URLs and the SiteSetting change form returned 200 locally.
 - `makemigrations store --dry-run --check`: no model drift. Test database applied `store.0044` after `store.0043`.
 - `manage.py check`: passed with existing CKEditor 4 and in-memory realtime warnings.
 

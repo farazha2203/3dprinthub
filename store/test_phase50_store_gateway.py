@@ -151,3 +151,10 @@ class StorePaymentAdminRouteTests(TestCase):
             with self.subTest(route=route):
                 response = self.client.get(reverse(route))
                 self.assertEqual(response.status_code, 200)
+
+    def test_site_settings_change_form_displays_safe_gateway_readiness(self):
+        setting = SiteSetting.objects.create(online_payment_enabled=False)
+        response = self.client.get(reverse("admin:website_sitesetting_change", args=[setting.pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "وضعیت آمادگی درگاه")
+        self.assertNotContains(response, "ZARINPAL_MERCHANT_ID")
