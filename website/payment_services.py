@@ -302,7 +302,8 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
         return payment, "failed"
 
     with transaction.atomic():
-        locked = Payment.objects.select_for_update().select_related("quote", "quote__order").get(pk=payment.pk)
+        quote = Quote.objects.select_for_update().select_related("order").get(pk=payment.quote_id)
+        locked = Payment.objects.select_for_update().get(pk=payment.pk)
         if locked.status == "paid":
             _create_payment_ledger(locked, metadata={"verify": result.raw_response, "idempotent": True})
             return locked, "paid"
@@ -314,6 +315,18 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
             locked.failed_at = timezone.now()
             locked.save(update_fields=["status", "failed_at", "raw_response", "provider_status_code", "provider_message", "updated_at"])
             return locked, "failed"
+        if quote.order.status == "cancelled":
+            locked.status = "pending"
+            locked.ref_id = str(result.ref_id or "")
+            locked.raw_response = {
+                **(result.raw_response if isinstance(result.raw_response, dict) else {}),
+                "verify_state": "verified_order_terminal",
+            }
+            locked.provider_message = "درگاه پرداخت را تأیید کرد، اما سفارش لغو شده و به بررسی مالی نیاز دارد."
+            locked.save(update_fields=[
+                "status", "ref_id", "raw_response", "provider_status_code", "provider_message", "updated_at",
+            ])
+            return locked, "reconciliation"
         locked.save(update_fields=["raw_response", "provider_status_code", "provider_message", "updated_at"])
 
     paid = mark_payment_paid(

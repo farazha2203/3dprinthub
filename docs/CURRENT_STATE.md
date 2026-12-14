@@ -1917,3 +1917,8 @@ Current Host runtime SHA was verified by the successful deploy runner; live brow
 - Post-deploy configuration is masked: SiteSetting online-payment switch true, global gateway `False`, Sandbox true, Merchant ID not configured. Online checkout remains safely unavailable until the owner provides the merchant identifier through an approved masked secret-entry channel. No credential was read, no real payment was initiated, and no Sandbox transaction was run.
 - After deployment a fresh 16 MiB allocate/fsync/remove probe passed. cPanel UAPI continued to report 51,367,936 bytes free; this reported figure was not treated as conclusive by itself.
 - Remaining: securely configure Merchant ID, complete sandbox request/callback/receipt/fulfillment UAT, then inspect additional pages only if their exact failing URLs are supplied. Keep real charges disabled.
+## 2026-12-15 — Late verified callback reconciliation fix
+
+- Fixed the service quote callback race: a successful provider Verify arriving after its Order was cancelled now stores the provider reference and `verified_order_terminal` evidence, leaves Payment pending for Finance, creates no ledger entry, and preserves the cancelled Order.
+- The new regression failed before the fix and passed afterward. Combined payment/Admin/Store suites: **50/50 PASS** on Django 6.0.7 with in-memory SQLite. Django check passed with the existing CKEditor 4 and in-memory realtime warnings; migration check reported no changes; Python AST syntax and `git diff --check` passed.
+- No schema, Production, real payment, customer data, or protected Windows application paths were changed. PR #84 remains the isolated implementation branch; exact SHA will be recorded after commit/push.

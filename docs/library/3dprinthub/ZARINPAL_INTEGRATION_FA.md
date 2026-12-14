@@ -17,6 +17,8 @@ ZarinPlus با زرین‌پال یکی فرض نشود. فقط منبع رسم�
 ## ۲. آنچه در سورس/سند موجود دیده شد
 Adapter درخواست و verify، مبلغ integer تومان سایت، تبدیل IRT بدون ضریب یا IRR ×10، timeout و sandbox/production URL، پذیرش request code=100 با Authority و verify code=100/101 با ref_id در adapter. phase30 پرداخت بیعانه/full/balance و manual را توصیف می‌کند، callback_token، مالکیت، مبلغ محاسبه سمت سرور، event_key و gate فعال‌سازی دوبخشی؛ تست‌های mock برای واحد پول و code101 در مخزن موجودند. اجرای آنها، رفتار live و فعال بودن terminal در این نوبت تایید نشده. استرداد API واقعی طبق phase30 در آن فاز به پنل اضافه نشده بود؛ وضعیت فعلی دوباره بررسی شود.
 
+تکمیل امنیتی فعلی: اگر Verify موفق پس از لغو سفارش خدماتی برگردد، callback مرجع را با `verify_state=verified_order_terminal` نگه می‌دارد و پرداخت را در حالت pending برای بررسی مالی می‌گذارد؛ سفارش لغوشده را فعال نمی‌کند و Ledger نمی‌سازد. Regression ایزوله برای این حالت افزوده شد.
+
 ## ۳. قرارداد endpoint فعلی در مخزن (نه ادعای تایید live)
 | عملیات | Production default | Sandbox default |
 |---|---|---|

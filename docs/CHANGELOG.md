@@ -1502,3 +1502,8 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Authenticated browser verified StorePayment, Website Payment, Payment Ledger and SiteSetting pages now load. Gateway remains safely disabled because Merchant ID is not configured; Sandbox transaction UAT and live-payment acceptance remain pending.
 - Added authenticated ZarinPal Payment Setup page with masked readiness state, setup instructions and Store/service checkout coverage. No credential persistence, Production activation, or live payment was performed. Local focused payment/Admin regression: 42/42 passed.
 - Added authenticated ZarinPal Payment Setup page with masked readiness state, setup instructions and Store/service checkout coverage. No credential persistence, Production activation, or live payment was performed. Local focused payment/Admin regression: 42/42 passed.
+## 2026-12-15 — Reconcile late verified service payments
+
+- Prevented a late successful ZarinPal Verify from marking a cancelled service order paid or creating a ledger credit. Preserve its provider reference and `verified_order_terminal` state for Finance review; keep the order cancelled and payment pending.
+- Added a regression proving the failure before the fix and passing after it. Combined payment/Admin/Store tests pass 50/50; system check, no-migration check, AST syntax and diff hygiene pass.
+- No Production configuration/data or real transaction changed.

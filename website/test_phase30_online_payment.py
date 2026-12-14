@@ -179,6 +179,30 @@ class Phase30OnlinePaymentTests(TestCase):
         self.assertEqual(payment.status, "paid")
         self.assertEqual(self.order.status, "paid")
 
+    @patch("website.payment_services.get_payment_gateway", return_value=FakeGateway())
+    def test_verified_late_callback_for_cancelled_order_requires_reconciliation(self, mocked_gateway):
+        self._start()
+        payment = Payment.objects.get()
+        self.order.status = "cancelled"
+        self.order.save(update_fields=["status"])
+
+        response = self.client.get(
+            reverse("website:quote_gateway_callback", args=[payment.callback_token]),
+            {"Status": "OK", "Authority": payment.authority},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        payment.refresh_from_db()
+        self.order.refresh_from_db()
+        self.assertEqual(payment.status, "pending")
+        self.assertEqual(payment.ref_id, "987654321")
+        self.assertEqual(payment.raw_response["verify_state"], "verified_order_terminal")
+        self.assertEqual(self.order.status, "cancelled")
+        self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 0)
+        from django.contrib.messages import get_messages
+
+        self.assertTrue(any("واحد مالی" in str(message) for message in get_messages(response.wsgi_request)))
+
     @override_settings(PAYMENT_GATEWAY_ENABLED=False)
     def test_disabled_gateway_does_not_create_payment(self):
         response = self.client.post(
