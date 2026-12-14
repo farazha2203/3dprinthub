@@ -118,3 +118,14 @@ Rules:
 - older Next.js/security/PowerShell recipes are conceptual until verified against the actual project version;
 - 3D is MEASURE_FIRST and must not damage accessibility, SEO/crawlability or performance;
 - patterns from the shared library must be adapted and Local-tested before project adoption.
+
+
+## 3D Print Hub — mandatory project-specific toolchain and delivery rules
+
+Before meaningful admin, customer portal, wizard, order, quote, dashboard/report, 3D file or payment work, read the applicable project library and master mission:
+- `docs/library/3dprinthub/MASTER_WORKER_MISSION_FA.md`
+- `docs/library/3dprinthub/TOOLCHAIN_AND_REFERENCES_FA.md`
+- `docs/library/3dprinthub/ADMIN_UI_ORDERS_REPORTS_FA.md`
+- `docs/library/3dprinthub/ZARINPAL_INTEGRATION_FA.md` for payment/finance/integration work, alongside phase30.
+
+Preserve SmartBase Admin and Django/Tailwind architecture unless a separate justified decision is approved. Use Context7/official versioned docs and Build Web Apps/Figma for meaningful design work where available, then verify actual browser flows with Browser/Playwright and relevant DevTools diagnostics. Use native SmartBase reporting components first; never invent metrics. Follow the master mission's bounded specialist-agent rules, visual and operational acceptance gates, and tool availability reporting. No paid services, secret disclosure, live gateway transactions, or production activation without the applicable explicit authorization. Existing shared-core rules and release workflow remain mandatory. These documents specify requirements, not proof of installation or completed implementation.
