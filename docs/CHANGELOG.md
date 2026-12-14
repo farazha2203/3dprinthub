@@ -1505,5 +1505,5 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 ## 2026-12-15 — Reconcile late verified service payments
 
 - Prevented a late successful ZarinPal Verify from marking a cancelled service order paid or creating a ledger credit. Preserve its provider reference and `verified_order_terminal` state for Finance review; keep the order cancelled and payment pending.
-- Added a regression proving the failure before the fix and passing after it. Combined payment/Admin/Store tests pass 50/50; system check, no-migration check, AST syntax and diff hygiene pass.
+- Added regressions proving the cancelled-order race, temporary Verify retry and rejected Verify behavior. Combined payment/Admin/Store tests pass 52/52; temporary errors do not create premature ledger credits, and rejected Verify creates none. System check, no-migration check, AST syntax and diff hygiene pass.
 - No Production configuration/data or real transaction changed.

@@ -1188,5 +1188,5 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 ## 2026-12-15 — Service payment callback safety
 
 - Phase30 late-callback case: IMPLEMENTED / LOCAL_TESTED. Cancelled service orders stay cancelled after a late successful Verify; the provider reference is retained for Finance reconciliation, Payment stays pending, and no ledger credit is written.
-- Combined payment/Admin/Store regressions: 50/50 PASS. Production gateway remains disabled. Host quota is below the deploy reserve, so deployment remains BLOCKED pending capacity/rollback proof.
+- Combined payment/Admin/Store regressions: 52/52 PASS, including temporary Verify retry and rejected Verify without ledger credit. Production gateway remains disabled. Host quota is below the deploy reserve, so deployment remains BLOCKED pending capacity/rollback proof.
 - Remaining: provider timeout/amount/currency and concurrent callback matrix; full service and Store production/quality/delivery acceptance.
