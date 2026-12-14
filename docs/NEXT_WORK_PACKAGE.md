@@ -48,3 +48,7 @@ Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Productio
 
 - Verified latest A3 DB/env/source/rollback-script manifests, gzip, and source tar read-only; all pass. Older A2U and Enamad source manifests reference source files absent from those directories; classify intended historical restore scope before any deletion.
 - Filesystem is at 44% use. cPanel quota unavailable through Host shell (`quota` not installed); no cleanup is justified by capacity evidence alone.
+
+
+- Categorized all ten currently open PRs with actual base/head/changed files in `docs/g0-pr-disposition.csv`; CI probes are explicitly non-merge, and no open PR was closed or merged.
+- Next G0: finish line-level review of shared/hazardous paths, reconcile missing worker/library docs, map PR checks and worktree contents to deployed release; only then select tested, separable bundles.

@@ -1,0 +1,11 @@
+pr,title,state,draft,base,head,head_sha,changed_files,classification
+85,final delivery reconciliation,open,true,release/phase50-a2u-order-journey-base-20261207,codex/final-delivery-route-20261214,a778b895ded6aedaedb4ecf12b56b2fd9d3735e3,6,active G0 tracking; mergeable; keep draft
+84,ZarinPal setup readiness,open,true,release/phase50-a2u-order-journey-base-20261207,codex/zarinpal-sandbox-uat-status-20261214,ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a,12,feature candidate; sandbox UAT remains; no live activation
+80,worker UI payment playbook,open,true,main,docs/3dprinthub-worker-ui-payments-20261214,c3660c1a2b39318fbfa4229e5087b63e4155deca,5,docs overlap remote WIP; AGENTS semantic delta; defer until authority/base resolved
+79,Enamad homepage closeout,open,true,release/phase50-a2u-order-journey-base-20261207,codex/enamad-home-closeout,76a697f71a5aa6074f2c23620e4b62be8858af5a,7,docs closeout; nonmergeable; owner visual check was stopped; verify stale claims before disposition
+65,web engineering library registration,open,true,main,docs/shared-web-engineering-library-2026-09-01,03c62a86916529fc10069f0f894c7ed340b81814,3,shared docs dependency; nonmergeable; reconcile library refs before disposition
+64,Django library registry,open,false,main,docs/django-engineering-series1,a6abe71855096f5e69d5be83ba91044a3a714e29,1,shared registry docs dependency; nonmergeable; inspect exact current registry before disposition
+34,Phase49.3F CI probe,open,true,epic/phase49-unified-product-slider-sync,ci/phase49-3f-product-intelligence-probe,0a69c69a1ccb28fb90a525097f64507c1e05ce37,1,validation-only; PR body explicitly says do not merge
+28,Phase49.3B final gap CI probe,open,true,epic/phase49-unified-product-slider-sync,ci/phase49-3b-final-gapfix,359e954007cc9868c0b3437515e69bf565f2aed4,1,validation-only; PR body explicitly says do not merge
+26,Phase49.3B guided AI Hero CI probe,open,true,epic/phase49-unified-product-slider-sync,ci/phase49-3b-guided-ai-hero-selftest-2,67c79d17f938b4b5173107f784c2ffbda25b7895,1,validation-only; PR body explicitly says do not merge
+25,Phase49.3B initial CI probe,open,true,epic/phase49-unified-product-slider-sync,ci/phase49-3b-guided-ai-hero-selftest,39558b9354303d8023259799d5ebb50c6e006e9c,1,validation-only; PR body explicitly says do not merge
