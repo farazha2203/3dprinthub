@@ -12,4 +12,4 @@ D:\projects\3DPrintHub-order-cycle-20261110,fix/website-service-order-cycle-2026
 D:\projects\3DPrintHub-order-hotfix-20261107,fix/phase50-order-admin-attachment-path-20261107,12e319ace1eb55c114d7117e1b5a2fa170b410ab,2,,0,0,dirty no upstream preserve
 D:\projects\3DPrintHub-order-media-fix,codex/fix-order-media-thumbnails,74c3b1a8a347fbbbad80e2d152fb142e310b6ff7,10,origin/release/phase50-a2w-service-seo-20261010,1,0,dirty preserve
 
-C:\Users\Emad-PC\.codex\worktrees\payment-readiness-check\3DPrintHub,codex/zarinpal-sandbox-uat-status-20261214,ca8568459b29925a1bd0e583d633b4786156ce08,0,origin/codex/zarinpal-sandbox-uat-status-20261214,0,0,isolated payment UAT documentation; protected Windows app excluded
+C:\Users\Emad-PC\.codex\worktrees\payment-readiness-check\3DPrintHub,codex/zarinpal-sandbox-uat-status-20261214,7968e2e10fd2a652ab4e7802fac51d721e24c395,0,origin/codex/zarinpal-sandbox-uat-status-20261214,0,0,isolated payment implementation; protected Windows app excluded

@@ -37,7 +37,7 @@ Read-only Git worktree metadata inventory, 2026-12-14: partial inventory only. A
 | `phase50-a2s-order-admin-thumbnails\3DPrintHub` | `codex/phase50-a2s-order-admin-thumbnails-release @ 0a585704` | 0 | Trace PR and deployed parity |
 | `storepayment-admin-hotfix-20261214\3DPrintHub` | `codex/storepayment-admin-hotfix-20261214 @ ffacd85e` | 10 | Preserve; no upstream |
 | `worker-mission-20261214\3DPrintHub` | `codex/phase50-worker-mission-20261214 @ 33ed2543` | 95 | Preserve; overlaps canonical |
-| `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ ca856845` | 0 | PR #84; 49/49 code regressions at prior code head; Store and service Sandbox E2E pass |
+| `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ 7968e2e1` | 0 | PR #84; 50/50 payment/Admin/Store regressions; Store and service Sandbox E2E pass; late terminal callback reconciles safely |
 | `zarinpal-store-20261214\3DPrintHub` | `codex/a3-prod-closeout-20261214 @ bb03b090` | 0 | Trace PR/base and deployed parity |
 | `D:\projects\3DPrintHub-a2z-a2r-converge-social-assets` | `social-assets-buffer @ ba948841` | 8 | Preserve; 7 docs, 1 other |
 | `D:\projects\3DPrintHub-order-cycle-20261110` | `fix/website-service-order-cycle-20261110 @ b5687b81` | 8 | Preserve; docs |
@@ -46,7 +46,7 @@ Read-only Git worktree metadata inventory, 2026-12-14: partial inventory only. A
 
 ### GitHub pull request snapshot
 
-- PR #84: open/Draft, current head `ca8568459b29925a1bd0e583d633b4786156ce08`; authenticated payment setup/readiness page plus Sandbox evidence. Code regression is 49/49 at the code candidate; Store and service Sandbox E2E pass.
+- PR #84: open/Draft, current head `7968e2e10fd2a652ab4e7802fac51d721e24c395`; authenticated setup/readiness page, Store and service Sandbox evidence, and safe late-callback reconciliation. Combined regression 50/50; no GitHub status checks.
 - PR #80: open/Draft worker UI/payment documentation; based on `main@834ba6c`, not the current release base. Do not retarget or merge by assumption.
 - PR #79: open/Draft Enamad closeout.
 - Several older CI/validation PRs still need individual classification by changed files, checks, and ancestry.
@@ -163,7 +163,7 @@ Exact next work: resolve the insufficient cPanel deploy reserve through an autho
 ### Live-state continuation — 2026-12-15
 
 - Canonical `D:\projects\3DPrintHub` is still branch `wip/phase50-a2l-owner-qa-20260917` at `77067a0902669a47f40dbdd28e6b231b581ba723`, 94 status entries and six commits behind origin. It remains untouched. `git worktree list` currently reports 14 checkouts; prior CSV inventories record 13, so the inventory needs a fresh metadata-only refresh. Do not query or inspect the protected final Windows Catalog Center checkout or its runtime/data dependencies.
-- PR #84 is still open, Draft, and mergeable. Its current head is `ca8568459b29925a1bd0e583d633b4786156ce08`; it contains the payment setup/readiness implementation and follow-up UAT documentation. GitHub reports no status/check runs. Code regression evidence remains 49/49 at the preceding code head; the later commits only update docs.
+- Historical 2026-12-15 observation: PR #84 was open/Draft with no status/check runs. The current head and 50-test result are recorded in the latest continuation above; a late verified callback for a cancelled service order now goes to reconciliation without a ledger credit.
 - Official no-charge Sandbox UAT now proves both Store and service paths. Store: `Status=OK`, server Verify, paid receipt/order, exactly one fulfillment event and idempotent duplicate callback. Service: fresh isolated SQLite and browser-reachable local callback, `Status=OK`, Verify code 100 with reference, paid Payment/Order, one ledger entry, and duplicate callback preserved one entry. The earlier testserver/expired-Authority result was inconclusive and superseded. No Production/customer data or real charge was involved.
 - A fresh read-only Host router Health passed. Host remains `nphost4.parsblog.com`, release branch `release/phase50-a2j-hero-20260915`, HEAD `73087f04adff86a07aaaaf84c79cc0c357015227`. cPanel StatsBar reports 1,971/2,000 MB and 99% used, leaving about 29 MB, below the guarded 32/48 MiB deployment reserves. No deployment or backup deletion occurred.
 - Direct system execution used no Remote Desktop. The final Windows Catalog Center and its related paths were not opened, tested, edited, or cleaned.
@@ -183,7 +183,7 @@ The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b2
 
 ### G0 PR disposition refresh — 2026-12-15
 
-- Current delivery worktree: `codex/final-delivery-route-20261214@90e6095b8718e8b315cf1c0aabd7fbb94016d81c`, clean and pushed. Payment documentation worktree: `codex/zarinpal-sandbox-uat-status-20261214@ca8568459b29925a1bd0e583d633b4786156ce08`, clean and pushed. Both PRs remain open/Draft/mergeable; neither commit has GitHub status checks.
+- Historical snapshot: delivery worktree was `codex/final-delivery-route-20261214@90e6095b8718e8b315cf1c0aabd7fbb94016d81c`; payment worktree was `codex/zarinpal-sandbox-uat-status-20261214@ca8568459b29925a1bd0e583d633b4786156ce08`. These are superseded snapshot values, not current PR heads.
 - PR #80 was compared by tree content against the Release integration worktree. `ADMIN_UI_ORDERS_REPORTS_FA.md`, `TOOLCHAIN_AND_REFERENCES_FA.md`, and `ZARINPAL_INTEGRATION_FA.md` are byte-identical; `MASTER_WORKER_MISSION_FA.md` differs only by two trailing-space cleanups. Its `AGENTS.md` patch adds Remote Desktop as mandatory and removes 96 existing lines/rules, so the PR cannot be cherry-picked wholesale under the owner's explicit no-RDP instruction. Keep #80 Draft pending a safe branch/AGENTS reconciliation; no library doc is missing from this Release worktree.
 - GitHub PRs #34, #28, #26 and #25 were confirmed as marker-only validation probes explicitly labeled “do not merge”; all had no status checks. Closed them without merging or deleting their branches. PRs #79, #80, #84 and #85 remain open; #64 and #65 remain open for separate registry/library reconciliation.
 - Worktree list currently reports 14 checkouts. The old canonical manifest's changed-file inventory and protected Catalog parent row are historical only; no refreshed file-level status was collected for that protected checkout. Do not inspect or refresh it. The canonical `D:\projects\3DPrintHub` checkout itself remains owner WIP; its current branch/HEAD and six-behind relation were read earlier, but no file changes were made.

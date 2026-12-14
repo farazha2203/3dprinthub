@@ -7,11 +7,11 @@ Scope: isolated payment acceptance, partial GitHub/Host reconciliation, and deli
 
 ## Verified state (2026-12-15)
 
-- PR #84: open/Draft, head `ca8568459b29925a1bd0e583d633b4786156ce08`, mergeable, no GitHub status checks. The combined code regression passed 49/49 on the preceding code head. Store and service no-charge Sandbox E2E paths passed, including Verify and duplicate-callback idempotency.
+- PR #84: open/Draft, head `7968e2e10fd2a652ab4e7802fac51d721e24c395`, mergeable, no GitHub status checks. Combined payment/Admin/Store regression passed 50/50. Store and service no-charge Sandbox E2E paths passed. Late verified service callbacks for cancelled orders retain the provider reference for Finance reconciliation without changing the order or creating a ledger credit.
 - PR #85: open/Draft, head `6b88a96b7d1b6c5cf41fbff140bb61d8b2c7fd60`, mergeable, no GitHub status checks.
 - PR #80 is open/Draft. Its library docs are already present in the release worktree; its `AGENTS.md` adds a Remote Desktop requirement, conflicting with the owner's explicit prohibition. Do not import that file wholesale.
 - PRs #79, #64 and #65 remain open; current GitHub metadata reports them nonmergeable. Four stale marker-only CI probes (#25/#26/#28/#34) were closed without merging.
-- Last recorded Production source is `73087f04adff86a07aaaaf84c79cc0c357015227`. Payment gateway remains disabled. The recorded cPanel quota is about 29 MB free, below the guarded reserve; do not deploy or delete backups on that evidence.
+- Fresh read-only Production source is `73087f04adff86a07aaaaf84c79cc0c357015227`; website migrations through 0030 and Store through 0044 are applied. cPanel StatsBar is 1,971/2,000 MB (~29 MB free), below the guarded reserve. Payment gateway remains disabled; do not deploy or delete backups on that evidence.
 - The owner's final Windows application and every possible related runtime/data dependency are strictly excluded from inspection, testing, inventory, comparison, editing and cleanup. No Remote Desktop. Keep work in isolated, in-scope web worktrees.
 
 ## Next executable sequence
