@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `LOCAL_TESTED (current working tree) / GITHUB_UPDATED (prior Draft PR #82 checkpoint only) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
+**Status:** `LOCAL_TESTED / GITHUB_UPDATED (Draft PR #82 head 2d8ef3b8108e1f68e0907191425b9c7075baf644) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
 
 ## Requested delta
 
