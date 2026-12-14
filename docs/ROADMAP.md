@@ -1134,6 +1134,7 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Add an environment and SiteSetting gated ZarinPal option to Store checkout while preserving bank transfer.
 - [x] Add per-payment callback token, store the exact provider amount/currency snapshot, verify callback server-to-server, and finalize invoice/inventory/production once.
 - [x] Add local mocked checkout, callback, idempotency, and Admin changelist regression coverage.
+- [x] Publish isolated implementation for review in draft [PR #82](https://github.com/farazha2203/3dprinthub/pull/82); merge remains pending.
 - [ ] Add operator reconciliation and clear customer recovery for provider request/verification timeouts; keep ambiguous requests blocked from duplicate initiation.
 - [ ] Diagnose the Production 500s from a fresh correlated Host exception; local Admin GET smoke does not reproduce them.
 - [ ] Browser QA on desktop/mobile and RTL; validate sandbox callback against the merchant sandbox account.

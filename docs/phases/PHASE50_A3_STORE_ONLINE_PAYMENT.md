@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `LOCAL_TESTED / GITHUB_PENDING / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
+**Status:** `LOCAL_TESTED / GITHUB_UPDATED (DRAFT PR #82) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
 
 ## Requested delta
 
@@ -31,13 +31,14 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 ## Regression evidence
 
-- `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 26 passed.
+- `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 27 passed.
 - `store.test_phase50_store_gateway.StorePaymentAdminRouteTests`: passed within the suite; the four Admin list URLs returned 200 locally.
 - `makemigrations store --dry-run --check`: no model drift. Test database applied `store.0044` after `store.0043`.
 - `manage.py check`: passed with existing CKEditor 4 and in-memory realtime warnings.
 
 ## Remaining acceptance
 
+- Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout.
 - Investigate Host 500s from a fresh correlated traceback; local GET smoke test does not identify/fix the Production exception.
 - Add operator reconciliation for uncertain provider requests and verification timeouts.
 - Render checkout, payment review, receipt and invoice pages in an authenticated disposable browser session at desktop/mobile sizes.
