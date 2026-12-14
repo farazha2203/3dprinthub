@@ -355,3 +355,21 @@ cPanel `StatsBar get_stats display=diskusage` now reports 1948/2000 MB (~52 MB h
 
 ### Deployment closeout — 2026-12-07
 The guarded runner passed with a fresh 48 MiB quota probe. Verified rollback `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-185959-phase50-a2u-delivery-reconcile` contains 21,290,128 bytes across source, protected environment and gzipped MySQL; checksums and archive integrity passed under the 28 MiB cap. GitHub release SHA `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15` was fast-forwarded from exact baseline `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`, migration 0030 applied, application checks passed with known warnings, and Passenger restarted. Live Admin order #1 reload confirms all seven stages completed. This supersedes the pending-deployment notes above for the delivered-order correction only.
+## 2026-12-14 account quota recheck
+- cPanel dashboard read showed 1.93 GB / 1.95 GB (99.04%); `df` on `/home/sfkilvrs` showed 44% filesystem use and does not report the cPanel account quota.
+- After the initial cPanel Error-page navigation, the authenticated session was recovered. Current Tools statistics show 1.93 GB / 1.95 GB (99.05%); Disk Usage repeats rounded values and explicitly warns they may not reflect recent account changes. A direct unprivileged UAPI quota call failed because `setuid` is restricted; no secret/profile bypass was attempted.
+- Preserved all rollback directories. Space was recovered only by hard-linking two verified byte-identical source rollback archives and gzip-archiving the stale 14.8 MB stderr log before truncating its existing writable path. See `docs/PATHS.md`.
+- Recheck account quota with a fresh authoritative probe and require the deploy runner's exact reserve before any Host deploy; the current cPanel display is rounded/stale-capable and the recovery is estimated. Do not rely on `df` or directory apparent size. Payment deployment remains pending that quota gate.
+
+## 2026-12-14 — Payment Admin hotfix quota gate
+- Dedicated 3DPrintHub reverse route is healthy. Exact clean Host identity: `release/phase50-a2j-hero-20260915 @ ffacd85efb97a056d5065207e02b9afaf02b0c25`; preserve untracked `stderr.log.20261214.gz`.
+- Fresh cPanel UAPI quota: 2,045,063,168 / 2,097,152,000 bytes used (~49.65 MiB nominal free); filesystem `df` is not account quota authority.
+- Compared current same-phase A2U rollback snapshots: source and SQL checksums differ. Do not delete these, `.trash`, media, logs or other rollback evidence to force deployment.
+- Payment Admin correction has no migration or DB write. Still require official quota plus real reserve and fresh verified rollback before GitHub promotion. Production remains unchanged.
+
+## 2026-12-14 — Phase 50.A.3 guarded Store payment rollout
+- Candidate runner: `scripts/host/phase50_a3_store_online_payment_deploy.sh`, invoked only through `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub` after GitHub release-branch merge.
+- Pinned baseline `ffacd85efb97a056d5065207e02b9afaf02b0c25`, Host branch `release/phase50-a2j-hero-20260915`, project root `/home/sfkilvrs/3dprinthub`, MySQL `sfkilvrs_EmiAdmin_3dprinthub`. It requires strict allowlisted ancestry and exactly Store.0044; it does not use another route or direct file transfer.
+- Fresh UAPI nominal free reading during preparation: 52,088,832 bytes (~49.63 MiB). Runner must prove sequential real 48 and 32 MiB reservations, retain at least 16 MiB after full source/.env/MySQL rollback, and keep rollback package below 28 MiB. No backup cleanup is part of this phase.
+- Before migration it verifies exact live payment/order states and keeps `PAYMENT_GATEWAY_ENABLED=False`, `ZARINPAL_SANDBOX=True`; after migration it verifies payment/order states unchanged, unique callback-token backfill, 13 Admin renders, public GETs, preserved stderr SHA and exact clean target SHA.
+- No runner execution or Host/Production mutation has occurred yet. Local Python contract self-test and 47 Django regressions pass. Local Bash syntax was unavailable because WSL has no installed distro.

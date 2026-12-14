@@ -29,7 +29,8 @@
       {% for item in cart.items %}<div class="flex justify-between gap-3 text-sm mt-4"><span>{{ item.product.title }} × {{ item.quantity }}</span><strong>{{ item.line_total|intcomma }}</strong></div>{% endfor %}
       <div class="border-t border-slate-200 mt-5 pt-5 flex justify-between"><span>جمع کالاها</span><strong>{{ cart.subtotal|intcomma }} تومان</strong></div>
       <p class="text-xs text-slate-500 mt-4 leading-6">تخفیف، ارسال، بسته‌بندی و مالیات پس از اعتبارسنجی نهایی محاسبه می‌شوند. قیمت و موجودی در سمت سرور دوباره کنترل خواهد شد.</p>
-      <button class="btn-primary w-full rounded-2xl px-5 py-4 font-black mt-6">ثبت قطعی سفارش و رزرو موجودی</button>
+      <button class="btn-primary w-full rounded-2xl px-5 py-4 font-black mt-6">ادامه و پرداخت امن سفارش</button>
+      <p class="text-xs text-slate-500 mt-3 leading-6">درگاه آنلاین فقط پس از تکمیل تنظیمات امن پذیرنده نمایش داده می‌شود. در پرداخت بانکی، سفارش برای بررسی رسید ثبت خواهد شد.</p>
     </aside>
   </form>
 </section>

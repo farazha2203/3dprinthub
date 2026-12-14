@@ -972,6 +972,7 @@ class StorePayment(models.Model):
     method = models.CharField(max_length=30, choices=METHOD_CHOICES, default="bank_transfer", verbose_name="روش")
     status = models.CharField(max_length=30, choices=STATUS_CHOICES, default="pending", db_index=True, verbose_name="وضعیت")
     idempotency_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    callback_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False, db_index=True)
     authority = models.CharField(max_length=255, blank=True, verbose_name="Authority")
     ref_id = models.CharField(max_length=255, blank=True, db_index=True, verbose_name="کد پیگیری")
     card_holder = models.CharField(max_length=150, blank=True, verbose_name="نام صاحب حساب")
@@ -991,14 +992,9 @@ class StorePayment(models.Model):
         return f"{self.order.order_number} - {self.get_status_display()}"
 
     def mark_paid(self, ref_id="", *, actor=None):
-        self.status = "paid"
-        if ref_id:
-            self.ref_id = ref_id
-        self.paid_at = timezone.now()
-        self.save(update_fields=["status", "ref_id", "paid_at", "updated_at"])
-        self.order.mark_paid(ref_id=ref_id)
-        from .services import finalize_paid_order
-        finalize_paid_order(self.order, actor=actor)
+        from .services import mark_store_payment_paid
+
+        return mark_store_payment_paid(self, ref_id=ref_id, actor=actor)
 # END STORE COMMERCE PHASE 2
 
 # BEGIN STORE OPERATIONS PHASE 6

@@ -1,4 +1,5 @@
 from django import forms
+from django.conf import settings
 from django.contrib import admin, messages
 from django.db import models
 from django.utils.html import format_html
@@ -91,7 +92,7 @@ class SiteSettingAdmin(admin.ModelAdmin):
         "telegram_operator_enabled", "default_deposit_percent",
         "online_payment_enabled", "online_payment_provider",
     ]
-    readonly_fields = ["telegram_status"]
+    readonly_fields = ["telegram_status", "payment_gateway_status"]
     fieldsets = (
         ("برند و ظاهر", {
             "fields": ("brand_name", "logo", "primary_color", "secondary_color", "accent_color"),
@@ -118,8 +119,9 @@ class SiteSettingAdmin(admin.ModelAdmin):
             "fields": (
                 "payment_card_number", "payment_card_holder", "default_deposit_percent",
                 "online_payment_enabled", "online_payment_provider", "online_payment_title",
-                "online_payment_minimum_toman",
+                "online_payment_minimum_toman", "payment_gateway_status",
             ),
+            "description": "گزینه پرداخت آنلاین فقط وقتی نمایش داده می‌شود که تنظیم محیط، شناسه پذیرنده و این سوییچ همگی آماده باشند. کلید پذیرنده در این صفحه ذخیره یا نمایش داده نمی‌شود.",
         }),
         ("SEO", {"fields": ("meta_title", "meta_description")}),
     )
@@ -133,6 +135,16 @@ class SiteSettingAdmin(admin.ModelAdmin):
         if db_field.name == "telegram_operator_bot_token" and formfield is not None:
             formfield.widget = forms.PasswordInput(render_value=True, attrs={"autocomplete": "new-password"})
         return formfield
+
+    @admin.display(description="وضعیت آمادگی درگاه")
+    def payment_gateway_status(self, obj):
+        from .payment_gateways import gateway_configuration_status
+
+        ready, reason = gateway_configuration_status(obj)
+        if not ready:
+            return format_html('<span style="color:#b91c1c;font-weight:700">آماده نیست</span><span> — {}</span>', reason)
+        mode = "Sandbox" if bool(getattr(settings, "ZARINPAL_SANDBOX", False)) else "حالت پذیرنده"
+        return format_html('<span style="color:#15803d;font-weight:700">آماده اتصال</span><span> — {}</span>', mode)
 
     @admin.display(description="وضعیت تلگرام")
     def telegram_status(self, obj):

@@ -318,7 +318,11 @@ class CheckoutOperationsForm(forms.Form):
     postal_code = forms.CharField(required=False, label="کد پستی", max_length=10, widget=forms.TextInput(attrs={"class":"form-input","inputmode":"numeric","maxlength":"10"}))
     customer_note = forms.CharField(required=False, label="توضیحات سفارش", widget=forms.Textarea(attrs={"class":"form-input min-h-24"}))
     coupon_code = forms.CharField(required=False, label="کد تخفیف", max_length=50, widget=forms.TextInput(attrs={"class":"form-input","placeholder":"در صورت داشتن کد وارد کنید","autocomplete":"off"}))
-    payment_method = forms.ChoiceField(choices=[("bank_transfer", "کارت به کارت / واریز بانکی")], widget=forms.RadioSelect, label="روش پرداخت")
+    payment_method = forms.ChoiceField(
+        choices=[("bank_transfer", "کارت به کارت / واریز بانکی")],
+        widget=forms.RadioSelect,
+        label="روش پرداخت",
+    )
     save_address = forms.BooleanField(required=False, initial=True, label="ذخیره این آدرس برای خریدهای بعدی")
 
     def __init__(self, *args, user=None, subtotal=0, **kwargs):
@@ -326,6 +330,16 @@ class CheckoutOperationsForm(forms.Form):
         self.subtotal = subtotal
         super().__init__(*args, **kwargs)
         self.fields["shipping_method"].queryset = ShippingMethod.objects.filter(is_active=True)
+        from website.models import SiteSetting
+        from website.payment_gateways import gateway_configuration_status
+
+        site_setting = SiteSetting.objects.first()
+        online_ready, _reason = gateway_configuration_status(site_setting)
+        if online_ready:
+            self.fields["payment_method"].choices = [
+                ("bank_transfer", "کارت به کارت / واریز بانکی"),
+                ("gateway", getattr(site_setting, "online_payment_title", "پرداخت امن آنلاین") or "پرداخت امن آنلاین"),
+            ]
         if user and user.is_authenticated:
             self.fields["saved_address"].queryset = StoreAddress.objects.filter(user=user)
 

@@ -1435,3 +1435,54 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Authenticated live Admin page now shows all seven Order #1 stages completed. Final stage timestamp agrees with the delivered record (`2026-11-14 18:17:01.772537+00:00`).
 - Guarded deployment backup, checksums/gzip, exact MySQL migration plan, ff-only promotion and Passenger restart passed. Rollback retained at `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-185959-phase50-a2u-delivery-reconcile`.
 - Customer-side timeline remains a separate read-only verification task; no payment/order/customer data was changed.
+## 2026-12-14 — Store ZarinPal online checkout (local tested)
+- Added a gated online-payment choice to Store checkout, preserving the existing manual-transfer flow.
+- Added callback-token-based ZarinPal start/verify flow, exact amount/currency snapshots, safe provider-data redaction, and idempotent order/invoice/fulfillment completion.
+- Added a customer invoice/receipt link after successful payment, a safe gateway-readiness message in SiteSetting Admin, and an operator attention status for ambiguous gateway requests.
+- 28 focused existing/new payment tests passed; migration check reported no model drift. Draft [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) is open. No merchant credential, live payment, or Production deployment was performed. See `docs/phases/PHASE50_A3_STORE_ONLINE_PAYMENT.md`.
+## 2026-12-14 — Store ZarinPal checkout and Host evidence
+- Implemented the Store checkout ZarinPal request/verify flow, callback token, amount/currency snapshot, idempotent fulfillment, safe payload redaction, and operator attention for ambiguous attempts. 28 focused gateway/payment tests passed; draft PR #82 is at `327eb4096c5f44d4d5cca3d1e5d5dd35f0f380c2`.
+- cPanel Errors was read after session recovery; latest visible messages were Passenger restart markers without a correlated Admin payment traceback. Previous quota was 99.04%; estimated safe compaction recovered about 31.8 MB, but refreshed account quota remains unavailable and deployment is blocked on the runner reserve check.
+- Production source/database and merchant credentials remain unchanged. Live charges/refunds, merge, deployment, browser sandbox UAT and Admin 500 diagnosis remain pending.
+## 2026-12-14 — Store payment reconciliation and receipt isolation (local tested)
+- Added safe customer and operator Verify-again actions for saved ZarinPal attempts; reconciliation reuses the saved Authority and amount and cannot create a duplicate payment request.
+- Kept ambiguous provider results pending and visible for review; the existing idempotent payment completion remains the only path to paid/fulfillment state.
+- Prevented manual bank-transfer receipt submission from overwriting or changing a pending/failed Gateway ledger record.
+- Full focused payment/checkout regression: 40 tests passed after callback-state, customer ownership, and receipt-review safeguards. No live charge, credential change, Production mutation, or deployment.
+
+## 2026-12-14 — Repair payment and finance Admin list failures (local tested)
+- Replaced MySQL timezone-dependent date hierarchies with built-in date-range filters across 13 Admin lists; added regressions for every affected list.
+- Fixed the StoreOrder profit display's bound-method signature and ProductionJob profit formatting.
+- Confirmed on the live Host, read-only, that `CONVERT_TZ()` for `Asia/Tehran` returns `NULL`; with candidate corrections applied only in memory, all 13 live-data changelists rendered HTTP 200.
+- 46 related tests passed on Django 6.0.7. Production source, DB, settings and payment data remain unchanged; rollout is pending PR review and Host rollback gates.
+
+
+## 2026-12-14 — Admin payment setup read-only review
+- Reviewed the authenticated live SiteSetting list and payment tab. Payment settings were already separated into a form tab; the online-payment switch is off. No live settings were changed and no credentials were inspected.
+- Updated Draft PR #82 description and phase state to distinguish tested code SHA `2d8ef3b8108e1f68e0907191425b9c7075baf644` from latest docs-only PR head `d474b8bffc2a1291f08bba7b7e5be5bc06d17348`.
+- Next: define and implement a separate local Admin onboarding/workflow phase for payment readiness, orders, and product-source separation.
+
+
+## 2026-12-14 — Admin payment setup read-only review
+- Reviewed the authenticated live SiteSetting list and payment tab. Payment settings were already separated into a form tab; the online-payment switch is off. No live settings were changed and no credentials were inspected.
+- Updated Draft PR #82 description and phase state to distinguish tested code SHA `2d8ef3b8108e1f68e0907191425b9c7075baf644` from latest docs-only PR head `d474b8bffc2a1291f08bba7b7e5be5bc06d17348`.
+- Next: define and implement a separate local Admin onboarding/workflow phase for payment readiness, orders, and product-source separation.
+
+
+## 2026-12-14 — StorePayment Production 500 remains open
+- Reproduced the exact `/admin/store/storepayment/` error in the authenticated browser. Candidate fix remains local to PR #82; no Production mutation occurred.
+- Re-ran 46 related regressions, Django check, migration drift and diff hygiene; passed with documented optional warnings.
+- Dedicated Host health transport closed; deployment cannot proceed until that project route and fresh rollback capacity are verified.
+
+## 2026-12-14 — Payment Admin reliability hotfix (LOCAL_TESTED)
+- Replaced timezone-dependent `date_hierarchy` on affected payment/order/finance/source Admin lists with date filters.
+- Fixed two Store Admin profit display render errors under Django 6.
+- Added regression coverage for all 13 affected changelist routes and both profit helpers; 6/6 focused Admin tests pass.
+- Related Store checkout/provider integration suites pass 46/46 on the isolated payment candidate. No schema or Production state changed.
+- Production deployment awaits verified quota reserve and rollback capacity.
+
+## 2026-12-14 — A3 guarded release preparation
+- Added a Host identity/SHA-pinned GitHub-only runner for Store.0044 with strict delta, real quota reserve, rollback backup/checksum, no-live-gateway, financial-state preservation, migration and 13-list Admin render gates.
+- Runner writes a separately invoked source/schema rollback script and checks backup size and free quota after all rollback artifacts have been created.
+- Added offline runner contract assertions and direct RequestFactory rendering for all 13 affected Admin changelists. Combined payment/Admin regressions pass 47/47.
+- Production unchanged; merge/release, actual Host reserve probe, deployment, live page verification and Sandbox UAT remain pending. Windows has no WSL distro, so local `bash -n` could not run.

@@ -1130,3 +1130,47 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Merge and deploy the exact GitHub release SHA `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; apply migration 0030 with verified rollback and exact Host identity.
 - [x] Verify the live authenticated Admin order form after reload: all seven steps completed, matching the authoritative delivery record and timestamp.
 - [ ] Verify customer-owned timeline read-only; payment actions remain blocked until ledger allocation exists.
+## 2026-12-14 — Store online payment and financial completion
+- [x] Add an environment and SiteSetting gated ZarinPal option to Store checkout while preserving bank transfer.
+- [x] Add per-payment callback token, store the exact provider amount/currency snapshot, verify callback server-to-server, and finalize invoice/inventory/production once.
+- [x] Show secret-safe gateway readiness in SiteSetting Admin and flag ambiguous gateway attempts in the payment queue.
+- [x] Add local mocked checkout, callback, idempotency, and Admin changelist regression coverage.
+- [x] Publish isolated implementation for review in draft [PR #82](https://github.com/farazha2203/3dprinthub/pull/82); merge remains pending.
+- [ ] Add operator reconciliation and clear customer recovery for provider request/verification timeouts; keep ambiguous requests blocked from duplicate initiation.
+- [ ] Diagnose the Production 500s from a fresh correlated Host exception; local Admin GET smoke does not reproduce them.
+- [ ] Browser QA on desktop/mobile and RTL; validate sandbox callback against the merchant sandbox account.
+- [ ] Deploy through the dedicated tunnel only after approved GitHub commit; verify Production and keep real-money activation off until owner-authorized live UAT.
+## 2026-12-14 — Phase50.A.3 Store online payment and Admin 500 work
+- [x] Add Store checkout ZarinPal path with existing manual payment preserved and server-side verification/idempotent fulfillment; draft PR #82 at `327eb4096c5f44d4d5cca3d1e5d5dd35f0f380c2`.
+- [x] Add secret-safe gateway readiness and operator attention visibility for ambiguous requests.
+- [ ] Review/merge PR after exact-source review and available CI evidence.
+- [x] Implement operator reconciliation and safe customer recovery for request/verification timeouts; expanded local suite includes customer recovery and receipt state checks.
+- [ ] Capture fresh correlated exceptions for reported Production Admin 500s and fix the root cause locally.
+- [ ] Authenticated desktop/mobile RTL browser QA and ZarinPal sandbox UAT.
+- [ ] Refresh cPanel account quota; proceed only if exact guarded deploy reserve and rollback requirements pass.
+- [ ] Deploy approved GitHub SHA through the dedicated tunnel, verify migrations/runtime/checkout receipt cycle; keep live-money activation gated on separate explicit authorization.
+## 2026-12-14 — Phase 50.A.3 Store payment and Admin workflow
+- [x] Add gated Store ZarinPal checkout with server-side verification, idempotent fulfillment, invoice/receipt and preserved manual transfer.
+- [x] Add customer/operator Verify-again for saved attempts, isolate manual receipts from Gateway entries, and gate late verified callbacks on the locked order/payment state; focused regression 40/40 PASS.
+- [x] Reproduce and identify Admin 500 causes: MySQL timezone conversion fails without Asia/Tehran timezone data; StoreOrder profit method has a bound-signature bug; ProductionJob profit uses a numeric format on escaped text.
+- [x] Add local correction and regression for 13 affected date-filter lists and both profit display bugs; 46 related tests PASS and read-only Host in-memory simulation renders all 13 lists HTTP 200.
+- [x] Commit/push the Admin correction at `2d8ef3b8108e1f68e0907191425b9c7075baf644`; latest docs-only PR #82 head `d474b8bffc2a1291f08bba7b7e5be5bc06d17348` is Draft/Open/MERGEABLE, no CI checks; PR body clarifies both SHAs.
+- [x] Authenticated Production read-only review of SiteSetting list and payment tab; confirmed existing payment switch is off, made no edits.
+- [x] Reopened owner URL `/admin/store/storepayment/`; HTTP 500 persists because candidate fix is not deployed; isolated 46-test suite passes.
+- [ ] Recover the dedicated Host tunnel/quota gate, then deploy the reviewed GitHub candidate and verify each reported 500 route.
+- [ ] Scope and implement the next local Admin onboarding/operations workflow phase (payment setup, orders and separate imported/manual products).
+- [ ] Complete responsive RTL browser QA and ZarinPal sandbox UAT.
+- [ ] Refresh cPanel quota/rollback reserve through the dedicated tunnel.
+- [ ] Only after Host gates pass, deploy approved GitHub commit and verify payment Admin, customer order, receipt and gateway readiness. Real-money/live merchant activation requires separate authorization.
+
+## 2026-12-14 — Payment Admin reliability and ZarinPal setup
+- [x] Reproduce the live Admin HTTP 500 and confirm the MySQL timezone-table/date-hierarchy root cause.
+- [x] Implement the no-schema Admin correction; add changelist render coverage for 13 payment/order/finance/source lists and two profit display regressions.
+- [x] Audit the credential contract and masked live state. Site switch is on, but the environment gateway and merchant credential are unset; Sandbox remains on.
+- [ ] Publish/review the minimal no-migration hotfix PR against the Production release base.
+- [ ] Resolve official cPanel quota headroom without deleting valid rollback evidence; meet project reserve and full-backup gates.
+- [ ] Deploy through the dedicated route and verify all affected Admin pages in Production.
+- [ ] Set the merchant ID through a masked Host prompt and complete provider-authorized Sandbox checkout, callback, receipt and fulfillment UAT.
+- [ ] Do not enable live charges until separately authorized live-merchant UAT.
+
+**2026-12-14 release-preparation update:** Scoped A3 deploy runner and rollback contract are implemented and covered by an offline self-test. A direct `RequestFactory` regression renders all 13 affected changelists. Combined payment/Admin tests pass 47/47. PR #82 remains Draft until this tested delta is pushed/reviewed. Dedicated tunnel is healthy; live cPanel reserve/backup proof is still required before promotion. No Production mutation has occurred.
