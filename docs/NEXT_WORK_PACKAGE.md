@@ -52,3 +52,6 @@ Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Productio
 
 - Categorized all ten currently open PRs with actual base/head/changed files in `docs/g0-pr-disposition.csv`; CI probes are explicitly non-merge, and no open PR was closed or merged.
 - Next G0: finish line-level review of shared/hazardous paths, reconcile missing worker/library docs, map PR checks and worktree contents to deployed release; only then select tested, separable bundles.
+
+
+- Shared UI/UX and Engineering references exist in current GitHub `main` / PR #80 but are absent from canonical WIP and Release base. Main and PR #80 blobs match for the UI index and Engineering Reference; PR #65 carries a different `shared/REGISTRY.md` and is nonmergeable. Consult the current main refs; prepare a release-lineage-compatible docs promotion after review.
