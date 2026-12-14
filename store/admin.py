@@ -1185,7 +1185,8 @@ class ProductionJobAdmin(admin.ModelAdmin):
     @admin.display(description="سود خالص")
     def net_profit_display(self, obj):
         color = "#15803d" if obj.net_profit >= 0 else "#b91c1c"
-        return format_html('<strong style="color:{}">{:,} تومان</strong>', color, obj.net_profit)
+        formatted_profit = f"{obj.net_profit:,}"
+        return format_html('<strong style="color:{}">{} تومان</strong>', color, formatted_profit)
 
     @admin.display(description="حاشیه سود")
     def profit_margin_display(self, obj):
@@ -1260,7 +1261,7 @@ admin.site.site_title = "3DprintHub Admin"
 admin.site.index_title = "مرکز کنترل فروش، تولید، انبار و مالی"
 
 # نمایش سود پروژه در فهرست سفارش‌های فروشگاه بدون تغییر جریان قبلی.
-def _store_order_profit(obj):
+def _store_order_profit(self, obj):
     try:
         return f"{obj.production_job.net_profit:,} تومان"
     except Exception:
@@ -1626,9 +1627,8 @@ class ExchangeRateProviderAdmin(admin.ModelAdmin):
 @admin.register(ExchangeRateSnapshot)
 class ExchangeRateSnapshotAdmin(admin.ModelAdmin):
     list_display = ("provider", "currency", "sell_rate_toman", "local_date", "observed_at")
-    list_filter = ("provider", "currency", "local_date")
+    list_filter = ("provider", "currency", "local_date", "observed_at")
     readonly_fields = ("provider", "currency", "sell_rate_toman", "local_date", "observed_at", "raw_payload")
-    date_hierarchy = "observed_at"
 
     def has_add_permission(self, request):
         return False
@@ -1637,10 +1637,9 @@ class ExchangeRateSnapshotAdmin(admin.ModelAdmin):
 @admin.register(MaterialMarketPriceSnapshot)
 class MaterialMarketPriceSnapshotAdmin(admin.ModelAdmin):
     list_display = ("material", "bambu_usd_price", "fx_current_toman", "fx_daily_high_toman", "cost_per_gram_toman", "sale_per_gram_toman", "observed_at")
-    list_filter = ("material",)
+    list_filter = ("material", "observed_at")
     search_fields = ("material__name",)
     readonly_fields = tuple(field.name for field in MaterialMarketPriceSnapshot._meta.fields)
-    date_hierarchy = "observed_at"
 
     def has_add_permission(self, request):
         return False
@@ -1876,7 +1875,6 @@ class ExternalSourceFetchLogAdmin(admin.ModelAdmin):
     list_filter = ("source_key", "action", "status", "created_at")
     search_fields = ("message", "error", "current_stage")
     readonly_fields = tuple(field.name for field in ExternalSourceFetchLog._meta.fields)
-    date_hierarchy = "created_at"
 
     def has_add_permission(self, request):
         return False
@@ -1891,10 +1889,9 @@ class BambuFilamentCatalogItemAdmin(admin.ModelAdmin):
         "title", "conservative_price_usd", "min_price_usd", "max_price_usd",
         "available", "is_active", "last_seen_at", "official_link",
     )
-    list_filter = ("available", "is_active", "product_type")
+    list_filter = ("available", "is_active", "product_type", "last_seen_at")
     search_fields = ("title", "handle", "vendor", "product_type")
     readonly_fields = tuple(field.name for field in BambuFilamentCatalogItem._meta.fields)
-    date_hierarchy = "last_seen_at"
 
     @admin.display(description="صفحه رسمی")
     def official_link(self, obj):
@@ -2431,7 +2428,6 @@ class BambuFilamentPriceHistoryAdmin(_phase16_admin.ModelAdmin):
     list_filter = ("changed", "available", "source_mode", "observed_at")
     search_fields = ("item__title", "item__handle")
     readonly_fields = tuple(field.name for field in _phase16_BambuFilamentPriceHistory._meta.fields)
-    date_hierarchy = "observed_at"
     list_select_related = ("item",)
 
     def has_add_permission(self, request):

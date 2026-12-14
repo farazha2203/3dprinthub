@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `LOCAL_TESTED (current local candidate) / GITHUB_UPDATED (prior Draft PR #82 checkpoint only) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
+**Status:** `LOCAL_TESTED (current working tree) / GITHUB_UPDATED (prior Draft PR #82 checkpoint only) / DEPLOYMENT_PENDING / PRODUCTION_PENDING / ACCEPTANCE_PENDING`
 
 ## Requested delta
 
@@ -10,6 +10,7 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 - `store/forms.py`, `store/views.py`, `store/urls.py`, `store/phase50_checkout_snapshot.py`
 - `store/phase50_store_gateway.py`, `store/services.py`, `store/models.py`, `store/admin.py`
+- `website/phase50a_admin_command_center.py`, `website/test_phase50a_admin_command_center.py`
 - `store/migrations/0044_storepayment_callback_token.py`
 - Store checkout/success templates and `store/test_phase50_store_gateway.py`
 
@@ -36,6 +37,10 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 ## Regression evidence
 
+- Fresh Host reproduction confirmed MySQL `CONVERT_TZ(..., 'Asia/Tehran')` returns `NULL` while `USE_TZ=True`; affected Admin lists failed in `date_hierarchy` conversion with Django's “Are time zone definitions for your database installed?” ValueError. MySQL migration plan is empty; this is not schema drift.
+- All date-hierarchy Admins now use Django's date-range list filter instead. Fixed two additional live changelist render errors: the StoreOrder profit display had an incorrect bound-method signature, and ProductionJob profit applied numeric formatting after `format_html()` escaped the number to text.
+- Host read-only in-process changelist rendering, with the candidate fixes applied only in memory, returned HTTP 200 for all 13 affected payment/order/finance/source lists. Production files, settings and database were not changed.
+- Combined local Admin, ZarinPal provider, Store gateway and Store checkout regression: 46 tests passed on Django 6.0.7. The Admin regression renders all 13 relevant lists and checks both profit display helpers.
 - The four focused suites `website.test_phase30_online_payment`, `website.test_phase30_zarinpal_provider`, `store.test_phase50_store_gateway`, and `store.tests.StoreCheckoutTests`: 40 passed on the current local candidate, including the final callback/UI hardening.
 - Added regressions for order ownership, stale bank-receipt resubmission, accurate receipt-review success messaging, incomplete callbacks, cancelled-order late verification, and state change during provider verification.
 - `store.test_phase50_store_gateway.StorePaymentAdminRouteTests`: passed within the suite; four Admin list URLs and the SiteSetting change form returned 200 locally.
@@ -45,8 +50,8 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 ## Remaining acceptance
 
 - Review and merge [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) before any Host rollout.
-- Investigate Host 500s from a fresh correlated traceback; local GET smoke test does not identify/fix the Production exception.
+- Push and review the local Admin correction in PR #82; verify the exact deployed candidate later on Production. Until then the observed Host 500s remain live.
 - Verify exact Admin action visibility and responsive customer checkout/status-check views in an authenticated disposable browser session at desktop/mobile sizes.
 - Exercise the merchant sandbox with explicit test account procedure. Keep live merchant mode off until owner-authorized live UAT.
-- Resolve the refreshed Host quota/rollback reserve gate and obtain a fresh correlated traceback for the reported Admin 500s before any deploy.
+- Resolve the refreshed Host quota/rollback reserve gate before any deploy. Do not edit MySQL timezone tables or Production source directly.
 - Push an isolated reviewed commit; deploy from GitHub using the dedicated 3DPrintHub reverse tunnel only after the documented Host reserve and rollback gates pass. Run migration and Production smoke checks, then document exact runtime SHA.

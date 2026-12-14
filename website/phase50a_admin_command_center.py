@@ -227,19 +227,29 @@ def install_admin_completeness() -> None:
     from website.models import Payment, PaymentLedgerEntry
 
     contracts = {
-        Payment: {"date_hierarchy": "created_at", "list_per_page": 50},
-        PaymentLedgerEntry: {"date_hierarchy": "created_at", "list_per_page": 50},
-        StorePayment: {"date_hierarchy": "created_at", "list_per_page": 50},
-        StoreOrder: {"date_hierarchy": "created_at", "list_per_page": 50},
-        FilamentPurchase: {"date_hierarchy": "purchased_at", "list_per_page": 50},
-        CostEntry: {"date_hierarchy": "incurred_at", "list_per_page": 50},
-        ProductionJob: {"date_hierarchy": "created_at", "list_per_page": 50},
-        AffiliatePayout: {"date_hierarchy": "requested_at", "list_per_page": 50},
+        Payment: "created_at",
+        PaymentLedgerEntry: "created_at",
+        StorePayment: "created_at",
+        StoreOrder: "created_at",
+        FilamentPurchase: "purchased_at",
+        CostEntry: "incurred_at",
+        ProductionJob: "created_at",
+        AffiliatePayout: "requested_at",
     }
 
-    for model, options in contracts.items():
+    for model, date_field in contracts.items():
         model_admin = admin.site._registry.get(model)
         if model_admin is None:
             continue
-        for name, value in options.items():
-            setattr(model_admin, name, value)
+        # Django's date_hierarchy asks MySQL to convert timestamps with
+        # CONVERT_TZ(). Shared-host MySQL installations may lack timezone
+        # tables, which makes the conversion return NULL and the changelist
+        # fail while rendering. The built-in DateFieldListFilter keeps useful
+        # date navigation through range bounds without database timezone
+        # conversion.
+        model_admin.date_hierarchy = None
+        existing_filters = list(model_admin.list_filter or ())
+        if date_field not in existing_filters:
+            existing_filters.append(date_field)
+        model_admin.list_filter = tuple(existing_filters)
+        model_admin.list_per_page = 50

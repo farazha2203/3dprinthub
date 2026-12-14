@@ -1,9 +1,23 @@
+from types import SimpleNamespace
+
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from store.models import AffiliatePayout, CostEntry, FilamentPurchase, ProductionJob, StoreOrder, StorePayment
+from store.models import (
+    AffiliatePayout,
+    BambuFilamentCatalogItem,
+    BambuFilamentPriceHistory,
+    CostEntry,
+    ExchangeRateSnapshot,
+    ExternalSourceFetchLog,
+    FilamentPurchase,
+    MaterialMarketPriceSnapshot,
+    ProductionJob,
+    StoreOrder,
+    StorePayment,
+)
 from website.models import Payment, PaymentLedgerEntry
 
 
@@ -68,7 +82,7 @@ class Phase50AAdminCommandCenterTests(TestCase):
         self.assertContains(response, "فعال و آماده")
         self.assertNotContains(response, "0000000000000000")
 
-    def test_phase50a_admin_navigation_contract_has_no_new_models(self):
+    def test_phase50a_admin_navigation_contract_uses_timezone_safe_date_filters(self):
         contracts = {
             Payment: "created_at",
             PaymentLedgerEntry: "created_at",
@@ -78,13 +92,47 @@ class Phase50AAdminCommandCenterTests(TestCase):
             CostEntry: "incurred_at",
             ProductionJob: "created_at",
             AffiliatePayout: "requested_at",
+            ExchangeRateSnapshot: "observed_at",
+            MaterialMarketPriceSnapshot: "observed_at",
+            ExternalSourceFetchLog: "created_at",
+            BambuFilamentCatalogItem: "last_seen_at",
+            BambuFilamentPriceHistory: "observed_at",
         }
-        for model, expected_date_hierarchy in contracts.items():
+        self.client.force_login(self.admin_user)
+        for model, expected_date_filter in contracts.items():
             with self.subTest(model=model.__name__):
                 model_admin = admin.site._registry.get(model)
                 self.assertIsNotNone(model_admin)
-                self.assertEqual(model_admin.date_hierarchy, expected_date_hierarchy)
-                self.assertEqual(model_admin.list_per_page, 50)
+                self.assertIsNone(model_admin.date_hierarchy)
+                self.assertIn(expected_date_filter, model_admin.list_filter)
+                if model in {
+                    Payment,
+                    PaymentLedgerEntry,
+                    StorePayment,
+                    StoreOrder,
+                    FilamentPurchase,
+                    CostEntry,
+                    ProductionJob,
+                    AffiliatePayout,
+                }:
+                    self.assertEqual(model_admin.list_per_page, 50)
+                route = reverse(
+                    f"admin:{model._meta.app_label}_{model._meta.model_name}_changelist"
+                )
+                response = self.client.get(route)
+                self.assertEqual(response.status_code, 200)
+
+    def test_existing_order_and_production_profit_columns_render(self):
+        self.client.force_login(self.admin_user)
+        order_admin = admin.site._registry[StoreOrder]
+        order_profit = order_admin._phase8_profit(
+            SimpleNamespace(production_job=SimpleNamespace(net_profit=1234))
+        )
+        self.assertEqual(order_profit, "1,234 تومان")
+
+        production_admin = admin.site._registry[ProductionJob]
+        profit_html = production_admin.net_profit_display(SimpleNamespace(net_profit=1234))
+        self.assertIn("1,234 تومان", str(profit_html))
 
     def test_admin_base_loads_phase50_sidebar_entry_script(self):
         self.client.force_login(self.admin_user)

@@ -1449,3 +1449,9 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Kept ambiguous provider results pending and visible for review; the existing idempotent payment completion remains the only path to paid/fulfillment state.
 - Prevented manual bank-transfer receipt submission from overwriting or changing a pending/failed Gateway ledger record.
 - Full focused payment/checkout regression: 40 tests passed after callback-state, customer ownership, and receipt-review safeguards. No live charge, credential change, Production mutation, or deployment.
+
+## 2026-12-14 — Repair payment and finance Admin list failures (local tested)
+- Replaced MySQL timezone-dependent date hierarchies with built-in date-range filters across 13 Admin lists; added regressions for every affected list.
+- Fixed the StoreOrder profit display's bound-method signature and ProductionJob profit formatting.
+- Confirmed on the live Host, read-only, that `CONVERT_TZ()` for `Asia/Tehran` returns `NULL`; with candidate corrections applied only in memory, all 13 live-data changelists rendered HTTP 200.
+- 46 related tests passed on Django 6.0.7. Production source, DB, settings and payment data remain unchanged; rollout is pending PR review and Host rollback gates.
