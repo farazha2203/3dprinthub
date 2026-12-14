@@ -140,3 +140,8 @@ The shared references required by the worker rules are present in current GitHub
 ### Owner boundary — final Windows Catalog Center
 
 Owner clarification (2026-12-14): the final Windows application is `D:\projects\3DPrintHub-a2z-a2r-converge\catalog_center`, launched by its repository-owned `RUN_QT.ps1`. Do not modify, delete, clean, rename, migrate, test against, or inspect its source, database, media, backups, logs, configuration, or related runtime/dependencies. Preserve it exactly. Earlier work only read Git status/diff metadata for the parent worktree; no file, database, backup, or runtime in that final Windows application was changed or deleted. This scope exclusion supersedes the earlier G0 proposal to compare its 57 dirty paths and inspect Catalog Center data references. Continue website/Admin/Store payment work independently and keep Catalog Center only as an owner-preserved boundary.
+
+
+### Clarification on Catalog Center data path
+
+The earlier read-only SQLite and directory-size inventory was performed against `D:\projects\3dprinthub-catalog-manager`, not the final Windows source path named by the owner. It may be the runtime data dependency of that final application. Under the owner's preservation instruction, treat that directory and its SQLite/media/log/backup dependencies as excluded as well: no further queries, scans, tests, cleanup, or mutations. The recorded inventory is historical evidence only and does not authorize follow-up actions.
