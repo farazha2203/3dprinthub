@@ -346,3 +346,11 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - Preserved every rollback directory. Replaced only one byte-identical `source-before.tar.gz` copy with a hard link to its retained duplicate; both SHA manifests still verify. No backup snapshot was removed.
 - Preserved the 14,840,301-byte `stderr.log` as `/home/sfkilvrs/3dprinthub/stderr.log.20261214.gz` (118,268 bytes; decompressed SHA256 verified), then truncated the live log in place so the current inode/path remains writable. Restore archived history with `gzip -dc stderr.log.20261214.gz >> stderr.log`.
 - Estimated physical recovery: about 31.8 MB. Recheck cPanel account quota and require the deploy runner's full reserve before any deployment; do not infer quota success from Host `df`.
+
+## 2026-12-14 Phase 50.A.3 Store payment deployment
+- Production: `/home/sfkilvrs/3dprinthub`, Host branch `release/phase50-a2j-hero-20260915`, release SHA `73087f04adff86a07aaaaf84c79cc0c357015227`, MySQL `sfkilvrs_EmiAdmin_3dprinthub`.
+- Rollback: `/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment` (21,317,527 bytes; source, `.env`, full MySQL archive, hashes and gzip check verified).
+- Runner: `scripts/host/phase50_a3_store_online_payment_deploy.sh`, invoked via `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub`; real 48/32 MiB probes and full rollback passed.
+- Post-deploy: Store.0044 applied, migration plan empty, 13 finance/order/source changelists HTTP 200, public Home and Store HTTP 200. User-reported StorePayment, Payment, PaymentLedgerEntry and SiteSetting routes verified in authenticated browser.
+- A separate real 16 MiB post-deployment allocate/fsync/remove probe passed. cPanel UAPI continued to report 51,367,936 bytes free after backup; treat this as a reported/cached value, not precise headroom.
+- Preserve Host `stderr.log.20261214.gz`; only untracked Host item after deployment and its SHA was verified unchanged. Global online gateway remains disabled; Merchant ID is not configured.
