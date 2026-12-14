@@ -55,3 +55,11 @@ Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Productio
 
 
 - Shared UI/UX and Engineering references exist in current GitHub `main` / PR #80 but are absent from canonical WIP and Release base. Main and PR #80 blobs match for the UI index and Engineering Reference; PR #65 carries a different `shared/REGISTRY.md` and is nonmergeable. Consult the current main refs; prepare a release-lineage-compatible docs promotion after review.
+
+
+- Windows data-store inventory: SQLite is 1,542,336,512 bytes; collected assets 3.26 GB, publish batches 242 MB, social media 215 MB, additional previews/evidence/logs/diagnostics. Local `backups` and `repair_backups` have zero files. Do not remove operational media; next inspect DB references read-only and establish runtime owner.
+
+
+## Owner preservation boundary
+
+The owner clarified that the final Windows application is `D:\projects\3DPrintHub-a2z-a2r-converge\catalog_center` and its `RUN_QT.ps1` launch path. Do not modify/delete/test/inspect that application or its database, media, backups, logs, config, runtime, or dependencies. The previous status/diff reads were metadata-only; no changes or deletions occurred. Remove Catalog Center comparison/data cleanup from the active package; continue independent website/Admin/Store tasks.
