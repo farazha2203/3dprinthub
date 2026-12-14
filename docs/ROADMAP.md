@@ -1140,3 +1140,12 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Diagnose the Production 500s from a fresh correlated Host exception; local Admin GET smoke does not reproduce them.
 - [ ] Browser QA on desktop/mobile and RTL; validate sandbox callback against the merchant sandbox account.
 - [ ] Deploy through the dedicated tunnel only after approved GitHub commit; verify Production and keep real-money activation off until owner-authorized live UAT.
+## 2026-12-14 — Phase50.A.3 Store online payment and Admin 500 work
+- [x] Add Store checkout ZarinPal path with existing manual payment preserved and server-side verification/idempotent fulfillment; draft PR #82 at `327eb4096c5f44d4d5cca3d1e5d5dd35f0f380c2`.
+- [x] Add secret-safe gateway readiness and operator attention visibility for ambiguous requests.
+- [ ] Review/merge PR after exact-source review and available CI evidence.
+- [ ] Implement operator reconciliation and safe customer recovery for request/verification timeouts.
+- [ ] Capture fresh correlated exceptions for reported Production Admin 500s and fix the root cause locally.
+- [ ] Authenticated desktop/mobile RTL browser QA and ZarinPal sandbox UAT.
+- [ ] Refresh cPanel account quota; proceed only if exact guarded deploy reserve and rollback requirements pass.
+- [ ] Deploy approved GitHub SHA through the dedicated tunnel, verify migrations/runtime/checkout receipt cycle; keep live-money activation gated on separate explicit authorization.

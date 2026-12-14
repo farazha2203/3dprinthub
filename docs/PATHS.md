@@ -340,3 +340,9 @@ Owner-designated contact/map A is the shared footer; dark B removed. Map at top,
 - Use only `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub`; loopback 22024 forwards to project Host bridge 22224.
 - Deploy runner: `scripts/host/phase50_order_media_thumbnail_deploy.sh`; exact GitHub branch `fix/store-variant-rma-20261110`. Do not reuse the older attachment/preview runner pinned to `a8796c...`.
 - Last verified cPanel quota after the owner-requested old-backup cleanup: 1,934.36/2,000 MB; recheck before making a new full rollback.
+## 2026-12-14 Host quota compaction
+- Dedicated route: `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub`; Host repo `/home/sfkilvrs/3dprinthub` remained clean at `ffacd85efb97a056d5065207e02b9afaf02b0c25`.
+- cPanel showed 1.93 GB / 1.95 GB (99.04%) before compaction. After session recovery, Tools and Disk Usage still showed rounded 1.93 GB / 1.95 GB (99.05%); Disk Usage warns figures may not reflect recent changes. The Host filesystem itself had ample blocks; this is the per-account quota. No exact post-compaction quota number was observed.
+- Preserved every rollback directory. Replaced only one byte-identical `source-before.tar.gz` copy with a hard link to its retained duplicate; both SHA manifests still verify. No backup snapshot was removed.
+- Preserved the 14,840,301-byte `stderr.log` as `/home/sfkilvrs/3dprinthub/stderr.log.20261214.gz` (118,268 bytes; decompressed SHA256 verified), then truncated the live log in place so the current inode/path remains writable. Restore archived history with `gzip -dc stderr.log.20261214.gz >> stderr.log`.
+- Estimated physical recovery: about 31.8 MB. Recheck cPanel account quota and require the deploy runner's full reserve before any deployment; do not infer quota success from Host `df`.

@@ -2667,3 +2667,10 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Local reproduction:** On the verified release-base checkout, authenticated GET requests to the StorePayment, Payment, PaymentLedgerEntry, and SiteSetting Admin changelists all returned 200 in a disposable test DB. Existing Admin smoke is not evidence that the affected Production state is fixed.
 
 **Prevention/next action:** Capture the first fresh exception correlated to a reproduced Production 500 before claiming root cause or deploying a fix. Preserve Host data and source; no direct Production edits. Track checkout gateway implementation and Admin 500 diagnosis separately.
+
+## 2026-12-14 — cPanel Errors view and payment Admin 500 correlation
+**New evidence:** Authenticated cPanel Errors page was readable after session recovery. Its latest entries (through 12:17 local time) were Passenger restart-marker INFO messages; no payment/Admin traceback was present. cPanel Tools and Disk Usage show rounded 1.93/1.95 GB (99.05%) and explicitly warn the figures may not reflect recent changes, so no authoritative exact post-compaction quota value is available.
+
+**Conclusion:** This does not identify or clear the reported 500s. The account was previously at 99.04%; an estimated ~31.8 MB was recovered while retaining rollback paths and log contents, but deploy reserve remains unverified.
+
+**Next action:** Read cPanel disk quota from an authenticated quota surface, reproduce one affected Admin URL and capture its correlated exception; then fix that exact boundary locally and rerun targeted checks. Do not deploy based on restart markers or Host `df`.
