@@ -145,3 +145,10 @@ Owner clarification (2026-12-14): the final Windows application is `D:\projects\
 ### Clarification on Catalog Center data path
 
 The earlier read-only SQLite and directory-size inventory was performed against `D:\projects\3dprinthub-catalog-manager`, not the final Windows source path named by the owner. It may be the runtime data dependency of that final application. Under the owner's preservation instruction, treat that directory and its SQLite/media/log/backup dependencies as excluded as well: no further queries, scans, tests, cleanup, or mutations. The recorded inventory is historical evidence only and does not authorize follow-up actions.
+
+
+### Production migration recorder refresh — read-only, 2026-12-14
+
+Using the documented Host Python `/home/sfkilvrs/virtualenv/3dprinthub/3.12/bin/python` through `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub`, `manage.py showmigrations website --plan` exited 0. Website migration recorder shows applied through `website.0030_reconcile_delivered_order_journey`; the displayed Store dependency chain is also applied through `store.0042_phase49_3i51_filament_registry_descriptions`. No pending item appeared in this plan output. This was read-only; it does not prove source parity or payment acceptance. Django emitted existing warnings: CKEditor 4.22.1 is unsupported, and Store realtime uses an in-memory channel layer which cannot relay events across production processes. No migration or database write was run.
+
+The final Windows Catalog Center and its possible runtime/data dependencies remain completely excluded from further inspection and action per owner clarification. All future implementation and tests must stay on independently verified website/Admin/Store checkout paths.

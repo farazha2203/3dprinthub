@@ -63,3 +63,12 @@ Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Productio
 ## Owner preservation boundary
 
 The owner clarified that the final Windows application is `D:\projects\3DPrintHub-a2z-a2r-converge\catalog_center` and its `RUN_QT.ps1` launch path. Do not modify/delete/test/inspect that application or its database, media, backups, logs, config, runtime, or dependencies. The previous status/diff reads were metadata-only; no changes or deletions occurred. Remove Catalog Center comparison/data cleanup from the active package; continue independent website/Admin/Store tasks.
+
+
+## Production migration recorder refresh — 2026-12-14
+
+- Read-only Host command used the exact documented Python venv via the dedicated 3DPrintHub project router: `manage.py showmigrations website --plan`.
+- Website recorder is applied through `website.0030_reconcile_delivered_order_journey`; visible Store dependency chain through `store.0042_phase49_3i51_filament_registry_descriptions` is applied. No DB writes/migrations were run.
+- Existing warnings: unsupported CKEditor 4.22.1 and production in-memory realtime channel layer. Track these as runtime risks; do not silently claim cross-process events work.
+- Next: refresh GitHub candidate/source ancestry and payment readiness PR #84; select a separable website/Admin/Store candidate and run its project-required local checks in a safe isolated checkout. No deployment until exact candidate SHA, backup/capacity, rollback, migration plan, and approval scope align.
+- Owner preservation boundary: final Windows app `D:\projects\3DPrintHub-a2z-a2r-converge\catalog_center` and its data/runtime/dependencies are excluded from all further inspection, testing, edits, and cleanup.
