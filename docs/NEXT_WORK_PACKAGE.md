@@ -1,8 +1,8 @@
 # Next Work Package — G0 source reconciliation
 
-ID: 3DPH-G0-2026-12  
-Status: IN_PROGRESS  
-Owner request: FINAL-DELIVERY-MISSION  
+ID: 3DPH-G0-2026-12
+Status: IN_PROGRESS
+Owner request: FINAL-DELIVERY-MISSION
 Scope: read-only GitHub/Local/Host reconciliation plus documentation in isolated delivery worktree.
 
 ## Verified baseline
@@ -28,3 +28,10 @@ Scope: read-only GitHub/Local/Host reconciliation plus documentation in isolated
 ## Safety and verification
 
 Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Production, database, payment, customer, or media state. Do not delete backups/worktrees. No deploy in this package. Continue independent G0 work if one evidence source is unavailable; mark unknowns explicitly.
+
+
+## New evidence and corrections
+
+- Exact canonical inventory is 96 unique paths (65 modified, 31 untracked); see docs/g0-canonical-wip-manifest.csv. It includes byte length and SHA-256 for each current working-copy file; it does not assert ownership or approval.
+- Host refresh confirms clean Production HEAD 73087f04adff86a07aaaaf84c79cc0c357015227 on elease/phase50-a2j-hero-20260915 via the project router.
+- D:\projects\3dprinthub-catalog-manager is data storage, not a Git checkout; identify its executable/runtime owner read-only before any cleanup.

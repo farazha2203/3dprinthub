@@ -1,8 +1,8 @@
 # 3DPrintHub — Final Product Delivery Plan
 
-Updated: 2026-12-14  
-Status: IN_PROGRESS  
-Repository: `farazha2203/3dprinthub`  
+Updated: 2026-12-14
+Status: IN_PROGRESS
+Repository: `farazha2203/3dprinthub`
 Release lineage: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`
 
 ## Mission controls
@@ -92,3 +92,9 @@ Publish a requirement-by-requirement matrix for Store, service orders, productio
 ## Immediate next work package
 
 Create a machine-verifiable per-path manifest for the 94 canonical dirty entries and compare the 95-entry worker-mission and 57-entry A2Z/A2R Catalog snapshots. Map paths/hunks to phase, owner, PR, tests, and Host parity. Preserve all original worktrees and do not stage their changes.
+
+## G0 canonical path manifest — refreshed 2026-12-14
+
+A complete machine-generated path snapshot is in `docs/g0-canonical-wip-manifest.csv` (96 unique paths: 65 tracked modifications and 31 untracked files). Each row records path, status kind, current byte length, and SHA-256 of the Local working-copy file. The CSV SHA-256 is `706E18F4F3CFAD0A74E0B4029215B5474E2E375DBEAB481883CC78B2FA61314A`. Category counts: AGENTS.md 1, Catalog Center 22, docs 20, static 8, store 9, templates 23, website 13. This corrects the earlier preliminary count of 94 status entries; that count is historical and was not a complete unique-path inventory. Hashes identify the observed snapshot only; they do not prove ownership, approval, tests, or deployment.
+
+Fresh read-only Host identity through the dedicated router: `nphost4.parsblog.com`, branch `release/phase50-a2j-hero-20260915`, HEAD `73087f04adff86a07aaaaf84c79cc0c357015227`, tracked/untracked status empty. Production remains at the previously recorded SHA. The directory `D:\projects\3dprinthub-catalog-manager` is not a Git checkout; it contains the operational SQLite database and associated data directories. Its owner/runtime identity has not been established, so do not treat it as disposable or modify it.
