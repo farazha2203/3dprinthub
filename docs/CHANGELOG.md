@@ -1492,3 +1492,10 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Passed real 48/32 MiB quota probes and created a verified source/.env/full-MySQL rollback (21,317,527 bytes) at `/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment`.
 - Applied Store.0044; empty migration plan, unchanged live order/payment state, callback token uniqueness, 13/13 Admin render smoke and public Home/Store checks all passed.
 - Authenticated browser verified StorePayment, Website Payment, Payment Ledger and SiteSetting pages now load. Gateway remains safely disabled because Merchant ID is not configured; Sandbox transaction UAT and live-payment acceptance remain pending.
+
+## 2026-12-14 — Production payment/Admin verification
+
+- PR #82's ZarinPal Store flow and MySQL-timezone-safe Admin list correction are merged and deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- Authenticated live browser now renders StorePayment, service Payment, and PaymentLedgerEntry without the reported 500.
+- Refreshed PR #84 Admin regression on its exact head: 9/9 pass on Django 6.0.7 with in-memory SQLite; existing CKEditor/realtime warnings remain.
+- Gateway remains disabled and Sandbox UAT is pending. Current cPanel free quota is 28.1 MiB, under documented rollout reserve; no deployment or backup deletion occurred.

@@ -1901,3 +1901,14 @@ Current Host runtime SHA was verified by the successful deploy runner; live brow
 - Post-deploy configuration is masked: SiteSetting online-payment switch true, global gateway `False`, Sandbox true, Merchant ID not configured. Online checkout remains safely unavailable until the owner provides the merchant identifier through an approved masked secret-entry channel. No credential was read, no real payment was initiated, and no Sandbox transaction was run.
 - After deployment a fresh 16 MiB allocate/fsync/remove probe passed. cPanel UAPI continued to report 51,367,936 bytes free; this reported figure was not treated as conclusive by itself.
 - Remaining: securely configure Merchant ID, complete sandbox request/callback/receipt/fulfillment UAT, then inspect additional pages only if their exact failing URLs are supplied. Keep real charges disabled.
+
+## 2026-12-14 — Production payment/Admin refresh (PRODUCTION_VERIFIED / SANDBOX_PENDING)
+
+- GitHub PR #82 is merged; merge commit and Production SHA: `73087f04adff86a07aaaaf84c79cc0c357015227`. Current release ref is `78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`; GitHub compare shows it is two commits ahead of the deployed ancestor.
+- Authenticated live browser confirmed `/admin/store/storepayment/`, `/admin/website/payment/`, and `/admin/website/paymentledgerentry/` render their changelists and records without the reported 500. No forms/actions were submitted; no payment or ledger state changed.
+- Fresh cPanel UAPI quota: 2,067,648,512 / 2,097,152,000 bytes used; 29,503,488 bytes (~28.1 MiB) free. Below the documented real 32/48 MiB reserve probes. No deployment and no backup deletion.
+- PR #84 remains Draft/open at `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`; GitHub reports mergeable, with zero status contexts and zero check runs. Fresh isolated Admin test suite: 9/9 PASS on Django 6.0.7 with an in-memory SQLite test DB. Existing CKEditor 4 and production in-memory realtime warnings were emitted.
+- Merchant ID was previously provided by the owner in chat but has not been entered on Production Host. Gateway environment gate remains disabled; Sandbox UAT and any live enablement are incomplete. Do not repeat the value in files or logs.
+- The final Windows Catalog Center and its possible runtime/data dependencies remain untouched and uninspected, as instructed.
+
+Exact next task: keep live payment disabled; resolve deploy capacity without deleting verified rollback evidence; finish isolated Sandbox checkout/callback/Verify/receipt/fulfillment acceptance; continue investigating other Admin errors only from exact routes and fresh evidence.

@@ -1176,3 +1176,13 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 **2026-12-14 release-preparation update:** Scoped A3 deploy runner and rollback contract are implemented and covered by an offline self-test. A direct `RequestFactory` regression renders all 13 affected changelists. Combined payment/Admin tests pass 47/47. PR #82 remains Draft until this tested delta is pushed/reviewed. Dedicated tunnel is healthy; live cPanel reserve/backup proof is still required before promotion. No Production mutation has occurred.
 
 **2026-12-14 Production closeout:** PR #82 merged and A3 deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`. Real quota reserves, complete rollback, Store.0044, unchanged financial states, 13 Admin renders and authenticated checks of the four reported Admin routes passed. Remaining phase work is masked Merchant ID configuration and provider Sandbox UAT; live charges remain disabled. Diagnose further reported 500s from exact URLs only.
+
+## 2026-12-14 — Payment Admin 500 resolution and remaining ZarinPal acceptance
+
+- [x] PR #82 merged to the Release lineage and deployed at Production SHA `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- [x] Verify the three reported payment lists in authenticated Production browser: StorePayment, service Payment, and PaymentLedgerEntry render without 500.
+- [x] Recheck PR #84 Admin suite on exact head: isolated in-memory SQLite run 9/9 PASS.
+- [ ] Complete Sandbox end-to-end acceptance for request, callback, server Verify, receipt/ledger, and exactly-once fulfillment.
+- [ ] Configure the previously owner-supplied Merchant ID via the protected masked Host route; preserve the gateway disabled until isolated Sandbox acceptance.
+- [ ] Resolve cPanel capacity: current free quota 29,503,488 bytes, below the documented 32/48 MiB reserve probes. Preserve valid backups; do not prune without verified restore coverage.
+- [ ] Continue triage of other reported Admin 500s from exact URLs and correlated current evidence; the three payment routes above are currently verified healthy.

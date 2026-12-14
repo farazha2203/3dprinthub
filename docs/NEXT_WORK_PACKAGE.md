@@ -72,3 +72,14 @@ The owner clarified that the final Windows application is `D:\projects\3DPrintHu
 - Existing warnings: unsupported CKEditor 4.22.1 and production in-memory realtime channel layer. Track these as runtime risks; do not silently claim cross-process events work.
 - Next: refresh GitHub candidate/source ancestry and payment readiness PR #84; select a separable website/Admin/Store candidate and run its project-required local checks in a safe isolated checkout. No deployment until exact candidate SHA, backup/capacity, rollback, migration plan, and approval scope align.
 - Owner preservation boundary: final Windows app `D:\projects\3DPrintHub-a2z-a2r-converge\catalog_center` and its data/runtime/dependencies are excluded from all further inspection, testing, edits, and cleanup.
+
+## Refreshed Production and payment evidence — 2026-12-14
+
+- PR #82 is merged; Production is `73087f04adff86a07aaaaf84c79cc0c357015227`. Current GitHub release ref `78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e` descends from Production by two commits.
+- Authenticated live browser GETs now render StorePayment, service Payment, and PaymentLedgerEntry lists with records; these exact previously failing routes no longer show 500.
+- cPanel UAPI now reports 2,067,648,512 / 2,097,152,000 bytes used, only 29,503,488 bytes (28.1 MiB) free. This is below documented 32/48 MiB reserve probes; no rollout or backup deletion.
+- PR #84 remains Draft and has no status/check runs. Fresh isolated `website.test_phase50a_admin_command_center`: 9/9 PASS on Django 6.0.7 using in-memory SQLite. Sandbox UAT is still pending.
+- Owner supplied the Merchant ID in chat, but Production Host has not been configured with it. Keep the environment gateway disabled and do not copy the value into Git, logs, or documentation.
+- Final Windows Catalog Center plus possible runtime/data dependencies remain completely excluded from inspection, tests, changes, and cleanup.
+
+Next executable sequence: continue exact-URL Admin error triage; separately review and prepare PR #84 for acceptance; establish authorized deploy headroom without deleting verified backups; then configure the provider through the protected masked Host path and run isolated Sandbox payment/receipt/fulfillment acceptance. No live charge before Sandbox acceptance and independent live authorization.
