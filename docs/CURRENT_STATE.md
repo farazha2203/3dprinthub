@@ -1926,3 +1926,6 @@ Exact next task: keep live payment disabled; resolve deploy capacity without del
 ### Follow-up test evidence — exact PR #84 head
 
 The combined payment/Admin regression on detached candidate `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a` completed: 49/49 PASS on Django 6.0.7. Suites covered `website.test_phase50a_admin_command_center`, Phase30 online payment, ZarinPal provider, Store gateway, and Store checkout. The test database was in-memory SQLite. No provider request, real charge, Host write, or business DB mutation occurred. Existing CKEditor 4 and in-memory realtime warnings were present.
+## 2026-12-15 — G0 PR and worktree refresh
+
+Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.

@@ -99,3 +99,7 @@ Fresh full combined suite on exact PR #84 head `ef8c7c8a05c91d4240ab6e1b25492e69
 ### Service Sandbox retest — 2026-12-15
 
 Fresh official no-charge Sandbox checkout completed from an isolated SQLite database with a browser-reachable local callback. Provider returned `Status=OK`; server Verify code 100 with reference; Payment and Order became paid; one ledger entry remained one after duplicate callback. The browser displayed the success message. No Production/customer data or owner-supplied Merchant ID was used. The disposable test folder remains under `D:\projects\expert-runtime\temp\3dprinthub-service-sandbox-uat-20261215` after safe cleanup outside the repository was rejected; test server is stopped.
+
+### G0 PR review update — 2026-12-15
+
+PR #80 substantive library docs are already present in the current Release worktree. Its AGENTS diff is not safe to import wholesale because it mandates Remote Desktop and deletes existing cross-project rules; the user's no-RDP instruction controls. Leave #80 Draft until a safe, scoped reconciliation is ready. Four old CI-probe PRs (#25, #26, #28, #34) were closed without merging; their one-file markers explicitly prohibit merge and GitHub reports no checks. PR #64/#65/#79/#80/#84/#85 remain open with the classifications in `docs/g0-pr-disposition.csv`.

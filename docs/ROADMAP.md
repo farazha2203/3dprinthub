@@ -1196,3 +1196,6 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Configure the previously owner-supplied Merchant ID via the protected masked Host route; preserve the gateway disabled until isolated Sandbox acceptance.
 - [ ] Resolve cPanel capacity: current free quota 29,503,488 bytes, below the documented 32/48 MiB reserve probes. Preserve valid backups; do not prune without verified restore coverage.
 - [ ] Continue triage of other reported Admin 500s from exact URLs and correlated current evidence; the three payment routes above are currently verified healthy.
+## 2026-12-15 — G0 PR and worktree refresh
+
+Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.

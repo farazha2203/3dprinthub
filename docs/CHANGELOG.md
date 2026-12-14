@@ -1514,3 +1514,6 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 
 - Re-ran the combined Admin, service payment, ZarinPal provider, Store gateway, and Store checkout suites on exact PR #84 head: 49/49 PASS on Django 6.0.7 with an in-memory SQLite test DB.
 - No provider request, real payment, or Production change was made; Sandbox UAT remains pending.
+## 2026-12-15 — G0 PR and worktree refresh
+
+Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.
