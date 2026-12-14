@@ -1,6 +1,6 @@
 path,branch,head,dirty_entries,upstream,ahead,behind,classification
 D:\projects\3DPrintHub,wip/phase50-a2l-owner-qa-20260917,77067a0902669a47f40dbdd28e6b231b581ba723,96,origin/wip/phase50-a2l-owner-qa-20260917,0,6,canonical owner WIP
-C:\Users\Emad-PC\.codex\worktrees\final-delivery-route\3DPrintHub,codex/final-delivery-route-20261214,90e6095b8718e8b315cf1c0aabd7fbb94016d81c,0,origin/codex/final-delivery-route-20261214,0,0,isolated G0 documentation
+C:\Users\Emad-PC\.codex\worktrees\final-delivery-route\3DPrintHub,codex/final-delivery-route-20261214,6b88a96b7d1b6c5cf41fbff140bb61d8b2c7fd60,0,origin/codex/final-delivery-route-20261214,0,0,isolated G0 documentation; observed before this docs update
 C:\Users\Emad-PC\.codex\worktrees\order-customer-polish\3DPrintHub,codex/order-customer-polish-release-20261208,5eace091f8c3f7ac175d9faa52e872a0a56e6193,0,origin/codex/order-customer-polish-release-20261208,0,0,clean worktree review lineage pending
 C:\Users\Emad-PC\.codex\worktrees\order-journey\3DPrintHub,codex/a2u-docs-only-release-20261207,82cc54bf0cd5533290a5b321287ef63263292cee,0,origin/codex/a2u-docs-only-release-20261207,0,0,clean worktree deployed parity pending
 C:\Users\Emad-PC\.codex\worktrees\phase50-a2s-order-admin-thumbnails\3DPrintHub,codex/phase50-a2s-order-admin-thumbnails-release,0a5857049c68179387e176173648f4a979b14ddc,0,origin/codex/phase50-a2s-order-admin-thumbnails-release,0,0,clean worktree PR/deploy parity pending

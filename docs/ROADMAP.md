@@ -1199,3 +1199,10 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 ## 2026-12-15 — G0 PR and worktree refresh
 
 Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.
+## 2026-12-15 — Final delivery acceptance status
+
+- G0 remains IN_PROGRESS with a partial inventory. The owner's final Windows application and all possible dependencies are excluded from inspection, testing, inventory, comparison, and cleanup; Remote Desktop is prohibited.
+- G1 remains BLOCKED for deployment readiness: last recorded Production SHA is `73087f04adff86a07aaaaf84c79cc0c357015227`; last cPanel reading leaves about 29 MB, below the guarded reserve. Preserve backups and keep the gateway disabled.
+- G3 Store and service payment Sandbox E2E paths pass; full production/quality/delivery acceptance remains open. G4 payment edge-case matrix remains open despite Sandbox success.
+- G2, G5, and G6 remain IN_PROGRESS/NOT_STARTED pending Admin, SEO/security/performance, and requirement-matrix evidence.
+- Current PR heads and check state are recorded in `docs/g0-pr-disposition.csv`; GitHub presently reports no status checks for PR #84/#85.

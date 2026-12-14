@@ -1,5 +1,5 @@
 pr,title,state,draft,base,head,head_sha,changed_files,classification
-85,final delivery reconciliation,open,true,release/phase50-a2u-order-journey-base-20261207,codex/final-delivery-route-20261214,90e6095b8718e8b315cf1c0aabd7fbb94016d81c,12,active G0 tracking; open Draft mergeable; docs/checks current
+85,final delivery reconciliation,open,true,release/phase50-a2u-order-journey-base-20261207,codex/final-delivery-route-20261214,6b88a96b7d1b6c5cf41fbff140bb61d8b2c7fd60,12,open Draft mergeable; GitHub reports no status checks; G0-G6 remain in progress
 84,ZarinPal setup readiness,open,true,release/phase50-a2u-order-journey-base-20261207,codex/zarinpal-sandbox-uat-status-20261214,ca8568459b29925a1bd0e583d633b4786156ce08,12,open Draft mergeable; code regression 49/49; Store and service Sandbox E2E pass; live disabled
 80,worker UI payment playbook,open,true,main,docs/3dprinthub-worker-ui-payments-20261214,c3660c1a2b39318fbfa4229e5087b63e4155deca,5,three library docs already identical in Release; mission whitespace-only; AGENTS includes RDP and removes rules; do not cherry-pick wholesale; keep Draft
 79,Enamad homepage closeout,open,true,release/phase50-a2u-order-journey-base-20261207,codex/enamad-home-closeout,76a697f71a5aa6074f2c23620e4b62be8858af5a,7,docs closeout; nonmergeable; owner visual check was stopped; verify stale claims before disposition

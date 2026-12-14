@@ -1929,3 +1929,10 @@ The combined payment/Admin regression on detached candidate `ef8c7c8a05c91d4240a
 ## 2026-12-15 — G0 PR and worktree refresh
 
 Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.
+## 2026-12-15 — Current delivery gate refresh
+
+- Work continues in isolated web/payment worktrees using direct local command-line access. Remote Desktop is not used. The owner's final Windows application and any possible runtime/data dependencies remain entirely excluded.
+- PR #84 is open/Draft at `ca8568459b29925a1bd0e583d633b4786156ce08`; PR #85 is open/Draft at `6b88a96b7d1b6c5cf41fbff140bb61d8b2c7fd60`. Both are mergeable and have no GitHub status checks.
+- Store and service quote no-charge ZarinPal Sandbox E2E passed; the combined code regression passed 49/49 on the preceding PR #84 code head. Remaining provider edge-case and full fulfillment acceptance are incomplete.
+- Production remains at the last recorded SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; gateway disabled. Last quota evidence is about 29 MB free, below required deployment reserve. No Host mutation, deploy, backup deletion, or live payment occurred in this continuation.
+- Exact next task: complete isolated payment edge-case acceptance, then refresh dedicated Host quota/rollback evidence; continue the G0-G6 matrix. Overall status remains IN_PROGRESS.

@@ -1,6 +1,6 @@
 # 3DPrintHub — Final Product Delivery Plan
 
-Updated: 2026-12-14
+Updated: 2026-12-15
 Status: IN_PROGRESS
 Repository: `farazha2203/3dprinthub`
 Release lineage: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`
@@ -13,26 +13,25 @@ Release lineage: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba9
 - Never store credentials in Git, logs, tests, or documentation. No real charge or refund.
 - A deployment requires verified capacity, backup, rollback, migration state, and an approved GitHub commit.
 
-## G0 — Reconcile Local, GitHub, Host, and Catalog Center (IN_PROGRESS)
+## G0 — Reconcile Local, GitHub, and Host (IN_PROGRESS; protected Windows application excluded)
 
 ### Verified Local and GitHub snapshot
 
 | Source | Verified identity | Status |
 |---|---|---|
-| Canonical Local | `D:\projects\3DPrintHub`, branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723` | 94 modified/untracked status entries; six commits behind origin |
+| Canonical Local | `D:\projects\3DPrintHub`, last observed branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723` | Historical snapshot recorded 96 dirty paths and six commits behind; not refreshed |
 | GitHub Release base | `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e` | isolated delivery worktree base |
 | Production | Last known evidence: `release/phase50-a2j-hero-20260915@73087f04adff86a07aaaaf84c79cc0c357015227` | historical; refresh required |
-| Catalog Center | `D:\projects\3dprinthub-catalog-manager` | identity and status not yet refreshed |
 
-The canonical dirty status was grouped as 21 website, 14 store, 17 admin, 22 Catalog Center, 2 SEO, 16 docs, and 2 other entries. This is a preliminary category count; semantic per-path ownership remains pending.
+Do not inspect, test, edit, or clean the owner's final Windows application or any possible runtime/data dependencies. Its checkout and related paths are deliberately excluded from this delivery inventory. The canonical dirty-file semantic map is also excluded from this work because it previously included that protected application; preserve the remaining owner WIP without staging or changing it.
 
 ### Worktree snapshot
 
-Read-only Git worktree metadata inventory, 2026-12-14: 13 worktrees, including canonical. Seven noncanonical worktrees were dirty; five were clean. Owner subsequently prohibited Remote Desktop; continue with direct local command-line access only and do not invoke Remote Desktop tools.
+Read-only Git worktree metadata inventory, 2026-12-14: partial inventory only. Any checkout associated with the protected Windows application is omitted; no complete worktree count is claimed. Owner prohibited Remote Desktop; continue with direct local command-line access only and do not invoke Remote Desktop tools.
 
 | Worktree | Branch / HEAD | Dirty entries | Disposition |
 |---|---|---:|---|
-| `D:\projects\3DPrintHub` | `wip/phase50-a2l-owner-qa-20260917 @ 77067a09` | 94 | Preserve canonical owner WIP |
+| `D:\projects\3DPrintHub` | `wip/phase50-a2l-owner-qa-20260917 @ 77067a09` | historical 96 | Preserve canonical owner WIP; not refreshed |
 | `order-customer-polish\3DPrintHub` | `codex/order-customer-polish-release-20261208 @ 5eace091` | 0 | Trace PR and deployed parity |
 | `order-journey\3DPrintHub` | `codex/a2u-docs-only-release-20261207 @ 82cc54bf` | 0 | Compare deployed order journey |
 | `phase50-a2s-order-admin-thumbnails\3DPrintHub` | `codex/phase50-a2s-order-admin-thumbnails-release @ 0a585704` | 0 | Trace PR and deployed parity |
@@ -40,7 +39,6 @@ Read-only Git worktree metadata inventory, 2026-12-14: 13 worktrees, including c
 | `worker-mission-20261214\3DPrintHub` | `codex/phase50-worker-mission-20261214 @ 33ed2543` | 95 | Preserve; overlaps canonical |
 | `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ ca856845` | 0 | PR #84; 49/49 code regressions at prior code head; Store and service Sandbox E2E pass |
 | `zarinpal-store-20261214\3DPrintHub` | `codex/a3-prod-closeout-20261214 @ bb03b090` | 0 | Trace PR/base and deployed parity |
-| `D:\projects\3DPrintHub-a2z-a2r-converge` | `wip/phase50-a2z-w5-manual-product-20260927 @ 2946a6cb` | 57 | Preserve; 48 Catalog, 9 docs |
 | `D:\projects\3DPrintHub-a2z-a2r-converge-social-assets` | `social-assets-buffer @ ba948841` | 8 | Preserve; 7 docs, 1 other |
 | `D:\projects\3DPrintHub-order-cycle-20261110` | `fix/website-service-order-cycle-20261110 @ b5687b81` | 8 | Preserve; docs |
 | `D:\projects\3DPrintHub-order-hotfix-20261107` | `fix/phase50-order-admin-attachment-path-20261107 @ 12e319ac` | 2 | Preserve; no upstream |
@@ -55,7 +53,7 @@ Read-only Git worktree metadata inventory, 2026-12-14: 13 worktrees, including c
 
 Six commits are on `origin/wip/phase50-a2l-owner-qa-20260917` but absent from canonical Local: `203afc15`, `e2cd7c79`, `2de71239`, `63add0a8`, `43a430d9`, `33ed2543`. The four project-specific guide blobs match between that remote branch and PR #80; `AGENTS.md` differs materially. Reconcile semantics before deciding whether PR #80 is duplicate or should be superseded.
 
-G0 exit requires a per-path semantic manifest, mapping each worktree/PR to commits and deployed SHA, fresh Host and Catalog Center identities, and selected coherent Release candidates. No exit criterion is claimed complete yet.
+G0 exit requires mapping in-scope worktrees/PRs to commits and deployed SHA, fresh Host identity, and selected coherent Release candidates. The protected Windows application is explicitly out of scope and must not be inventoried. No exit criterion is claimed complete yet.
 
 ## G1 — Deployment readiness and recovery (NOT_STARTED)
 
@@ -67,7 +65,7 @@ Exit: fresh health and restore/rollback evidence; migration and runtime parity e
 
 Preserve Django, SmartBase Admin, and Tailwind. Map current WIP before consolidation. Complete operator workflows and truthful empty/error/disabled states; verify keyboard/focus, RTL, responsive desktop/mobile, RBAC, system checks, and targeted regression. Record each repaired Admin 500 route with evidence.
 
-## G3 — Store and service workflows (IN_PROGRESS; E2E pending)
+## G3 — Store and service workflows (IN_PROGRESS; payment E2E passed, fulfillment acceptance incomplete)
 
 With isolated test data, prove:
 - Store item → valid variant/inventory → cart → address/shipping → payment → receipt → preparation/production → quality → dispatch/delivery.
@@ -75,7 +73,7 @@ With isolated test data, prove:
 
 Preserve the existing seven-stage workflow, immutable financial ledger, canonical Catalog product/variant identity, and reconciliation. Do not use real orders, customer files, or social publication as test fixtures.
 
-## G4 — ZarinPal Sandbox and financial integrity (IN_PROGRESS; Store Sandbox passed, service Verify unresolved)
+## G4 — ZarinPal Sandbox and financial integrity (IN_PROGRESS; Store and service Sandbox E2E passed, edge-case matrix incomplete)
 
 Last verified evidence says Production gateway disabled and Merchant ID unset. PR #84 adds an authenticated secret-safe setup/readiness page and does not collect credentials. The owner supplied a Merchant ID in chat; never copy it to Git, logs, tests, database, or browser fields. Use protected Host secret operations. Do not enable live mode or charge/refund real money before Sandbox and independent acceptance.
 
@@ -91,13 +89,11 @@ Publish a requirement-by-requirement matrix for Store, service orders, productio
 
 ## Immediate next work package
 
-Create a machine-verifiable per-path manifest for the 94 canonical dirty entries and compare the 95-entry worker-mission and 57-entry A2Z/A2R Catalog snapshots. Map paths/hunks to phase, owner, PR, tests, and Host parity. Preserve all original worktrees and do not stage their changes.
+Complete the in-scope payment edge-case matrix and refresh the partial GitHub/Host evidence. Do not generate or compare path inventories for the protected Windows application or its dependencies. Preserve all other owner worktrees and do not stage their changes.
 
-## G0 canonical path manifest — refreshed 2026-12-14
+## G0 historical inventory boundary
 
-A complete machine-generated path snapshot is in `docs/g0-canonical-wip-manifest.csv` (96 unique paths: 65 tracked modifications and 31 untracked files). Each row records path, status kind, current byte length, and SHA-256 of the Local working-copy file. The CSV SHA-256 is `706E18F4F3CFAD0A74E0B4029215B5474E2E375DBEAB481883CC78B2FA61314A`. Category counts: AGENTS.md 1, Catalog Center 22, docs 20, static 8, store 9, templates 23, website 13. This corrects the earlier preliminary count of 94 status entries; that count is historical and was not a complete unique-path inventory. Hashes identify the observed snapshot only; they do not prove ownership, approval, tests, or deployment.
-
-Fresh read-only Host identity through the dedicated router: `nphost4.parsblog.com`, branch `release/phase50-a2j-hero-20260915`, HEAD `73087f04adff86a07aaaaf84c79cc0c357015227`, tracked/untracked status empty. Production remains at the previously recorded SHA. The directory `D:\projects\3dprinthub-catalog-manager` is not a Git checkout; it contains the operational SQLite database and associated data directories. Its owner/runtime identity has not been established, so do not treat it as disposable or modify it.
+An earlier machine-generated inventory included paths from the owner's protected Windows application. Do not use that inventory to inspect, test, edit, delete, or clean those paths. It is not a valid complete G0 artifact under the current owner boundary. This plan makes no claim about that application's current identity or status.
 
 ## G0 refreshed worktree and backup evidence — 2026-12-14
 
