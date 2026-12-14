@@ -1435,3 +1435,8 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Authenticated live Admin page now shows all seven Order #1 stages completed. Final stage timestamp agrees with the delivered record (`2026-11-14 18:17:01.772537+00:00`).
 - Guarded deployment backup, checksums/gzip, exact MySQL migration plan, ff-only promotion and Passenger restart passed. Rollback retained at `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-185959-phase50-a2u-delivery-reconcile`.
 - Customer-side timeline remains a separate read-only verification task; no payment/order/customer data was changed.
+## 2026-12-12 — Enamad trust seal on homepage
+- Added the owner-provided official Enamad link and logo markup unchanged to the homepage only.
+- Deployed and verified at Production SHA `ffacd85efb97a056d5065207e02b9afaf02b0c25`; live homepage returned HTTP 200 with the exact code.
+- Rollback retained at `/home/sfkilvrs/3dprinthub-deploy-backups/20261212-194758-phase50-enamad-home`. No database, media, or static mutations.
+- Enamad logo's standalone endpoint returned 403 without the site's referrer; visible loading awaits provider propagation (up to 24h per supplied notice).

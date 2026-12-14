@@ -1130,3 +1130,5 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Merge and deploy the exact GitHub release SHA `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; apply migration 0030 with verified rollback and exact Host identity.
 - [x] Verify the live authenticated Admin order form after reload: all seven steps completed, matching the authoritative delivery record and timestamp.
 - [ ] Verify customer-owned timeline read-only; payment actions remain blocked until ledger allocation exists.
+## Phase50 — Enamad trust seal on homepage (2026-12-12)
+Status: `PRODUCTION_VERIFIED` at `ffacd85efb97a056d5065207e02b9afaf02b0c25` (GitHub PR #78 merged; exact Production runtime SHA). The owner-supplied official HTML is embedded unchanged on the homepage only. Live page HTTP 200 and exact HTML/code verified. Rollback retained at `/home/sfkilvrs/3dprinthub-deploy-backups/20261212-194758-phase50-enamad-home`. The remote logo endpoint denied a direct request without the site referrer; allow the official propagation window, then visually verify the badge and contact Enamad if still absent.
