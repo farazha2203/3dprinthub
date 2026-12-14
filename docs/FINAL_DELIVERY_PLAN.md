@@ -191,6 +191,6 @@ The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b2
 
 ### 2026-12-15 — Direct GitHub refresh
 
-- GitHub confirms PR #84 is open/Draft/mergeable at `e9ff2c8ccc925c9c20eeed06495e043e257d1473` and PR #85 is open/Draft/mergeable at `d4b186ec06b4b99e04d47e71439716035caf5269`; neither has status checks. The prior `6b88a96...` #85 SHA in an earlier checkpoint is superseded.
+- Immediately before this documentation-only push, GitHub confirmed PR #84 open/Draft/mergeable at `e9ff2c8ccc925c9c20eeed06495e043e257d1473` and PR #85 open/Draft/mergeable at `d4b186ec06b4b99e04d47e71439716035caf5269`; neither had status checks. The prior `6b88a96...` #85 SHA is historical. The pushed documentation commit advances PR #85, so read its live head again after the push.
 - This check used direct Codex GitHub and local checkout access. Remote Desktop was not used. No protected Catalog Center path, Host state, Production setting, payment record, customer data, or backup was accessed or changed.
 - PR #84 payment/Admin/Store regressions: 52/52 PASS; isolated no-charge Store and service Sandbox E2E pass. Full fulfillment acceptance and Production activation remain open.

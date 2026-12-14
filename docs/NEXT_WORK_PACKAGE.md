@@ -8,7 +8,7 @@ Scope: isolated payment acceptance, partial GitHub/Host reconciliation, and deli
 ## Verified state (2026-12-15)
 
 - PR #84: open/Draft, head `e9ff2c8ccc925c9c20eeed06495e043e257d1473`, mergeable, no GitHub status checks. Combined payment/Admin/Store regression passed 52/52, including late cancelled-order Verify, temporary Verify retry, and rejection without ledger credit. Store and service no-charge Sandbox E2E paths passed.
-- PR #85: open/Draft, head `d4b186ec06b4b99e04d47e71439716035caf5269`, mergeable, no GitHub status checks (refreshed directly from GitHub on 2026-12-15).
+- PR #85 was open/Draft/mergeable with no status checks at `d4b186ec06b4b99e04d47e71439716035caf5269` immediately before this documentation-only push. Refresh its live head from GitHub after the push.
 - PR #80 is open/Draft. Its library docs are already present in the release worktree; its `AGENTS.md` adds a Remote Desktop requirement, conflicting with the owner's explicit prohibition. Do not import that file wholesale.
 - PRs #79, #64 and #65 remain open; current GitHub metadata reports them nonmergeable. Four stale marker-only CI probes (#25/#26/#28/#34) were closed without merging.
 - Fresh read-only Production source is `73087f04adff86a07aaaaf84c79cc0c357015227`; website migrations through 0030 and Store through 0044 are applied. cPanel StatsBar is 1,971/2,000 MB (~29 MB free), below the guarded reserve. Payment gateway remains disabled; do not deploy or delete backups on that evidence.
