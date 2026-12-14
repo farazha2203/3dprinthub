@@ -360,3 +360,9 @@ The guarded runner passed with a fresh 48 MiB quota probe. Verified rollback `/h
 - After the initial cPanel Error-page navigation, the authenticated session was recovered. Current Tools statistics show 1.93 GB / 1.95 GB (99.05%); Disk Usage repeats rounded values and explicitly warns they may not reflect recent account changes. A direct unprivileged UAPI quota call failed because `setuid` is restricted; no secret/profile bypass was attempted.
 - Preserved all rollback directories. Space was recovered only by hard-linking two verified byte-identical source rollback archives and gzip-archiving the stale 14.8 MB stderr log before truncating its existing writable path. See `docs/PATHS.md`.
 - Recheck account quota with a fresh authoritative probe and require the deploy runner's exact reserve before any Host deploy; the current cPanel display is rounded/stale-capable and the recovery is estimated. Do not rely on `df` or directory apparent size. Payment deployment remains pending that quota gate.
+
+## 2026-12-14 — Payment Admin hotfix quota gate
+- Dedicated 3DPrintHub reverse route is healthy. Exact clean Host identity: `release/phase50-a2j-hero-20260915 @ ffacd85efb97a056d5065207e02b9afaf02b0c25`; preserve untracked `stderr.log.20261214.gz`.
+- Fresh cPanel UAPI quota: 2,045,063,168 / 2,097,152,000 bytes used (~49.65 MiB nominal free); filesystem `df` is not account quota authority.
+- Compared current same-phase A2U rollback snapshots: source and SQL checksums differ. Do not delete these, `.trash`, media, logs or other rollback evidence to force deployment.
+- Payment Admin correction has no migration or DB write. Still require official quota plus real reserve and fresh verified rollback before GitHub promotion. Production remains unchanged.

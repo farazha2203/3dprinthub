@@ -2702,3 +2702,10 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Local verification:** 46 Admin/Store/checkout/provider regressions pass on Django 6.0.7; system check passes with known Google/CKEditor warnings; migration drift check and diff check pass.
 **Rollout blocker:** the dedicated `project-host.ps1 -Project 3dprinthub -Health` request failed when the Host bridge forcibly closed the transport. No alternate route or direct Production edit was attempted. Current live failure remains open.
 **Prevention/next action:** recover only the project-owned 22024 route and verify Host identity/quota/rollback before an approved GitHub-based deployment; after release, check StorePayment and each exact owner-supplied route in authenticated browser.
+
+## 2026-12-14 — StorePayment Admin 500 confirmed; local correction tested
+**Observed:** Production `/admin/store/storepayment/`, `/admin/website/payment/`, and `/admin/website/paymentledgerentry/` return HTTP 500; other financial/source changelists share the failure.
+**Root cause:** Production MySQL timezone tables are unavailable: `CONVERT_TZ(..., 'Asia/Tehran')` returns NULL. Django `date_hierarchy` then fails converting the invalid database datetime. Two independent Store profit-display defects also raised during Django 6 rendering.
+**Correct fix:** Use built-in date range list filters instead of `date_hierarchy`; correct the bound-method signature and format profit text before safe HTML rendering. Do not patch shared MySQL timezone tables as an app workaround.
+**Verification:** Isolated from exact Host SHA `ffacd85efb97a056d5065207e02b9afaf02b0c25`; 6/6 Admin tests pass, covering 13 HTTP 200 changelists and both profit displays. Compile, Django check, no migration drift and diff hygiene pass with pre-existing optional integration warnings. Production remains unchanged.
+**Quota:** cPanel UAPI reports 2,045,063,168 / 2,097,152,000 bytes used. The required reserve/full rollback cannot be assumed to fit. Existing same-phase backup source/DB checksums differ; none was deleted.

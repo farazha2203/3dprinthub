@@ -55,3 +55,10 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 - Exercise the merchant sandbox with explicit test account procedure. Keep live merchant mode off until owner-authorized live UAT.
 - Resolve the refreshed Host quota/rollback reserve gate before any deploy. Do not edit MySQL timezone tables or Production source directly.
 - Push an isolated reviewed commit; deploy from GitHub using the dedicated 3DPrintHub reverse tunnel only after the documented Host reserve and rollback gates pass. Run migration and Production smoke checks, then document exact runtime SHA.
+
+## 2026-12-14 — Admin 500 / merchant setup follow-up
+The dedicated 22024 route is now healthy. Production MySQL `CONVERT_TZ()` failure and related Admin rendering defects were reproduced; isolated no-schema correction passes 6/6 tests and covers 13 affected changelists. Production still returns 500 until deployment. Current quota is ~49.65 MiB nominally free; inspected same-phase rollback snapshots differ, so none was removed.
+
+Masked gateway state: SiteSetting online switch true; environment gateway disabled; `ZARINPAL_MERCHANT_ID` unset; Sandbox enabled; effective gateway readiness false. Credentials are intentionally supplied through Host `.env`, not Django Admin. `ZARINPAL_ACCESS_TOKEN` is not consumed by current provider adapter.
+
+Exact next: publish and deploy the minimal Admin fix only after official quota/reserve and verified rollback gates pass. Then set merchant ID through a masked Host prompt and perform Sandbox checkout/callback/receipt UAT. Keep live mode off.

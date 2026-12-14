@@ -1473,3 +1473,10 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Reproduced the exact `/admin/store/storepayment/` error in the authenticated browser. Candidate fix remains local to PR #82; no Production mutation occurred.
 - Re-ran 46 related regressions, Django check, migration drift and diff hygiene; passed with documented optional warnings.
 - Dedicated Host health transport closed; deployment cannot proceed until that project route and fresh rollback capacity are verified.
+
+## 2026-12-14 — Payment Admin reliability hotfix (LOCAL_TESTED)
+- Replaced timezone-dependent `date_hierarchy` on affected payment/order/finance/source Admin lists with date filters.
+- Fixed two Store Admin profit display render errors under Django 6.
+- Added regression coverage for all 13 affected changelist routes and both profit helpers; 6/6 focused Admin tests pass.
+- Related Store checkout/provider integration suites pass 46/46 on the isolated payment candidate. No schema or Production state changed.
+- Production deployment awaits verified quota reserve and rollback capacity.

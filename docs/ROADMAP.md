@@ -1162,3 +1162,13 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Complete responsive RTL browser QA and ZarinPal sandbox UAT.
 - [ ] Refresh cPanel quota/rollback reserve through the dedicated tunnel.
 - [ ] Only after Host gates pass, deploy approved GitHub commit and verify payment Admin, customer order, receipt and gateway readiness. Real-money/live merchant activation requires separate authorization.
+
+## 2026-12-14 — Payment Admin reliability and ZarinPal setup
+- [x] Reproduce the live Admin HTTP 500 and confirm the MySQL timezone-table/date-hierarchy root cause.
+- [x] Implement the no-schema Admin correction; add changelist render coverage for 13 payment/order/finance/source lists and two profit display regressions.
+- [x] Audit the credential contract and masked live state. Site switch is on, but the environment gateway and merchant credential are unset; Sandbox remains on.
+- [ ] Publish/review the minimal no-migration hotfix PR against the Production release base.
+- [ ] Resolve official cPanel quota headroom without deleting valid rollback evidence; meet project reserve and full-backup gates.
+- [ ] Deploy through the dedicated route and verify all affected Admin pages in Production.
+- [ ] Set the merchant ID through a masked Host prompt and complete provider-authorized Sandbox checkout, callback, receipt and fulfillment UAT.
+- [ ] Do not enable live charges until separately authorized live-merchant UAT.
