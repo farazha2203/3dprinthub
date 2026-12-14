@@ -1435,3 +1435,8 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Authenticated live Admin page now shows all seven Order #1 stages completed. Final stage timestamp agrees with the delivered record (`2026-11-14 18:17:01.772537+00:00`).
 - Guarded deployment backup, checksums/gzip, exact MySQL migration plan, ff-only promotion and Passenger restart passed. Rollback retained at `/home/sfkilvrs/3dprinthub-deploy-backups/20261207-185959-phase50-a2u-delivery-reconcile`.
 - Customer-side timeline remains a separate read-only verification task; no payment/order/customer data was changed.
+## 2026-12-14 — Store ZarinPal online checkout (local tested)
+- Added a gated online-payment choice to Store checkout, preserving the existing manual-transfer flow.
+- Added callback-token-based ZarinPal start/verify flow, exact amount/currency snapshots, safe provider-data redaction, and idempotent order/invoice/fulfillment completion.
+- Added a customer invoice/receipt link after successful payment and regression coverage for callback replay and Authority mismatch.
+- 26 focused existing/new payment tests passed; migration check reported no model drift. No merchant credential, live payment, Production deployment, or GitHub source update was made. See `docs/phases/PHASE50_A3_STORE_ONLINE_PAYMENT.md`.

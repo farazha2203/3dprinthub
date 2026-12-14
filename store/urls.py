@@ -13,6 +13,7 @@ from .views import (
     service_page_view,
     toggle_like_view,
 )
+from .phase50_store_gateway import gateway_callback_view, gateway_start_view
 from .phase50_variant_views import variant_commerce_options_view
 from .phase50_isfahan_seo import isfahan_service_landing_view
 from .phase50_service_seo import service_landing_view
@@ -61,6 +62,8 @@ urlpatterns += [
     path("cart/remove/<int:variant_id>/", cart_remove_view, name="cart_remove"),
     path("checkout/", checkout_view, name="checkout"),
     path("payment/manual/<str:order_number>/", manual_payment_view, name="manual_payment"),
+    path("payment/gateway/<str:order_number>/", gateway_start_view, name="gateway_start"),
+    path("payment/gateway/callback/<uuid:callback_token>/", gateway_callback_view, name="gateway_callback"),
     path("order/success/<str:order_number>/", order_success_view, name="order_success"),
     path("account/orders/", my_orders_view, name="my_orders"),
     path("account/orders/<str:order_number>/", order_detail_view, name="order_detail"),

@@ -2661,3 +2661,9 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Fix:** Treat an authoritative `delivered` record as completion of the seven-stage path unless the order is cancelled. Add idempotent migration 0030 to reconcile existing delivered rows and append an audit event; take the final stage timestamp from `delivered_at` only.
 **Verification:** Live read-only DB evidence on Host `c65aef...`; Local 43/43 website regressions and runner contract pass. Deployed on runtime `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; migration 0030, verified backup and Passenger restart passed. Authenticated live Admin page now shows all seven steps complete. Customer-side visual verification is still pending.
 **Prevention:** Include separate fulfillment/delivery records when mapping legacy workflow state; never infer operational completion from `Order.status` alone.
+## 2026-12-14 — Store payment Admin HTTP 500 report
+**Observed:** Owner screenshots show HTTP 500 at `/admin/website/payment/` and `/admin/website/paymentledgerentry/`; earlier screenshots also named `/admin/website/payment/` and `/admin/website/paymentledgerentry/`. A prior report referenced `/admin/store/storepayment/`. Current Host stderr was stale relative to access logs and contained no correlated payment traceback, so the Production exception is not identified.
+
+**Local reproduction:** On the verified release-base checkout, authenticated GET requests to the StorePayment, Payment, PaymentLedgerEntry, and SiteSetting Admin changelists all returned 200 in a disposable test DB. Existing Admin smoke is not evidence that the affected Production state is fixed.
+
+**Prevention/next action:** Capture the first fresh exception correlated to a reproduced Production 500 before claiming root cause or deploying a fix. Preserve Host data and source; no direct Production edits. Track checkout gateway implementation and Admin 500 diagnosis separately.

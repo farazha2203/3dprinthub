@@ -11,7 +11,7 @@ from .models import PricingSetting, StoreOrder, StoreOrderItem
 
 
 QUOTE_SCHEMA = "phase50.shipping-quote.v1"
-_MANUAL_PAYMENT_RE = re.compile(r"/store/payment/manual/([^/]+)/?$")
+_MANUAL_PAYMENT_RE = re.compile(r"/store/payment/(?:manual|gateway)/([^/]+)/?$")
 
 
 def _has_field(model, name: str) -> bool:

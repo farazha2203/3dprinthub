@@ -1130,3 +1130,11 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Merge and deploy the exact GitHub release SHA `6f2ec56d876889279a6a60f3abec2b2d0b4f8d15`; apply migration 0030 with verified rollback and exact Host identity.
 - [x] Verify the live authenticated Admin order form after reload: all seven steps completed, matching the authoritative delivery record and timestamp.
 - [ ] Verify customer-owned timeline read-only; payment actions remain blocked until ledger allocation exists.
+## 2026-12-14 — Store online payment and financial completion
+- [x] Add an environment and SiteSetting gated ZarinPal option to Store checkout while preserving bank transfer.
+- [x] Add per-payment callback token, store the exact provider amount/currency snapshot, verify callback server-to-server, and finalize invoice/inventory/production once.
+- [x] Add local mocked checkout, callback, idempotency, and Admin changelist regression coverage.
+- [ ] Add operator reconciliation and clear customer recovery for provider request/verification timeouts; keep ambiguous requests blocked from duplicate initiation.
+- [ ] Diagnose the Production 500s from a fresh correlated Host exception; local Admin GET smoke does not reproduce them.
+- [ ] Browser QA on desktop/mobile and RTL; validate sandbox callback against the merchant sandbox account.
+- [ ] Deploy through the dedicated tunnel only after approved GitHub commit; verify Production and keep real-money activation off until owner-authorized live UAT.

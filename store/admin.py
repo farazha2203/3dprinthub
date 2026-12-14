@@ -279,14 +279,29 @@ class StoreOrderAdmin(admin.ModelAdmin):
 
 @admin.register(StorePayment)
 class StorePaymentAdmin(admin.ModelAdmin):
-    list_display = ["order", "amount", "method", "status", "ref_id", "created_at", "paid_at"]
+    list_display = ["order", "amount", "method", "status", "gateway_state", "ref_id", "created_at", "paid_at"]
     list_filter = ["method", "status", "created_at"]
     search_fields = ["order__order_number", "ref_id", "card_holder"]
     readonly_fields = [
         "order", "amount", "method", "status", "authority", "ref_id", "receipt_image",
-        "idempotency_key", "created_at", "updated_at", "paid_at",
+        "idempotency_key", "callback_token", "raw_response", "note", "created_at", "updated_at", "paid_at",
     ]
     actions = ["approve_payments", "reject_payments"]
+
+    @admin.display(description="وضعیت اتصال درگاه")
+    def gateway_state(self, obj):
+        if obj.method != "gateway":
+            return "—"
+        state = (obj.raw_response or {}).get("request_state", "") if isinstance(obj.raw_response, dict) else ""
+        if state in {"requesting", "unknown"}:
+            return "نیازمند بررسی اپراتور"
+        if state == "ready" and obj.status == "pending":
+            return "منتظر بازگشت از درگاه"
+        if state == "failed" or obj.status == "failed":
+            return "ناموفق؛ امکان تلاش مجدد"
+        if obj.status == "paid":
+            return "تأییدشده"
+        return "در انتظار پرداخت"
 
     def has_add_permission(self, request):
         return False

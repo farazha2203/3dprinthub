@@ -241,6 +241,28 @@ def finalize_paid_order(order, *, actor=None):
 
 
 @transaction.atomic
+def mark_store_payment_paid(payment, ref_id="", *, actor=None):
+    """Record verified store payment once and atomically complete fulfillment setup."""
+    from .models import StorePayment
+
+    locked = StorePayment.objects.select_for_update().select_related("order").get(pk=payment.pk)
+    if locked.status == "paid":
+        return locked
+    if locked.status == "refunded":
+        raise ValidationError("پرداخت مستردشده را نمی‌توان دوباره تأیید کرد.")
+
+    locked.status = "paid"
+    locked.ref_id = str(ref_id or locked.ref_id)
+    locked.paid_at = timezone.now()
+    locked.save(update_fields=["status", "ref_id", "paid_at", "updated_at"])
+
+    order = StoreOrder.objects.select_for_update().get(pk=locked.order_id)
+    order.mark_paid(ref_id=locked.ref_id)
+    finalize_paid_order(order, actor=actor)
+    return locked
+
+
+@transaction.atomic
 def transition_order(order, status, *, actor=None, description="", public=True):
     order = StoreOrder.objects.select_for_update().get(pk=order.pk)
     old_status = order.status

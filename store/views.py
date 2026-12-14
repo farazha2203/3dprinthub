@@ -431,7 +431,8 @@ def checkout_view(request):
         except ValidationError as exc:
             messages.error(request, exc.message)
         else:
-            return redirect("store:manual_payment", order_number=order.order_number)
+            payment_route = "store:gateway_start" if form.cleaned_data["payment_method"] == "gateway" else "store:manual_payment"
+            return redirect(payment_route, order_number=order.order_number)
 
     pricing = PricingSetting.load()
     context = {
@@ -618,7 +619,8 @@ def checkout_view(request):
         except ValidationError as exc:
             messages.error(request, exc.message)
         else:
-            return redirect("store:manual_payment", order_number=order.order_number)
+            payment_route = "store:gateway_start" if form.cleaned_data["payment_method"] == "gateway" else "store:manual_payment"
+            return redirect(payment_route, order_number=order.order_number)
 
     return render(request, "store/checkout.html", {
         "form": form,
@@ -800,7 +802,8 @@ def checkout_view(request):
         except ValidationError as exc:
             messages.error(request, "; ".join(exc.messages))
         else:
-            return redirect("store:manual_payment", order_number=order.order_number)
+            payment_route = "store:gateway_start" if form.cleaned_data["payment_method"] == "gateway" else "store:manual_payment"
+            return redirect(payment_route, order_number=order.order_number)
 
     return render(request, "store/checkout.html", {
         "form": form,
