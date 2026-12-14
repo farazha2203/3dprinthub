@@ -35,3 +35,12 @@ Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Productio
 - Exact canonical inventory is 96 unique paths (65 modified, 31 untracked); see docs/g0-canonical-wip-manifest.csv. It includes byte length and SHA-256 for each current working-copy file; it does not assert ownership or approval.
 - Host refresh confirms clean Production HEAD 73087f04adff86a07aaaaf84c79cc0c357015227 on elease/phase50-a2j-hero-20260915 via the project router.
 - D:\projects\3dprinthub-catalog-manager is data storage, not a Git checkout; identify its executable/runtime owner read-only before any cleanup.
+
+
+## Refreshed inventory / cleanup gate
+
+- Exact current checkouts and dirty counts: `docs/g0-worktree-snapshot.csv` (13 registered worktrees including this route); branch-only PR state: `docs/g0-branch-snapshot.csv`.
+- Canonical inventory is 96 unique paths (65 modified, 31 untracked). Worker-mission now has 97 dirty entries; social-assets-buffer has 23. Older 95/8 counts are superseded.
+- Host refresh: clean Production at `73087f04adff86a07aaaaf84c79cc0c357015227`; filesystem 44%; 44 backup directories / 565284 KiB. `quota` utility is unavailable, so account quota remains unknown. No backup was deleted.
+- Review exact rollback checksums and restore coverage before any cleanup. Catalog Center is a live data directory, not Git; do not remove its database, logs, diagnostics, evidence or social assets based on name alone.
+- Semantic mapping and tests/PR/deploy attribution are still required before staging canonical or other dirty worktrees.
