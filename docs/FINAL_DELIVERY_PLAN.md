@@ -48,7 +48,7 @@ Read-only Git worktree metadata inventory, 2026-12-14: 13 worktrees, including c
 
 ### GitHub pull request snapshot
 
-- PR #84: open/Draft, current head `4ea8b92bd41156abcfe0859510bf219092cfc602`; authenticated payment setup/readiness page plus latest Sandbox evidence docs. Code regression is 49/49 at the code candidate; Store Sandbox E2E passes, service Verify remains unresolved.
+- PR #84: open/Draft, current head `ca8568459b29925a1bd0e583d633b4786156ce08`; authenticated payment setup/readiness page plus Sandbox evidence. Code regression is 49/49 at the code candidate; Store and service Sandbox E2E pass.
 - PR #80: open/Draft worker UI/payment documentation; based on `main@834ba6c`, not the current release base. Do not retarget or merge by assumption.
 - PR #79: open/Draft Enamad closeout.
 - Several older CI/validation PRs still need individual classification by changed files, checks, and ancestry.
@@ -176,7 +176,7 @@ Exact next work: resolve the insufficient cPanel deploy reserve through an autho
 
 ### PR #84 payment regression refresh — 2026-12-15
 
-The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a` ran 49 tests and passed 49/49 on Django 6.0.7. It covered the Admin readiness UI, service online payment, ZarinPal provider, Store gateway, and Store checkout using an in-memory SQLite test database. It made no real provider call and no business or Production state change. Sandbox UAT remains pending.
+The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a` ran 49 tests and passed 49/49 on Django 6.0.7. It covered the Admin readiness UI, service online payment, ZarinPal provider, Store gateway, and Store checkout using an in-memory SQLite test database. It made no real provider call and no business or Production state change. Sandbox UAT was pending when this code-only regression ran; the later real Sandbox retests are documented below.
 
 ### Service Sandbox retest — 2026-12-15
 

@@ -10,7 +10,7 @@ Scope: read-only GitHub/Local/Host reconciliation plus documentation in isolated
 - Canonical Local: `D:\projects\3DPrintHub`, branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723`, 94 status entries.
 - Canonical branch is six commits behind origin.
 - Current `git worktree list` reports 14 checkouts; committed inventory CSVs still describe 13 and require a safe metadata-only refresh. Do not enter or inspect the protected final Windows Catalog Center checkout or its related paths.
-- GitHub PR #84 is open/Draft at `4ea8b92bd41156abcfe0859510bf219092cfc602`; it remains mergeable with no status/check runs. PR #80 and #79 remain open/Draft at the last verified snapshot; refresh before disposition. Older CI-probe PRs need classification.
+- GitHub PR #84 is open/Draft at `ca8568459b29925a1bd0e583d633b4786156ce08`; it remains mergeable with no status/check runs. PR #80 and #79 remain open/Draft at the last verified snapshot; refresh before disposition. Older CI-probe PRs need classification.
 - Release base: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`.
 - Last historical Production evidence: `73087f04adff86a07aaaaf84c79cc0c357015227`; refresh required.
 - Owner explicitly prohibited Remote Desktop. Use direct local command-line execution only; do not invoke Remote Desktop tools.
