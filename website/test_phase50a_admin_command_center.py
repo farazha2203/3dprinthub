@@ -30,6 +30,34 @@ class Phase50AAdminCommandCenterTests(TestCase):
             password="safe-test-password",
         )
 
+    @override_settings(
+        PAYMENT_GATEWAY_ENABLED=False,
+        PAYMENT_GATEWAY_PROVIDER="zarinpal",
+        ZARINPAL_MERCHANT_ID="",
+        ZARINPAL_SANDBOX=True,
+        ZARINPAL_CURRENCY="IRT",
+    )
+    def test_payment_setup_admin_page_is_actionable_and_secret_safe(self):
+        from website.models import SiteSetting
+
+        SiteSetting.objects.create(online_payment_enabled=True, online_payment_provider="zarinpal")
+        self.client.force_login(self.admin_user)
+        response = self.client.get(reverse("admin:website_sitesetting_payment_setup"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "راه‌اندازی پرداخت آنلاین زرین‌پال")
+        self.assertContains(response, "ZARINPAL_MERCHANT_ID")
+        self.assertContains(response, "Sandbox")
+        self.assertContains(response, "پیش‌فاکتور خدمات")
+        self.assertContains(response, "محصولات فروشگاه")
+        self.assertNotContains(response, "5a93b2e4")
+        self.assertNotContains(response, "ZARINPAL_ACCESS_TOKEN")
+
+    def test_payment_setup_requires_admin_authentication(self):
+        response = self.client.get(reverse("admin:website_sitesetting_payment_setup"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/admin/login/", response["Location"])
+
     def test_command_center_requires_admin_authentication(self):
         response = self.client.get(reverse("phase50_admin_command_center"))
         self.assertEqual(response.status_code, 302)

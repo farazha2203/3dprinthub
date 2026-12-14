@@ -49,6 +49,13 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 
 ## Remaining acceptance
 
+## 2026-12-14 — Payment setup operator page (LOCAL_TESTED)
+- Added an authenticated page at `/admin/website/sitesetting/payment-setup/` and a shortcut from SiteSetting Admin. It reports environment/site gates separately, Sandbox/currency, manual payment preservation, and both Store product and service-quote checkout coverage without exposing credential values.
+- The page deliberately does not collect or persist Merchant ID: production secrets stay in Host environment/secret storage. The current adapter consumes Merchant ID, not `ZARINPAL_ACCESS_TOKEN`.
+- Focused payment and admin regression: 42/42 passed, including auth and secret-safe page checks. `manage.py check`, compileall, and `git diff --check` passed; known Google OAuth/CKEditor and production in-memory realtime warnings remain.
+- Production remains gateway-disabled and no sandbox end-to-end attempt, live charge, deploy, or credential write was made. The owner supplied a Merchant ID in chat; it was not copied into code, logs, database, or browser fields.
+- Next: owner enters Merchant ID into Host protected environment as `ZARINPAL_MERCHANT_ID`; keep Sandbox on, enable gateway only in an isolated test target, and complete request→checkout→callback→Verify→receipt/ledger→exactly-once fulfillment. Live activation follows separate verified acceptance.
+
 - [PR #82](https://github.com/farazha2203/3dprinthub/pull/82) merged; Production is deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`.
 - Guarded deployment passed real 48/32 MiB quota probes, full verified source/.env/MySQL backup (`/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment`, 21,317,527 bytes), Store.0044 migration, empty migration plan, unchanged real order/payment states, unique callback-token backfill, 13/13 read-only changelist renders, and public Home/Store HTTP 200.
 - Authenticated browser verified `/admin/store/storepayment/`, `/admin/website/payment/`, `/admin/website/paymentledgerentry/`, and `/admin/website/sitesetting/` now render. Payment settings form is available at `/admin/website/sitesetting/2/change/#phase49-admin-panel-5`.

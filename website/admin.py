@@ -156,8 +156,25 @@ class SiteSettingAdmin(admin.ModelAdmin):
 
     def get_urls(self):
         return [
+            path("payment-setup/", self.admin_site.admin_view(self.payment_setup_view), name="website_sitesetting_payment_setup"),
             path("test-telegram/", self.admin_site.admin_view(self.test_telegram_view), name="website_sitesetting_test_telegram"),
         ] + super().get_urls()
+
+    def payment_setup_view(self, request):
+        from django.shortcuts import render
+        from .payment_gateways.registry import gateway_setup_status
+
+        if not self.has_view_or_change_permission(request):
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        context = {
+            **self.admin_site.each_context(request),
+            "title": "راه‌اندازی پرداخت آنلاین زرین‌پال",
+            "setup": gateway_setup_status(SiteSetting.objects.first()),
+            "site_settings_url": reverse("admin:website_sitesetting_changelist"),
+            "opts": self.model._meta,
+        }
+        return render(request, "admin/website/sitesetting/payment_setup.html", context)
 
     def test_telegram_view(self, request):
         if not self.has_change_permission(request):

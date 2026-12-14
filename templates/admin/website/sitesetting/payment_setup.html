@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block content %}
+<div dir="rtl" style="max-width:980px;margin:1.5rem auto;color:#172033">
+  <section style="padding:1.5rem;border-radius:16px;background:#172033;color:#fff;margin-bottom:1rem">
+    <h1 style="color:#fff;margin-top:0">راه‌اندازی پرداخت آنلاین زرین‌پال</h1>
+    <p>این اتصال برای پرداخت محصولات فروشگاه و پیش‌فاکتور خدمات مشترک است. پرداخت کارت‌به‌کارت نیز در کنار آن باقی می‌ماند.</p>
+    <strong>{% if setup.ready %}وضعیت: آماده پرداخت آنلاین{% else %}وضعیت: هنوز آماده دریافت وجه نیست{% endif %}</strong>
+    {% if not setup.ready %}<p>{{ setup.reason }}</p>{% endif %}
+  </section>
+  <section style="padding:1.25rem;border:1px solid #dbe2ea;border-radius:14px;background:#fff;margin-bottom:1rem">
+    <h2>وضعیت تنظیمات</h2>
+    <ul>{% for check in setup.checks %}<li style="margin:.7rem 0"><b>{% if check.ok %}✓{% else %}○{% endif %} {{ check.label }}:</b> {{ check.detail }}</li>{% endfor %}</ul>
+    <p>محیط فعلی: <b>{% if setup.sandbox %}Sandbox{% else %}پذیرنده واقعی{% endif %}</b> · واحد مبلغ: <b>{{ setup.currency }}</b></p>
+    <p>مبلغ‌ها و تأیید پرداخت از سمت سرور انجام می‌شوند. هیچ پرداختی با بازگشت مرورگر موفق محسوب نمی‌شود تا Verify انجام شود.</p>
+  </section>
+  <section style="padding:1.25rem;border:1px solid #dbe2ea;border-radius:14px;background:#fff;margin-bottom:1rem">
+    <h2>ثبت امن Merchant ID</h2>
+    <p>درگاه فعلی Merchant ID ارائه‌شده توسط زرین‌پال را می‌خواند. Access Token جداگانه در adapter فعلی استفاده نمی‌شود.</p>
+    <p><b>کلید را در این صفحه، چت یا فیلدهای سایت وارد نکنید.</b> آن را فقط در Environment/Secret Manager هاست، با نام <code dir="ltr">ZARINPAL_MERCHANT_ID</code> ثبت کنید. مقدار در پایگاه‌داده ذخیره یا در پنل بازنمایی نمی‌شود.</p>
+    <h3>ترتیب راه‌اندازی</h3>
+    <ol>{% for step in setup.next_steps %}<li style="margin:.65rem 0">{{ step }}</li>{% endfor %}</ol>
+    <p>تنظیمات سایت: <a href="{{ site_settings_url }}">مدیریت فعال‌سازی، عنوان و حداقل مبلغ</a></p>
+  </section>
+  <section style="padding:1.25rem;border:1px solid #dbe2ea;border-radius:14px;background:#fff">
+    <h2>مسیرهای پوشش‌داده‌شده</h2>
+    <ul><li>سفارش کالا در فروشگاه: پرداخت آنلاین و حفظ روش دستی.</li><li>پیش‌فاکتور خدمات: پرداخت بیعانه/کامل/مانده و حفظ کارت‌به‌کارت.</li><li>پس از Verify موفق: ثبت نتیجه و جلوگیری از ثبت تکراری طبق گردش فعلی.</li></ul>
+    <p>برای پشتیبانی عملیاتی، Sandbox و callback کامل باید با سفارش آزمایشی روی محیط جداگانه تأیید شوند؛ این صفحه به‌تنهایی فعال بودن دریافت پول را اعلام نمی‌کند.</p>
+  </section>
+</div>
+{% endblock %}

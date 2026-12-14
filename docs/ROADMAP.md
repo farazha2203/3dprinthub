@@ -1164,6 +1164,8 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Only after Host gates pass, deploy approved GitHub commit and verify payment Admin, customer order, receipt and gateway readiness. Real-money/live merchant activation requires separate authorization.
 
 ## 2026-12-14 — Payment Admin reliability and ZarinPal setup
+- [x] Add authenticated, secret-safe Payment Setup page and SiteSetting shortcut; display Store/service coverage and separate server/site readiness gates (Local 42 focused regressions pass).
+- [ ] Enter Merchant ID through protected Host Environment (owner action); Sandbox E2E all the way through callback, verify, receipt/ledger and fulfillment.
 - [x] Reproduce the live Admin HTTP 500 and confirm the MySQL timezone-table/date-hierarchy root cause.
 - [x] Implement the no-schema Admin correction; add changelist render coverage for 13 payment/order/finance/source lists and two profit display regressions.
 - [x] Audit the credential contract and masked live state. Site switch is on, but the environment gateway and merchant credential are unset; Sandbox remains on.
