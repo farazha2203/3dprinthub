@@ -1,0 +1,30 @@
+# Next Work Package — G0 source reconciliation
+
+ID: 3DPH-G0-2026-12  
+Status: IN_PROGRESS  
+Owner request: FINAL-DELIVERY-MISSION  
+Scope: read-only GitHub/Local/Host reconciliation plus documentation in isolated delivery worktree.
+
+## Verified baseline
+
+- Remote Desktop device Emad-NewCom is online.
+- Canonical Local: `D:\projects\3DPrintHub`, branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723`, 94 status entries.
+- Canonical branch is six commits behind origin.
+- 13 worktrees: canonical plus seven dirty noncanonical and five clean worktrees.
+- GitHub PR #84 is open/Draft at `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`; #80 and #79 are also open/Draft. Older CI-probe PRs need classification.
+- Release base: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`.
+- Last historical Production evidence: `73087f04adff86a07aaaaf84c79cc0c357015227`; refresh required.
+
+## Steps
+
+1. Produce an exact per-path manifest for canonical modified/untracked entries and semantic owner mapping.
+2. Compare canonical paths with worker-mission (95 dirty) and A2Z/A2R (57 dirty) without staging or altering those checkouts.
+3. Reconcile the six missing commits and compare PR #80's `AGENTS.md` semantics with active project rules; worker guides already have matching Git blobs on remote WIP and PR #80.
+4. Map all worktrees to commits, PRs, tests, and deployed runtime SHA; explain branch divergence.
+5. Individually classify open PRs by changed files, checks, ancestry, and current relevance.
+6. Refresh Host identity through the dedicated 3DPrintHub tunnel and Catalog Center checkout identity read-only.
+7. Select one website Release candidate and one Catalog Center candidate; document dependencies and rollout order.
+
+## Safety and verification
+
+Do not reset, clean, stage, commit, or delete owner WIP. Do not mutate Production, database, payment, customer, or media state. Do not delete backups/worktrees. No deploy in this package. Continue independent G0 work if one evidence source is unavailable; mark unknowns explicitly.

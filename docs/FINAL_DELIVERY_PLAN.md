@@ -1,0 +1,94 @@
+# 3DPrintHub — Final Product Delivery Plan
+
+Updated: 2026-12-14  
+Status: IN_PROGRESS  
+Repository: `farazha2203/3dprinthub`  
+Release lineage: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`
+
+## Mission controls
+
+- Production evidence is not inferred from backend code or an old screenshot; refresh identity and runtime before production verification.
+- Preserve owner WIP. No reset, clean, broad staging, or deletion of worktrees/backups.
+- Host access uses only the dedicated 3DPrintHub tunnel and project router.
+- Never store credentials in Git, logs, tests, or documentation. No real charge or refund.
+- A deployment requires verified capacity, backup, rollback, migration state, and an approved GitHub commit.
+
+## G0 — Reconcile Local, GitHub, Host, and Catalog Center (IN_PROGRESS)
+
+### Verified Local and GitHub snapshot
+
+| Source | Verified identity | Status |
+|---|---|---|
+| Canonical Local | `D:\projects\3DPrintHub`, branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723` | 94 modified/untracked status entries; six commits behind origin |
+| GitHub Release base | `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e` | isolated delivery worktree base |
+| Production | Last known evidence: `release/phase50-a2j-hero-20260915@73087f04adff86a07aaaaf84c79cc0c357015227` | historical; refresh required |
+| Catalog Center | `D:\projects\3dprinthub-catalog-manager` | identity and status not yet refreshed |
+
+The canonical dirty status was grouped as 21 website, 14 store, 17 admin, 22 Catalog Center, 2 SEO, 16 docs, and 2 other entries. This is a preliminary category count; semantic per-path ownership remains pending.
+
+### Worktree snapshot
+
+Remote Desktop inventory, 2026-12-14: 13 worktrees, including canonical. Seven noncanonical worktrees were dirty; five were clean.
+
+| Worktree | Branch / HEAD | Dirty entries | Disposition |
+|---|---|---:|---|
+| `D:\projects\3DPrintHub` | `wip/phase50-a2l-owner-qa-20260917 @ 77067a09` | 94 | Preserve canonical owner WIP |
+| `order-customer-polish\3DPrintHub` | `codex/order-customer-polish-release-20261208 @ 5eace091` | 0 | Trace PR and deployed parity |
+| `order-journey\3DPrintHub` | `codex/a2u-docs-only-release-20261207 @ 82cc54bf` | 0 | Compare deployed order journey |
+| `phase50-a2s-order-admin-thumbnails\3DPrintHub` | `codex/phase50-a2s-order-admin-thumbnails-release @ 0a585704` | 0 | Trace PR and deployed parity |
+| `storepayment-admin-hotfix-20261214\3DPrintHub` | `codex/storepayment-admin-hotfix-20261214 @ ffacd85e` | 10 | Preserve; no upstream |
+| `worker-mission-20261214\3DPrintHub` | `codex/phase50-worker-mission-20261214 @ 33ed2543` | 95 | Preserve; overlaps canonical |
+| `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ ef8c7c8a` | 0 | PR #84; focused Local tests 42/42 |
+| `zarinpal-store-20261214\3DPrintHub` | `codex/a3-prod-closeout-20261214 @ bb03b090` | 0 | Trace PR/base and deployed parity |
+| `D:\projects\3DPrintHub-a2z-a2r-converge` | `wip/phase50-a2z-w5-manual-product-20260927 @ 2946a6cb` | 57 | Preserve; 48 Catalog, 9 docs |
+| `D:\projects\3DPrintHub-a2z-a2r-converge-social-assets` | `social-assets-buffer @ ba948841` | 8 | Preserve; 7 docs, 1 other |
+| `D:\projects\3DPrintHub-order-cycle-20261110` | `fix/website-service-order-cycle-20261110 @ b5687b81` | 8 | Preserve; docs |
+| `D:\projects\3DPrintHub-order-hotfix-20261107` | `fix/phase50-order-admin-attachment-path-20261107 @ 12e319ac` | 2 | Preserve; no upstream |
+| `D:\projects\3DPrintHub-order-media-fix` | `codex/fix-order-media-thumbnails @ 74c3b1a8` | 10 | Preserve; one commit ahead |
+
+### GitHub pull request snapshot
+
+- PR #84: open/Draft, head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`; payment setup readiness page. Its title/body were corrected to match the actual change.
+- PR #80: open/Draft worker UI/payment documentation; based on `main@834ba6c`, not the current release base. Do not retarget or merge by assumption.
+- PR #79: open/Draft Enamad closeout.
+- Several older CI/validation PRs still need individual classification by changed files, checks, and ancestry.
+
+Six commits are on `origin/wip/phase50-a2l-owner-qa-20260917` but absent from canonical Local: `203afc15`, `e2cd7c79`, `2de71239`, `63add0a8`, `43a430d9`, `33ed2543`. The four project-specific guide blobs match between that remote branch and PR #80; `AGENTS.md` differs materially. Reconcile semantics before deciding whether PR #80 is duplicate or should be superseded.
+
+G0 exit requires a per-path semantic manifest, mapping each worktree/PR to commits and deployed SHA, fresh Host and Catalog Center identities, and selected coherent Release candidates. No exit criterion is claimed complete yet.
+
+## G1 — Deployment readiness and recovery (NOT_STARTED)
+
+Recheck the project tunnel/watchdog, cPanel and database quotas, Django/MySQL health, migration recorder, backup/retention, static/media/log paths, critical-route latency, and recent 500 evidence. Retain the latest verified rollback and one justified historical recovery copy. Before any deletion, record exact path, byte count, age, duplicate/incomplete proof, and surviving restore coverage. Never delete merely to pass quota.
+
+Exit: fresh health and restore/rollback evidence; migration and runtime parity explained; deploy reserve satisfied.
+
+## G2 — SmartBase Admin UX (IN_PROGRESS; acceptance incomplete)
+
+Preserve Django, SmartBase Admin, and Tailwind. Map current WIP before consolidation. Complete operator workflows and truthful empty/error/disabled states; verify keyboard/focus, RTL, responsive desktop/mobile, RBAC, system checks, and targeted regression. Record each repaired Admin 500 route with evidence.
+
+## G3 — Store and service workflows (IN_PROGRESS; E2E pending)
+
+With isolated test data, prove:
+- Store item → valid variant/inventory → cart → address/shipping → payment → receipt → preparation/production → quality → dispatch/delivery.
+- Service file upload → validation/privacy → quote → customer approval → payment → production → quality → delivery.
+
+Preserve the existing seven-stage workflow, immutable financial ledger, canonical Catalog product/variant identity, and reconciliation. Do not use real orders, customer files, or social publication as test fixtures.
+
+## G4 — ZarinPal Sandbox and financial integrity (IN_PROGRESS; Sandbox UAT pending)
+
+Last verified evidence says Production gateway disabled and Merchant ID unset. PR #84 adds an authenticated secret-safe setup/readiness page and does not collect credentials. The owner supplied a Merchant ID in chat; never copy it to Git, logs, tests, database, or browser fields. Use protected Host secret operations. Do not enable live mode or charge/refund real money before Sandbox and independent acceptance.
+
+Test Store and service quote flows for request, cancel, provider failure, timeout/unknown, invalid amount/authority, duplicate/concurrent/late callback, manual-payment coexistence, receipt/ledger, and exactly-once fulfillment. Reconcile amount, currency, and reference against provider and application records.
+
+## G5 — SEO, security, and performance (NOT_STARTED; evidence incomplete)
+
+For public-page changes, follow SEO-first policy. Audit metadata, canonicals, schema, sitemap/robots, private URLs/media ALT, Persian search normalization, query count/N+1, Lab versus Field CWV, responsive layout, and accessibility. Verify Search Console/Analytics connection before claiming live evidence.
+
+## G6 — Acceptance (NOT_STARTED)
+
+Publish a requirement-by-requirement matrix for Store, service orders, production, finance, manual/Sandbox payment, authorization, private files, Catalog sync, search, responsive UI, SEO, Admin errors, migrations, backup/rollback, CI, exact Release commit, and Production SHA. Every PASS needs evidence; statuses are PASS/FAIL/BLOCKED/NOT_APPLICABLE. If payment activation or owner input is unresolved, report DELIVERY_READY or BLOCKED_PAYMENT_ACTIVATION, never FINISHED.
+
+## Immediate next work package
+
+Create a machine-verifiable per-path manifest for the 94 canonical dirty entries and compare the 95-entry worker-mission and 57-entry A2Z/A2R Catalog snapshots. Map paths/hunks to phase, owner, PR, tests, and Host parity. Preserve all original worktrees and do not stage their changes.
