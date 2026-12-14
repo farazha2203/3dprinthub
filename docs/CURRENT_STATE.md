@@ -1912,3 +1912,7 @@ Current Host runtime SHA was verified by the successful deploy runner; live brow
 - The final Windows Catalog Center and its possible runtime/data dependencies remain untouched and uninspected, as instructed.
 
 Exact next task: keep live payment disabled; resolve deploy capacity without deleting verified rollback evidence; finish isolated Sandbox checkout/callback/Verify/receipt/fulfillment acceptance; continue investigating other Admin errors only from exact routes and fresh evidence.
+
+### Follow-up test evidence — exact PR #84 head
+
+The combined payment/Admin regression on detached candidate `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a` completed: 49/49 PASS on Django 6.0.7. Suites covered `website.test_phase50a_admin_command_center`, Phase30 online payment, ZarinPal provider, Store gateway, and Store checkout. The test database was in-memory SQLite. No provider request, real charge, Host write, or business DB mutation occurred. Existing CKEditor 4 and in-memory realtime warnings were present.

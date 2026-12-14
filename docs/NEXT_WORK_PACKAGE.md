@@ -83,3 +83,7 @@ The owner clarified that the final Windows application is `D:\projects\3DPrintHu
 - Final Windows Catalog Center plus possible runtime/data dependencies remain completely excluded from inspection, tests, changes, and cleanup.
 
 Next executable sequence: continue exact-URL Admin error triage; separately review and prepare PR #84 for acceptance; establish authorized deploy headroom without deleting verified backups; then configure the provider through the protected masked Host path and run isolated Sandbox payment/receipt/fulfillment acceptance. No live charge before Sandbox acceptance and independent live authorization.
+
+### Full payment regression — 2026-12-15
+
+Fresh full combined suite on exact PR #84 head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`: 49/49 PASS on Django 6.0.7 with in-memory SQLite, covering Admin readiness, Phase30 service payment, ZarinPal provider, Store gateway, and Store checkout. No external provider call or real transaction. Proceed to isolated Sandbox UAT only after resolving deployment capacity and using the protected credential path.

@@ -1499,3 +1499,8 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Authenticated live browser now renders StorePayment, service Payment, and PaymentLedgerEntry without the reported 500.
 - Refreshed PR #84 Admin regression on its exact head: 9/9 pass on Django 6.0.7 with in-memory SQLite; existing CKEditor/realtime warnings remain.
 - Gateway remains disabled and Sandbox UAT is pending. Current cPanel free quota is 28.1 MiB, under documented rollout reserve; no deployment or backup deletion occurred.
+
+## 2026-12-15 — Payment candidate regression
+
+- Re-ran the combined Admin, service payment, ZarinPal provider, Store gateway, and Store checkout suites on exact PR #84 head: 49/49 PASS on Django 6.0.7 with an in-memory SQLite test DB.
+- No provider request, real payment, or Production change was made; Sandbox UAT remains pending.

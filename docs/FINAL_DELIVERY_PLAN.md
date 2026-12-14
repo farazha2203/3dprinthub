@@ -163,3 +163,7 @@ The final Windows Catalog Center and its possible runtime/data dependencies rema
 - Owner boundary remains in force: the final Windows Catalog Center and its possible runtime/data dependencies were not inspected, tested, changed, or deleted.
 
 Exact next work: resolve the insufficient cPanel deploy reserve through an authorized capacity/retention decision while preserving verified rollback copies; continue read-only Admin 500 triage for exact URLs not yet supplied; then complete secret-safe Sandbox setup and isolated request/callback/Verify/receipt/fulfillment UAT before any live enablement.
+
+### PR #84 payment regression refresh — 2026-12-15
+
+The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a` ran 49 tests and passed 49/49 on Django 6.0.7. It covered the Admin readiness UI, service online payment, ZarinPal provider, Store gateway, and Store checkout using an in-memory SQLite test database. It made no real provider call and no business or Production state change. Sandbox UAT remains pending.
