@@ -7,7 +7,7 @@ Scope: isolated payment acceptance, partial GitHub/Host reconciliation, and deli
 
 ## Verified state (2026-12-15)
 
-- PR #84: open/Draft, head `7968e2e10fd2a652ab4e7802fac51d721e24c395`, mergeable, no GitHub status checks. Combined payment/Admin/Store regression passed 50/50. Store and service no-charge Sandbox E2E paths passed. Late verified service callbacks for cancelled orders retain the provider reference for Finance reconciliation without changing the order or creating a ledger credit.
+- PR #84: open/Draft, head `e9ff2c8ccc925c9c20eeed06495e043e257d1473`, mergeable, no GitHub status checks. Combined payment/Admin/Store regression passed 52/52, including late cancelled-order Verify, temporary Verify retry, and rejection without ledger credit. Store and service no-charge Sandbox E2E paths passed.
 - PR #85: open/Draft, head `6b88a96b7d1b6c5cf41fbff140bb61d8b2c7fd60`, mergeable, no GitHub status checks.
 - PR #80 is open/Draft. Its library docs are already present in the release worktree; its `AGENTS.md` adds a Remote Desktop requirement, conflicting with the owner's explicit prohibition. Do not import that file wholesale.
 - PRs #79, #64 and #65 remain open; current GitHub metadata reports them nonmergeable. Four stale marker-only CI probes (#25/#26/#28/#34) were closed without merging.

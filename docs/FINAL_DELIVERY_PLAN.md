@@ -37,7 +37,7 @@ Read-only Git worktree metadata inventory, 2026-12-14: partial inventory only. A
 | `phase50-a2s-order-admin-thumbnails\3DPrintHub` | `codex/phase50-a2s-order-admin-thumbnails-release @ 0a585704` | 0 | Trace PR and deployed parity |
 | `storepayment-admin-hotfix-20261214\3DPrintHub` | `codex/storepayment-admin-hotfix-20261214 @ ffacd85e` | 10 | Preserve; no upstream |
 | `worker-mission-20261214\3DPrintHub` | `codex/phase50-worker-mission-20261214 @ 33ed2543` | 95 | Preserve; overlaps canonical |
-| `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ 7968e2e1` | 0 | PR #84; 50/50 payment/Admin/Store regressions; Store and service Sandbox E2E pass; late terminal callback reconciles safely |
+| `zarinpal-sandbox-uat-status\3DPrintHub` | `codex/zarinpal-sandbox-uat-status-20261214 @ e9ff2c8c` | 0 | PR #84; 52/52 payment/Admin/Store regressions; Store and service Sandbox E2E pass; late/temporary/rejected Verify cases covered |
 | `zarinpal-store-20261214\3DPrintHub` | `codex/a3-prod-closeout-20261214 @ bb03b090` | 0 | Trace PR/base and deployed parity |
 | `D:\projects\3DPrintHub-a2z-a2r-converge-social-assets` | `social-assets-buffer @ ba948841` | 8 | Preserve; 7 docs, 1 other |
 | `D:\projects\3DPrintHub-order-cycle-20261110` | `fix/website-service-order-cycle-20261110 @ b5687b81` | 8 | Preserve; docs |
@@ -46,7 +46,7 @@ Read-only Git worktree metadata inventory, 2026-12-14: partial inventory only. A
 
 ### GitHub pull request snapshot
 
-- PR #84: open/Draft, current head `7968e2e10fd2a652ab4e7802fac51d721e24c395`; authenticated setup/readiness page, Store and service Sandbox evidence, and safe late-callback reconciliation. Combined regression 50/50; no GitHub status checks.
+- PR #84: open/Draft, current head `e9ff2c8ccc925c9c20eeed06495e043e257d1473`; authenticated setup/readiness page, Store and service Sandbox evidence, and safe Verify retry/reconciliation. Combined regression 52/52; no GitHub status checks.
 - PR #80: open/Draft worker UI/payment documentation; based on `main@834ba6c`, not the current release base. Do not retarget or merge by assumption.
 - PR #79: open/Draft Enamad closeout.
 - Several older CI/validation PRs still need individual classification by changed files, checks, and ancestry.
