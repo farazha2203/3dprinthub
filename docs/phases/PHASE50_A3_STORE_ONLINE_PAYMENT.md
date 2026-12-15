@@ -84,7 +84,7 @@ Connect the existing Store checkout to the approved ZarinPal adapter, preserve b
 ## 2026-12-14 — Admin 500 / merchant setup follow-up
 The dedicated 22024 route is now healthy. Production MySQL `CONVERT_TZ()` failure and related Admin rendering defects were reproduced; isolated no-schema correction passes 6/6 tests and covers 13 affected changelists. Production still returns 500 until deployment. Current quota is ~49.65 MiB nominally free; inspected same-phase rollback snapshots differ, so none was removed.
 
-Masked gateway state: SiteSetting online switch true; environment gateway disabled; `ZARINPAL_MERCHANT_ID` unset; Sandbox enabled; effective gateway readiness false. Credentials are intentionally supplied through Host `.env`, not Django Admin. `ZARINPAL_ACCESS_TOKEN` is not consumed by current provider adapter.
+Historical state at that checkpoint (superseded by the Admin-only operator contract above): SiteSetting online switch true; environment gateway disabled; `ZARINPAL_MERCHANT_ID` unset; Sandbox enabled; effective gateway readiness false. Credential entry was then expected through Host `.env`; do not follow that retired instruction. `ZARINPAL_ACCESS_TOKEN` is not consumed by the provider adapter.
 
 Exact next: establish an approved masked secret-entry channel for the owner-provided Merchant ID, without sending it in chat or storing it in Django Admin; then complete ZarinPal Sandbox checkout/callback/receipt UAT. Production Admin 500 repair and Store.0044 rollout are verified at `73087f04adff86a07aaaaf84c79cc0c357015227`.
 ## 2026-12-15 follow-up — Admin credential setup supersedes previous environment instructions
