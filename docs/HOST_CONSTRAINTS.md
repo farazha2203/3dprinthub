@@ -385,4 +385,3 @@ The guarded runner passed with a fresh 48 MiB quota probe. Verified rollback `/h
 - Dedicated bridge health and read-only identity passed: `sfkilvrs@nphost4.parsblog.com`, `/home/sfkilvrs/3dprinthub`, branch `release/phase50-a2j-hero-20260915`, runtime `73087f04adff86a07aaaaf84c79cc0c357015227`.
 - Quota UAPI returned 2,067,955,712 / 2,097,152,000 bytes used (29,196,288 bytes, ~27.84 MiB free), below the payment deployment runner's 32/48 MiB real reserve gates. No deployment, cleanup, backup deletion, database query/write, or Production change was attempted.
 - Preserve the untracked Host artifact `stderr.log.20261214.gz`. Resolve capacity using approved quota expansion/retention policy, then re-run the guarded runner's fresh probes and rollback verification; do not delete retained backups to force a release.
-
