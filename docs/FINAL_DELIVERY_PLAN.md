@@ -9,14 +9,14 @@
 
 - مخزن: `https://github.com/farazha2203/3dprinthub`
 - شاخه کاری پرداخت: `codex/zarinpal-sandbox-uat-status-20261214`
-- آخرین SHA Candidate: `8e2cdb8e64b1d005583b520ec7e33954f27e3a34` (کد، Runner و CI سبز)
-- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، آماده review؛ CI روی همین SHA شامل 78 تست، checks و قرارداد allowlist/migration و Bash syntax سبز است. Sourcery به علت diff بزرگ از review صرف‌نظر کرد؛ بازبینی مستقل محدود موردی نیافت اما تأیید review در GitHub هنوز نیست. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط در Admin.
+- آخرین SHA مستندات Candidate: `9adaf436954fccd813a6dca9baf0ed80a3d4244f`; سورس و Runner در `8e2cdb8e64b1d005583b520ec7e33954f27e3a34` هستند.
+- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، باز و قابل ادغام از نظر Git؛ CI روی SHA مستندات `9adaf436` سبز است. Sourcery به علت بزرگی diff بررسی نکرد؛ بازبینی مستقل محدود موردی نیافت اما تأیید GitHub ثبت نشده است. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط از Admin وارد می‌شوند.
 - مستندات مأموریت: PR #80 پس از مشخص‌شدن اینکه `AGENTS.md` آن بر پایه قدیمی است، بسته شد تا قواعد جاری main عقب نرود. چهار راهنمای مستندات به‌صورت انتخابی و با حفظ AGENTS جاری در [PR #86](https://github.com/farazha2203/3dprinthub/pull/86) روی `main` ثبت شده‌اند؛ PR #86 باز و بدون CI check است.
 - Production، فقط‌خواندنی تأییدشده از تونل اختصاصی: `/home/sfkilvrs/3dprinthub`، شاخه `release/phase50-a2j-hero-20260915`، SHA `73087f04adff86a07aaaaf84c79cc0c357015227`؛ فایل ثبت‌نشده `stderr.log.20261214.gz` حفظ شود.
 - رابط پنل تنظیم زرین‌پال در Candidate: `/admin/website/sitesetting/payment-setup/`. در Production هنوز این Route شناخته نمی‌شود و به `/admin/` برمی‌گردد؛ پس مالک فعلاً نمی‌تواند از آن استفاده کند.
 - Merchant ID و تمام گزینه‌های کسب‌وکاری درگاه باید از فرم Admin وارد شوند و به‌صورت رمز‌شده در SiteSetting ذخیره شوند. این اطلاعات نباید در فایل پروژه، `.env`، Git، لاگ یا چت قرار گیرند. کلید رمزنگاری اصلی برنامه، `DJANGO_SECRET_KEY`، فقط یک راز زیرساختی در secret store است و کاربر آن را در فرم درگاه وارد نمی‌کند.
 - مسیر Qt ویندوز و وابستگی‌های آن که مالک محافظت کرده خارج از دامنه این عملیات است؛ RDP نیز استفاده نمی‌شود. Worktree کثیف اصلی reset، clean یا stage نمی‌شود.
-- فقط تونل اختصاصی 3DPrintHub مجاز است. هیچ تغییر Production تا اثبات سهمیه تازه، نسخه پشتیبان/rollback سالم و گیت‌های Runner انجام نشود. بررسی فعلی `df` فقط ظرفیت فایل‌سیستم را می‌سنجد و سهمیه cPanel نیست؛ ابزار `quota` روی Host نصب نیست و cPanel در مرورگر به ورود نیاز دارد. آخرین quota دقیق قبلی حدود 27.8 MiB آزاد بود و برای reserveهای 32/48 MiB کافی نبود.
+- فقط تونل اختصاصی 3DPrintHub مجاز است. هیچ تغییر Production تا اثبات سهمیه تازه، نسخه پشتیبان/rollback سالم و گیت‌های Runner انجام نشود. بررسی فعلی `df` فقط ظرفیت فایل‌سیستم را می‌سنجد و سهمیه cPanel نیست؛ ابزار `quota` روی Host نصب نیست. cPanel در مرورگر اکنون فرم ورود نشان می‌دهد؛ تا ورود مجاز، سهمیه فعلی تأیید نشده است. آخرین خوانش دقیق تاریخی حدود 27.8 MiB آزاد و کمتر از reserveهای 32/48 MiB بود.
 
 ## ماتریس G0–G6
 

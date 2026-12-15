@@ -1,3 +1,7 @@
+## 2026-12-15 — ZarinPal Admin release gate re-verified
+- Recorded that candidate `9adaf436` has passing CI while PR #84 remains open without a GitHub approval; authenticated Production still redirects the proposed Admin setup route to `/admin/`.
+- Corrected delivery notes to distinguish the historical ~27.8 MiB quota reading from a current measurement. cPanel currently requires sign-in, so no fresh quota is verified; no Production changes were made.
+
 ## 2026-12-15 — Service quote Sandbox acceptance correction
 ## 2026-12-15 — Admin-only gateway setup rule clarified
 - Made the reusable ZarinPal adoption guide require an Admin form as the only merchant/business-settings entry path on every site; clarified that `.env` examples do not contain or request Merchant ID.

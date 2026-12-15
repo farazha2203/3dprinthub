@@ -10,7 +10,7 @@
 
 **Historical note:** the 2026-12-14 entries below describing a readiness-only page and Host `.env` credential entry are superseded by PR #84's Admin-managed credential form. Do not follow those steps; Production still lacks that form until the candidate is released.
 
-**Final-delivery refresh (2026-12-15):** authenticated Production browser still redirects `/admin/website/sitesetting/payment-setup/` to `/admin/`; Candidate PR #84 has not been deployed. The dedicated Host tunnel and identity remain healthy at `73087f04adff86a07aaaaf84c79cc0c357015227`. A current account-quota value could not be obtained: Host has no `quota` command, filesystem `df` is not account quota, and cPanel currently requires an authenticated browser session. Keep all backups; do not merge/deploy until a valid fresh quota and rollback gate pass. G0-G6 current statuses and exact task sequence are in `docs/FINAL_DELIVERY_PLAN.md` and `docs/NEXT_WORK_PACKAGE.md`.
+**Final-delivery refresh (2026-12-15):** authenticated Production browser redirects `/admin/website/sitesetting/payment-setup/` to `/admin/`; Candidate PR #84 has not been deployed. The dedicated Host tunnel and identity remain healthy at `73087f04adff86a07aaaaf84c79cc0c357015227`. The current browser cPanel tab is at its login form, so no current account-quota value is verified; the earlier ~27.8 MiB free UAPI reading is historical and below reserve. Keep all backups; do not deploy until a valid fresh quota and rollback gate pass. G0-G6 current statuses and exact task sequence are in `docs/FINAL_DELIVERY_PLAN.md` and `docs/NEXT_WORK_PACKAGE.md`.
 
 ## Requested delta
 
