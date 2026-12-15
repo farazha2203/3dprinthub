@@ -100,3 +100,9 @@ The operator setup contract has changed: Merchant ID and gateway fields are ente
 - Owner enters Merchant ID only at `/admin/website/sitesetting/payment-setup/`; the normal form cannot enable live payments.
 - New Store and service attempts keep encrypted Merchant/Sandbox/currency snapshots for callback/operator Verify. Additive migrations: `store.0045` and `website.0032`.
 - Focused Admin/service/store tests 50/50 PASS. Not deployed; current Host quota remains below deployment reserve. Fresh Admin-entered credential Sandbox UAT and separate live activation remain outstanding.
+
+### 2026-12-15 — Admin runner and CI gate
+- Candidate PR #84 head `022b9a28ae02556a94b975343a39961e58fb325f` has GitHub payment CI PASS: 78 focused tests plus compile, Django check, migration drift, pip and diff checks. Independent scoped source review reported no findings; GitHub reviewer approval is still pending.
+- Added `scripts/host/phase50_zarinpal_admin_deploy.sh`, pinned to Host SHA `73087f04adff86a07aaaaf84c79cc0c357015227`, exact release branch and allowlist, migrations `website.0031/0032` plus `store.0045`, fresh 48/32 MiB quota probes, source/.env/MySQL backup, SHA checksums, Live-off guard and actual Admin route smoke. Offline contract test: `python scripts/host/test_phase50_zarinpal_admin_deploy.py` PASS. GitHub CI also runs `bash -n`; it has not yet run against this new runner.
+- Source rollback retains additive DB columns and all encrypted Admin config/payment-attempt values; it never reverses migrations or discards post-deploy data. Exact-source reset occurs only after branch/SHA/preserved-artifact checks.
+- Fresh read-only UAPI at 2026-12-15 12:31 UTC reports 29,151,232 bytes (~27.8 MiB) free, below required 48 MiB. No reserve probe, backup, migration, Host Git mutation, restart, credential entry or Production payment was attempted. The runner must not execute until quota and rollback gates pass.

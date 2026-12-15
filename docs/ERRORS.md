@@ -2811,6 +2811,11 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 - Correct fix: Use authenticated cPanel UI/StatsBar through a valid browser session or another documented read-only authenticated cPanel mechanism, then capture exact bytes and timestamp.
 - Verification/status: Dedicated Host reverse bridge and Host identity pass. Exact fresh quota remains unverified; last valid evidence was about 27.8 MiB free, below required reserve. No backup or file was deleted.
 - Prevention: Never infer account quota from disk-wide free space or delete retained rollbacks to force a deploy.
+# 2026-12-15 — Fresh cPanel quota recheck and Admin-payment rollout remain gated
+- The dedicated 3DPrintHub route and read-only identity succeeded. Fresh `Quota.get_local_quota_info` returned 2,068,000,768 bytes used of 2,097,152,000 (29,151,232 bytes, about 27.8 MiB free), below the Admin candidate's 48 MiB reserve.
+- Production is still SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no files, database, backups, settings, or payment state changed. Preserve `stderr.log.20261214.gz`.
+- Stop before any write, reservation probe, backup creation, migration, Git mutation or restart until a fresh valid quota gate meets reserve. Do not remove prior backups to obtain capacity.
+- A candidate-specific runner is now present locally but is not yet CI-verified or pushed. It checks quota/reserve before writes and preserves additive schema/data on source rollback. Do not invoke it until its GitHub contract/syntax CI passes and the quota/rollback gates are freshly proven.
 # ERR-2026-12-15 — Phase50.A3 runner does not cover Admin ZarinPal candidate
 - Symptom: the existing `phase50_a3_store_online_payment_deploy.sh` requires historical baseline `ffacd85...`, enforces exactly one migration (`store.0044`), and its strict delta allowlist excludes the Admin-managed gateway code and migrations.
 - Root cause: that runner was authored for Store callback-token deployment, before the Admin settings and per-attempt snapshots were added.

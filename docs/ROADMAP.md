@@ -1251,3 +1251,6 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 ## 2026-12-15 — CI and deployment gate for Admin-managed ZarinPal
 - Added a credential-free CI workflow for candidate Admin/provider/Store/Service regressions; GitHub execution pending.
 - The older Phase50.A3 runner accepts only the 0044 Store callback-token migration and its pinned historical baseline; it cannot deploy website.0031/0032 or store.0045. Prepare a new exact-delta runner only after candidate CI and fresh quota evidence.
+- Updated evidence: PR #84 head `022b9a28ae02556a94b975343a39961e58fb325f`, payment-admin CI PASS (78 tests and checks). PR is ready for independent review; Sourcery skipped due the diff size and no independent approval is recorded.
+- Dedicated Host route and fresh Quota UAPI pass read-only identity; 2,068,000,768/2,097,152,000 bytes used (~27.8 MiB free), below the 48 MiB gate. Production remains at `73087f04adff86a07aaaaf84c79cc0c357015227`; no deploy or setting change.
+- A candidate-specific, exact-delta deploy runner and offline safety-contract test were added locally after reviewing the old runner mismatch. The runner is not yet pushed, Bash syntax/CI pending, and must fail closed below fresh quota/reserve. Schema rollback is intentionally forward-compatible: revert source only and retain additive columns/DB values.

@@ -32,6 +32,8 @@ on:
       - store/services.py
       - store/test_phase50_store_gateway.py
       - store/test_phase50_a2l_manual_payment.py
+      - scripts/host/phase50_zarinpal_admin_deploy.sh
+      - scripts/host/test_phase50_zarinpal_admin_deploy.py
       - store/urls.py
       - store/views.py
       - templates/admin/phase50_command_center.html
@@ -65,6 +67,8 @@ on:
       - store/phase50_store_gateway.py
       - store/services.py
       - store/test_phase50_store_gateway.py
+      - scripts/host/phase50_zarinpal_admin_deploy.sh
+      - scripts/host/test_phase50_zarinpal_admin_deploy.py
       - store/urls.py
       - store/views.py
       - templates/admin/phase50_command_center.html
@@ -126,6 +130,12 @@ jobs:
             website/templatetags/admin_console.py \
             store/forms.py store/models.py store/phase50_checkout_snapshot.py \
             store/phase50_store_gateway.py store/services.py store/urls.py store/views.py
+          python -m py_compile scripts/host/test_phase50_zarinpal_admin_deploy.py
+
+      - name: Admin deploy runner safety contract
+        run: |
+          python scripts/host/test_phase50_zarinpal_admin_deploy.py
+          bash -n scripts/host/phase50_zarinpal_admin_deploy.sh
 
       - name: Django system check
         run: python manage.py check

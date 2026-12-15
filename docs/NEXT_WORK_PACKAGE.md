@@ -14,23 +14,24 @@
 
 - PR: [#84](https://github.com/farazha2203/3dprinthub/pull/84)
 - Branch: `codex/zarinpal-sandbox-uat-status-20261214`
-- آخرین SHA ثبت‌شده: `300ec6a23461695cd45c1276ba1f2000ef53e7c2`
+- آخرین SHA ثبت‌شده: `022b9a28ae02556a94b975343a39961e58fb325f`
 - Admin Route: `/admin/website/sitesetting/payment-setup/`
-- CI workflow: `.github/workflows/phase50-zarinpal-admin-ci.yml` — تازه افزوده شده؛ نتیجه‌ی GitHub هنوز تأیید نشده.
+- CI workflow: `.github/workflows/phase50-zarinpal-admin-ci.yml` — روی SHA بالا با 78 تست و check/migration/pip/diff موفق.
 - Merchant ID در SiteSetting به‌صورت AES-GCM ذخیره می‌شود؛ مقدار خام در audit یا UI برگردانده نمی‌شود.
 - Snapshot رمز‌شده برای تلاش پرداخت Store و خدمات، callback/Verify را از تغییرات بعدی Admin مستقل می‌کند.
 - Sandbox از مسیر معمول Admin قابل خاموش‌کردن نیست و فعال‌سازی Live هنوز فرایند مستقل لازم دارد.
-- شواهد قبلی روی commit کد `300ec6a`: پرداخت/Admin/Provider/Store برابر 60/60 PASS؛ Django check، migration drift و pip check PASS. workflow جدید باید همین مسیرها را روی Python 3.12 دوباره اجرا کند.
+- PR #84 آماده review است؛ بازبینی مستقل محدود موردی نیافت، اما تأیید review در GitHub هنوز ثبت نشده و Sourcery به علت diff بزرگ از بررسی خودداری کرد.
+- quota تازه UAPI: 29,151,232 بایت (~27.8 MiB) آزاد؛ کمتر از 48 MiB لازم. Production هنوز SHA `73087f04adff86a07aaaaf84c79cc0c357015227` است.
+- Runner دقیق و safety-contract test اکنون در Worktree محلی‌اند: `scripts/host/phase50_zarinpal_admin_deploy.sh` و `scripts/host/test_phase50_zarinpal_admin_deploy.py`. Host migration/backup/restart/deploy هنوز انجام نشده است.
 
 ### اقدام‌های باقی‌مانده
 
-1. دریافت quota معتبر cPanel؛ Host CLI ابزار `quota` ندارد و `df` برای سهمیه حساب کافی نیست. cPanel در مرورگر فعلی نشست ورود می‌خواهد.
-2. حفظ تمام Backupها؛ هیچ حذف یا deploy تا عبور reserve و تأیید rollback انجام نشود.
-3. گرفتن review/CI معتبر برای PR #84؛ فعلاً PR باز و Draft است و GitHub هیچ checkی گزارش نکرده.
-4. Runner قدیمی A3 به baseline `ffacd85` و migration `store.0044` محدود است و برای این candidate مناسب نیست؛ پیش از deploy، Runner محدود و آزمون‌شده برای migrations `website.0031/0032` و `store.0045` بساز.
-5. پس از گیت‌های مجاز، انتشار فقط از commit تأییدشده GitHub با Runner اختصاصی 3DPrintHub.
-6. مرورگر Production: route، فرم، ذخیره masked، readiness، ایجاد تراکنش Sandbox، callback/Verify، رسید/ledger و fulfillment برای Store و Service.
-7. Live غیرفعال بماند تا Sandbox پذیرفته شود و مجوز مستقل برای فعال‌سازی واقعی صادر و ثبت شود.
+1. بررسی Runner و پاس‌کردن safety-contract و Bash syntax در CI؛ یافته‌های بازبینی مستقل را اصلاح کن.
+2. review مستقل/تصمیم GitHub برای PR #84 و ادغام آن در شاخه‌ی release فقط پس از تکمیل گیت‌ها.
+3. حفظ تمام Backupها؛ quota فعلی پایین‌تر از reserve است (حدود 27.8 MiB آزاد)، هیچ backupی حذف و هیچ deployی انجام نشود.
+4. پس از quota/reserve تازه، backup و rollback gate، انتشار از GitHub با تونل اختصاصی و Runner دقیق؛ Runner قدیمی A3 مناسب نیست.
+5. مرورگر Production: route، فرم، ذخیره masked، readiness، تراکنش Sandbox، callback/Verify، رسید/ledger و fulfillment برای Store و Service.
+6. Live غیرفعال بماند تا Sandbox پذیرفته شود و مجوز/فرایند مستقل فعال‌سازی واقعی کامل شود.
 
 ### محدوده و ایمنی
 
