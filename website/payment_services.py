@@ -18,6 +18,13 @@ class PaymentFlowError(RuntimeError):
     pass
 
 
+_PAYMENT_RECONCILIATION_STATES = {
+    "verified_order_terminal",
+    "verified_payment_terminal",
+    "unknown_payment_terminal",
+}
+
+
 def quote_payment_amounts(quote: Quote) -> dict[str, int]:
     if not quote or not quote.total_price:
         return {}
@@ -57,7 +64,7 @@ def _expire_stale_gateway_attempts(quote: Quote) -> None:
     stale = quote.payments.filter(
         method="gateway",
         status__in=["pending", "verifying"],
-        created_at__lt=threshold,
+        updated_at__lt=threshold,
     )
     stale.update(
         status="cancelled",
@@ -75,6 +82,13 @@ def start_quote_gateway_payment(*, quote: Quote, payment_kind: str, request, sit
         locked_quote = Quote.objects.select_for_update().select_related("order", "order__customer").get(pk=quote.pk)
         if locked_quote.status != "accepted" or not locked_quote.total_price or not locked_quote.pricing_snapshot_at:
             raise PaymentFlowError("این پیش‌فاکتور هنوز دارای قیمت قطعی ثبت‌شده و قابل پرداخت نیست.")
+        if locked_quote.order.status in {"cancelled", "refunded"}:
+            raise PaymentFlowError("این سفارش لغو یا مسترد شده و امکان شروع پرداخت تازه ندارد.")
+        if locked_quote.payments.filter(
+            method="gateway",
+            raw_response__verify_state__in=_PAYMENT_RECONCILIATION_STATES,
+        ).exists():
+            raise PaymentFlowError("یک تلاش پرداخت با نتیجه نامشخص/تأییدشده در انتظار تطبیق مالی است؛ پرداخت تازه شروع نکنید.")
         _expire_stale_gateway_attempts(locked_quote)
         amounts = quote_payment_amounts(locked_quote)
         amount = int(amounts.get(payment_kind, 0) or 0)
@@ -270,6 +284,7 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
             payment.provider_message = "Authority بازگشتی با پرداخت ثبت‌شده مطابقت ندارد."
             payment.save(update_fields=["status", "failed_at", "provider_message", "callback_payload", "callback_received_at", "updated_at"])
             return payment, "failed"
+        terminal_payment_status = payment.status in {"cancelled", "failed", "refunded"}
         if payment.status == "verifying":
             previous_update = payment.updated_at
             payment.save(update_fields=["callback_payload", "callback_received_at", "updated_at"])
@@ -277,9 +292,14 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
             if previous_update and previous_update >= timezone.now() - timedelta(seconds=lock_seconds):
                 return payment, "verifying"
             payment.status = "pending"
-        payment.status = "verifying"
-        payment.retry_count += 1
-        payment.save(update_fields=["status", "retry_count", "callback_payload", "callback_received_at", "updated_at"])
+        if terminal_payment_status:
+            # Verify can still discover a captured payment, but keep the terminal state
+            # intact until the provider result has been stored for Finance reconciliation.
+            payment.save(update_fields=["callback_payload", "callback_received_at", "updated_at"])
+        else:
+            payment.status = "verifying"
+            payment.retry_count += 1
+            payment.save(update_fields=["status", "retry_count", "callback_payload", "callback_received_at", "updated_at"])
 
     try:
         gateway = get_payment_gateway(site_setting, require_enabled=False, provider_slug=payment.provider)
@@ -298,13 +318,24 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
             currency=payment.gateway_currency,
         )
     except PaymentGatewayTemporaryError as exc:
-        Payment.objects.filter(pk=payment.pk, status="verifying").update(
-            status="pending",
-            provider_message=exc.message[:500],
-            raw_response=exc.payload,
-        )
-        payment.refresh_from_db()
-        return payment, "retry"
+        with transaction.atomic():
+            locked = Payment.objects.select_for_update().get(pk=payment.pk)
+            if locked.status == "paid":
+                return locked, "paid"
+            raw_response = locked.raw_response if isinstance(locked.raw_response, dict) else {}
+            if locked.status == "verifying":
+                locked.status = "pending"
+                raw_response = {**raw_response, **(exc.payload if isinstance(exc.payload, dict) else {}), "verify_state": "unknown"}
+                outcome = "retry"
+            elif locked.status in {"cancelled", "failed", "refunded"}:
+                raw_response = {**raw_response, "verify_state": "unknown_payment_terminal", "verify_error": exc.payload if isinstance(exc.payload, dict) else {}}
+                outcome = "payment_reconciliation"
+            else:
+                outcome = "retry"
+            locked.raw_response = raw_response
+            locked.provider_message = exc.message[:500]
+            locked.save(update_fields=["status", "raw_response", "provider_message", "updated_at"])
+        return locked, outcome
     except PaymentGatewayError as exc:
         Payment.objects.filter(pk=payment.pk, status="verifying").update(
             status="failed",
@@ -322,6 +353,22 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
         if locked.status == "paid":
             _create_payment_ledger(locked, metadata={"verify": result.raw_response, "idempotent": True})
             return locked, "paid"
+        if locked.status in {"cancelled", "failed", "refunded"}:
+            locked.raw_response = {
+                **(locked.raw_response if isinstance(locked.raw_response, dict) else {}),
+                "verify_state": "verified_payment_terminal" if result.success else "not_verified_payment_terminal",
+                "verify": result.raw_response if isinstance(result.raw_response, dict) else {},
+            }
+            if result.success and result.ref_id:
+                locked.ref_id = str(result.ref_id)
+                locked.provider_message = "درگاه پرداخت را تأیید کرده اما تلاش پرداخت بسته شده است؛ تطبیق مالی لازم است."
+            else:
+                locked.provider_message = result.message[:500]
+            locked.provider_status_code = result.status_code
+            locked.save(update_fields=["ref_id", "raw_response", "provider_status_code", "provider_message", "updated_at"])
+            if result.success:
+                return locked, "payment_reconciliation"
+            return locked, "cancelled" if locked.status == "cancelled" else "failed"
         locked.raw_response = result.raw_response
         locked.provider_status_code = result.status_code
         locked.provider_message = result.message[:500]
