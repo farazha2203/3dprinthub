@@ -40,28 +40,29 @@
 
 نسخه‌های ثبت‌شده در `requirements.txt` همین منبع: Django 6.0.7، `requests` 2.34.2، PyMySQL 1.2.0 و python-dotenv 1.2.2. سایت مقصد ابتدا نسخه Python/Django و dependency lock خودش را بررسی کند؛ نسخه‌های پروژه را بی‌بررسی کپی یا ارتقا ندهد. آداپتر مشترک نیازمند `requests`; خواندن خودکار Django settings اختیاری است و فقط با ساخت `ZarinPalConfig.from_django_settings()` انجام می‌شود.
 
-پیش‌نیازهای محیط: خروجی HTTPS/TLS به endpointهای پذیرفته‌شده توسط پذیرنده، callback عمومی HTTPS روی دامنه ثبت‌شده، Host secret store یا فایل environment با دسترسی محدود، clock/timeouts سالم، و پایگاه داده تراکنشی برای قفل/ثبت یک‌باره. در 3DPrintHub پایگاه داده Production MySQL است؛ SQLite فقط برای رگرسیون محلی است و اثبات قفل همزمان Production نیست. برای Callback نیازی به بازکردن پورت ورودی تازه نیست؛ مسیر HTTPS موجود سایت استفاده می‌شود.
+پیش‌نیازهای محیط: خروجی HTTPS/TLS به endpointهای پذیرفته‌شده توسط پذیرنده، callback عمومی HTTPS روی دامنه ثبت‌شده، secret store امن برنامه برای کلید رمزنگاری، clock/timeouts سالم، و پایگاه داده تراکنشی برای قفل/ثبت یک‌باره. Merchant ID را اپراتور از Admin همان سایت وارد می‌کند و سایت آن را رمز‌شده در storage سمت سرور نگه می‌دارد؛ آن را در فایل تنظیمات، Git، log یا رابط عمومی قرار ندهید. در 3DPrintHub پایگاه داده Production MySQL است؛ SQLite فقط برای رگرسیون محلی است و اثبات قفل همزمان Production نیست. برای Callback نیازی به بازکردن پورت ورودی تازه نیست؛ مسیر HTTPS موجود سایت استفاده می‌شود.
 
 ## راه‌اندازی در یک سایت Django دیگر
 
 1. این مخزن را روی commit مرجع بالا pin کنید و کپی `shared/payment_gateways/` را در مسیر importable سایت قرار دهید. dependency `requests` را در lockfile همان سایت ثبت کنید.
-2. برای پیاده‌سازی مرجع همین سایت، Merchant ID از صفحه امن ادمین وارد و رمز‌شده ذخیره می‌شود. در سایت دیگر نیز UI و secret storage امن متناسب با چارچوب آن سایت بسازید؛ مقدار واقعی را در Git یا فایل نمونه ننویسید.
-3. به‌جای اتکای اجباری به Django settings، config صریح بسازید:
+2. در سایت مقصد یک صفحه تنظیمات محدود به مدیر مجاز بسازید تا اپراتور Merchant ID را مستقیم در فرم وارد کند. هنگام ذخیره، مقدار را با کلید برنامه‌ای که در secret store زیرساخت نگهداری می‌شود رمز کنید؛ فقط وضعیت configured و ماسک کوتاه نشان دهید. فیلد خالی باید مقدار موجود را حفظ کند و پاک‌کردن نیازمند عمل صریح باشد. هر تلاش پرداخت باید snapshot رمز‌شده‌ی شناسه، محیط و واحد پول خودش را داشته باشد تا ویرایش بعدی تنظیمات Verify تلاش باز را عوض نکند.
+3. فرم تنظیمات، مقدار بازشده را فقط در حافظه برنامه به آداپتر تحویل دهد؛ خود آداپتر نباید به فایل یا محیط وابسته باشد:
 
 ```python
-import os
 from shared.payment_gateways.zarinpal import ZarinPalConfig, ZarinPalGateway
 
+# مقدار merchant_id را از storage امن و رمز‌شده سرور بخوانید؛
+# کاربر آن را در Admin وارد می‌کند، نه در فایل تنظیمات.
 gateway = ZarinPalGateway(ZarinPalConfig(
-    merchant_id=os.environ["ZARINPAL_MERCHANT_ID"],
-    sandbox=os.environ.get("ZARINPAL_SANDBOX", "1").lower() in {"1", "true", "yes"},
-    currency=os.environ.get("ZARINPAL_CURRENCY", "IRT"),
-    timeout=int(os.environ.get("PAYMENT_GATEWAY_HTTP_TIMEOUT", "15")),
+    merchant_id=decrypted_admin_merchant_id,
+    sandbox=admin_gateway_settings.sandbox,
+    currency=admin_gateway_settings.currency,
+    timeout=15,
 ))
 ```
 
-4. ابتدا با یک سفارش/پیش‌فاکتور آزمایشی و مبلغ محاسبه‌شده در سرور یک Payment pending بسازید. قبل از تماس شبکه، Authority وجود ندارد؛ بعد از Request آن را همراه مبلغ/واحد/callback/وضعیت نگه دارید. timeout در Request را نتیجه نامعلوم حساب کنید؛ Request کورکورانه را تکرار نکنید.
-5. فقط به callback با correlation معتبر و Authority ذخیره‌شده پاسخ دهید. `Status=OK` اثبات پرداخت نیست؛ Verify را از سرور، با همان amount/currency/merchant/environment تلاش اصلی انجام دهید.
+4. ابتدا با یک سفارش/پیش‌فاکتور آزمایشی و مبلغ محاسبه‌شده در سرور یک Payment pending بسازید. پیش از تماس شبکه، Authority وجود ندارد؛ بعد از Request آن را همراه مبلغ/واحد/callback/وضعیت نگه دارید. timeout در Request را نتیجه نامعلوم حساب کنید؛ Request کورکورانه را تکرار نکنید.
+5. فقط به callback با correlation معتبر و Authority ذخیره‌شده پاسخ دهید. `Status=OK` اثبات پرداخت نیست؛ Verify را از سرور، با همان amount/currency/merchant/environment snapshot‌شده‌ی تلاش اصلی انجام دهید.
 6. Payment، رسید/مرجع، Ledger و تحویل را در یک business service idempotent متناسب با مدل‌های همان سایت ثبت کنید. عملیات ایمیل/اعلان بعد از commit اجرا شود. Retry یا callback تکراری نباید برداشت/ledger/تحویل دوم بسازد.
 7. برای یک نمونه عملی Django، مسیرهای همین سایت در بخش «این کیت چه چیزی می‌دهد؟» را بخوانید و آنها را با معماری/سیاست مالی سایت مقصد تطبیق دهید؛ فایل‌های Admin/Store را کورکورانه کپی نکنید.
 8. قبل از Production، تمام acceptance rows را روی Sandbox/test DB اجرا و کد callback را در browser واقعی همان staging بازبینی کنید. هیچ test واقعی/استرداد/live activation با این کیت مجاز نمی‌شود.
