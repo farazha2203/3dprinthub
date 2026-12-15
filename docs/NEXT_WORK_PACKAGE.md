@@ -30,3 +30,6 @@ Scope: isolated payment acceptance, partial GitHub/Host reconciliation, and deli
 - Do not stage canonical owner WIP, reset/clean worktrees, delete backups, or mutate Production/customer/payment state.
 - Do not put credentials in Git, logs, tests, documentation, or diagnostics. The owner explicitly wants Merchant ID stored encrypted through the Admin UI after deployment. Keep Production payments disabled until the documented live-activation gates are satisfied.
 - Continue independent work when a gate is blocked; record the exact blocker and evidence.
+
+## 2026-12-15 — Fresh Host gate evidence
+Dedicated router Health passed. Host identity remains `sfkilvrs@nphost4.parsblog.com`, release SHA `73087f04adff86a07aaaaf84c79cc0c357015227`. Exact quota: 29,179,904 bytes (~27.82 MiB) free; reserved deploy gates require 32/48 MiB. Migrations through Website.0030/Store.0044 are applied. `phase30_payment_audit=OK`, with gateway disabled and no gateway payment attempts. No Host mutation. Continue independent local/GitHub acceptance; do not deploy or remove backups.

@@ -219,3 +219,9 @@ The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b2
 - cPanel Tools showed Disk Usage 1.93/1.95 GB (98.61%) and a near-limit warning. Opening Disk Usage details invalidated the browser session and displayed cPanel login; no login/credential entry or Host mutation followed. Last exact quota API reading remains about 27.84 MiB free, below the runner's 32/48 MiB reserves.
 - Production remains unchanged at last verified SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no deploy, migration, cleanup, secret entry, real payment or refund was performed. Protected Windows application and possible dependencies remain excluded; no Remote Desktop used.
 - Immediate next: resolve account capacity through a permitted cPanel/account-support route while preserving verified rollback data; then refresh Host identity/quota/rollback. Continue G0-G6 acceptance independently.
+
+### 2026-12-15 — Dedicated Host read-only refresh (fresh)
+- Router health PASS. Identity verified as `sfkilvrs@nphost4.parsblog.com`, `/home/sfkilvrs/3dprinthub`, branch `release/phase50-a2j-hero-20260915`, HEAD `73087f04adff86a07aaaaf84c79cc0c357015227`; tracked worktree clean; `stderr.log.20261214.gz` remains preserved/untracked.
+- Fresh exact Quota UAPI: 2,067,972,096 of 2,097,152,000 bytes used; 29,179,904 bytes (~27.82 MiB) free. StatsBar rounds this to 1972/2000 MB. Below the required 32/48 MiB reserve.
+- Website migrations through 0030 and Store through 0044 applied. `phase30_payment_audit=OK`; gateway_ready=0, all provider transaction counts and payment-integrity counters zero; global gateway disabled, Sandbox enabled.
+- No database/source/config/filesystem changes, no credential entry, no backup cleanup and no deploy.
