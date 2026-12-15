@@ -1525,3 +1525,8 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Added a dedicated Admin form for Merchant ID, limits, currency, fee display, Sandbox and gateway enable/default settings; Merchant ID is encrypted at rest and masked in the UI.
 - Added server-side maximum payment amount checks for service and Store checkout; fee percentage is informational and does not alter checkout totals.
 - Added migration 0031 and focused regressions (65/65 payment/Admin/Store tests pass). Production remains unchanged and Merchant ID is not configured.
+
+## 2026-12-15 — Payment Admin safety follow-up
+- Kept Merchant ID entry in Admin UI and blocked enabling live payments from the regular settings form; separate live activation remains a distinct not-yet-implemented gate.
+- Store and service payment attempts now persist an AES-GCM encrypted snapshot of Merchant ID, Sandbox mode, and currency. Verify uses that attempt snapshot so later settings edits do not route an in-flight payment to a different merchant/environment.
+- Added `website.0032_payment_attempt_gateway_snapshot` and `store.0045_payment_attempt_gateway_snapshot`. Focused Admin/service/store tests: 50/50 PASS; Django check, migration drift and diff hygiene pass. Production unchanged; deployment remains blocked by Host quota.

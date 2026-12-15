@@ -38,11 +38,6 @@ class ZarinPalAdminSettingsForm(forms.Form):
         help_text="برای نگه‌داشتن شناسه فعلی، این فیلد را خالی بگذارید. مقدار قبلی نمایش داده نمی‌شود.",
     )
     clear_merchant_id = forms.BooleanField(label="حذف شناسه پذیرنده ذخیره‌شده", required=False)
-    confirm_live_mode = forms.BooleanField(
-        label="فعال‌سازی حالت واقعی را تأیید می‌کنم",
-        required=False,
-        help_text="فقط مدیر ارشد؛ به‌معنی پذیرش تراکنش واقعی است.",
-    )
 
     def __init__(self, *args, actor=None, existing_merchant=False, **kwargs):
         self.actor = actor
@@ -76,8 +71,5 @@ class ZarinPalAdminSettingsForm(forms.Form):
         if cleaned.get("enabled") and not merchant_will_exist:
             self.add_error("merchant_id", "برای فعال‌کردن درگاه ابتدا شناسه پذیرنده را ثبت کنید.")
         if cleaned.get("enabled") and not cleaned.get("sandbox"):
-            if not getattr(self.actor, "is_superuser", False):
-                self.add_error("confirm_live_mode", "حالت واقعی فقط توسط مدیر ارشد قابل تنظیم است.")
-            if not cleaned.get("confirm_live_mode"):
-                self.add_error("confirm_live_mode", "برای حالت واقعی، تأیید جداگانه را علامت بزنید.")
+            self.add_error("enabled", "فعال‌سازی پرداخت واقعی از این فرم مجاز نیست؛ حالت واقعی فقط پس از تکمیل آزمون Sandbox و فرایند مجزای فعال‌سازی قابل استفاده است.")
         return cleaned

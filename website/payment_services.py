@@ -132,6 +132,11 @@ def start_quote_gateway_payment(*, quote: Quote, payment_kind: str, request, sit
         "callback_url": callback_url,
         "description": _payment_description(payment),
     }
+    from .payment_secret_storage import encrypt_current_payment_config
+    payment.gateway_config_encrypted = encrypt_current_payment_config(site_setting, gateway)
+    payment.gateway_amount = request_payload["gateway_amount"]
+    payment.gateway_currency = gateway.currency
+    payment.save(update_fields=["gateway_config_encrypted", "gateway_amount", "gateway_currency", "updated_at"])
     try:
         result = gateway.create_payment(
             amount_toman=payment.amount,
@@ -305,7 +310,7 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
             payment.save(update_fields=["status", "retry_count", "callback_payload", "callback_received_at", "updated_at"])
 
     try:
-        gateway = get_payment_gateway(site_setting, require_enabled=False, provider_slug=payment.provider)
+        gateway = get_payment_gateway(site_setting, require_enabled=False, provider_slug=payment.provider, encrypted_snapshot=payment.gateway_config_encrypted)
     except PaymentGatewayError as exc:
         Payment.objects.filter(pk=payment.pk, status="verifying").update(
             status="pending",

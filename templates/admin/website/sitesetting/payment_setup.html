@@ -44,10 +44,7 @@
         {% endif %}
       {% endfor %}
     </div>
-    <div style="margin:.8rem 0;padding:1rem;border:1px solid #fed7aa;background:#fff7ed;border-radius:10px">
-      <label for="{{ form.confirm_live_mode.id_for_label }}" style="display:flex;align-items:flex-start;gap:.55rem">{{ form.confirm_live_mode }}<span><b>{{ form.confirm_live_mode.label }}</b><small style="display:block;color:#9a3412">حالت واقعی فقط برای مدیر ارشد است. پیش از پذیرش وجه واقعی، تست‌های Sandbox و مجوز فعال‌سازی را کامل کنید.</small></span></label>
-      {% for error in form.confirm_live_mode.errors %}<div role="alert" style="color:#b91c1c;margin-top:.35rem">{{ error }}</div>{% endfor %}
-    </div>
+    <div role="note" style="margin:.8rem 0;padding:1rem;border:1px solid #fed7aa;background:#fff7ed;border-radius:10px;color:#9a3412">این صفحه برای ثبت امن شناسه و آماده‌سازی Sandbox است. فعال‌کردن دریافت وجه واقعی از فرم تنظیمات عمومی انجام نمی‌شود و به فرایند مجزای تأیید و آزمون نیاز دارد.</div>
     <p style="color:#475569">پرداخت کارت‌به‌کارت باقی می‌ماند. نرخ کارمزد در این نسخه برای ثبت و گزارش نگهداری می‌شود و از مبلغ مشتری کم یا به آن اضافه نمی‌شود. سقف‌های واقعی زرین‌پال نیز مستقل از این تنظیمات برقرارند.</p>
     <div style="display:flex;gap:.75rem;align-items:center">
       <button type="submit" class="default" style="padding:.7rem 1.2rem">ذخیره تنظیمات درگاه</button>

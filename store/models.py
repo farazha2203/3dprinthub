@@ -974,6 +974,7 @@ class StorePayment(models.Model):
     idempotency_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     callback_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False, db_index=True)
     authority = models.CharField(max_length=255, blank=True, verbose_name="Authority")
+    gateway_config_encrypted = models.TextField(blank=True, editable=False, verbose_name="تنظیمات رمز‌شده تلاش درگاه")
     ref_id = models.CharField(max_length=255, blank=True, db_index=True, verbose_name="کد پیگیری")
     card_holder = models.CharField(max_length=150, blank=True, verbose_name="نام صاحب حساب")
     receipt_image = models.ImageField(upload_to="store/payments/receipts/", blank=True, null=True, verbose_name="تصویر رسید")

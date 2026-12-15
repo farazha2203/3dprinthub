@@ -1214,3 +1214,11 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Keep Sandbox as default; document that fee percent is currently informational and does not change customer totals.
 - [x] Focused payment/Admin/Store regressions: 65/65; Django check, migration drift, dependency and diff checks pass (existing optional dependency warnings remain).
 - [ ] Push/review PR #84; deploy only after fresh Host quota and rollback reserves pass; configure the Merchant ID after the Admin page is deployed; perform isolated Sandbox UAT before separate live-activation authorization.
+
+## 2026-12-15 — ZarinPal settings and attempt isolation
+- [x] Enter Merchant ID through Admin UI, encrypt at rest, mask in UI; no file-based Merchant ID entry.
+- [x] Refuse enabling live payments in the normal settings form; keep actual live activation as an independent future approval/acceptance gate.
+- [x] Snapshot Merchant ID, Sandbox mode and currency per Store/service payment attempt using authenticated encryption; Verify uses that snapshot.
+- [x] Focused tests 50/50 PASS and migration drift check clean.
+- [ ] Deploy migrations and UI after Host quota/rollback reserve is sufficient; Production settings remain unchanged.
+- [ ] Run fresh Sandbox UAT using credential entered in Admin, then build separately authorized Live activation workflow.

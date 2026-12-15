@@ -95,17 +95,13 @@ class ZarinPalAdminSettingsTests(TestCase):
         self.assertContains(response, "حداکثر مبلغ باید برابر یا بیشتر از حداقل مبلغ باشد")
         self.assertEqual(self.site.online_payment_merchant_encrypted, "")
 
-    def test_live_mode_requires_explicit_superuser_confirmation(self):
+    def test_live_payments_cannot_be_enabled_from_regular_settings_form(self):
         response = self._post(sandbox="", confirm_live_mode="")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "برای حالت واقعی، تأیید جداگانه را علامت بزنید")
+        self.assertContains(response, "فعال‌سازی پرداخت واقعی از این فرم مجاز نیست")
         self.site.refresh_from_db()
         self.assertEqual(self.site.online_payment_merchant_encrypted, "")
-
-        response = self._post(sandbox="", confirm_live_mode="on")
-        self.assertRedirects(response, self.url, fetch_redirect_response=False)
-        self.site.refresh_from_db()
-        self.assertFalse(self.site.online_payment_sandbox)
+        self.assertFalse(self.site.online_payment_enabled)
 
     def test_admin_database_configuration_works_without_environment_merchant_or_enable_flag(self):
         self.site.set_online_payment_merchant_id("merchant-secret-test-1234")
@@ -128,3 +124,17 @@ class ZarinPalAdminSettingsTests(TestCase):
         ready, reason = gateway_configuration_status(self.site)
         self.assertFalse(ready)
         self.assertIn("قابل بازگشایی نیست", reason)
+
+    def test_payment_attempt_gateway_config_is_encrypted_and_immutable(self):
+        from website.payment_secret_storage import encrypt_payment_config
+        from website.payment_gateways.registry import get_payment_gateway_for_attempt
+
+        token = encrypt_payment_config("merchant-original-1234", sandbox=True, currency="IRR")
+        self.site.set_online_payment_merchant_id("merchant-replacement-5678")
+        self.site.online_payment_sandbox = False
+        self.site.save()
+        self.assertNotIn("merchant-original-1234", token)
+        gateway = get_payment_gateway_for_attempt(token)
+        self.assertEqual(gateway.merchant_id, "merchant-original-1234")
+        self.assertTrue(gateway.sandbox)
+        self.assertEqual(gateway.currency, "IRR")

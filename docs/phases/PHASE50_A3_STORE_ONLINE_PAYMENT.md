@@ -84,3 +84,8 @@ Exact next: establish an approved masked secret-entry channel for the owner-prov
 ## 2026-12-15 follow-up — Admin credential setup supersedes previous environment instructions
 
 The operator setup contract has changed: Merchant ID and gateway fields are entered at `/admin/website/sitesetting/payment-setup/` and stored encrypted in SiteSetting. Do not direct the owner to place Merchant ID in Host `.env`. The stable application `SECRET_KEY` remains an infrastructure dependency for encryption. Implementation is local in PR #84 and not deployed; 65 focused payment/Admin/provider/Store tests pass. Deployment still waits on fresh Host quota/rollback evidence; after deployment, configure via Admin and finish Sandbox UAT before any separately authorized live activation.
+
+### 2026-12-15 — Admin entry and per-attempt isolation follow-up
+- Owner enters Merchant ID only at `/admin/website/sitesetting/payment-setup/`; the normal form cannot enable live payments.
+- New Store and service attempts keep encrypted Merchant/Sandbox/currency snapshots for callback/operator Verify. Additive migrations: `store.0045` and `website.0032`.
+- Focused Admin/service/store tests 50/50 PASS. Not deployed; current Host quota remains below deployment reserve. Fresh Admin-entered credential Sandbox UAT and separate live activation remain outstanding.

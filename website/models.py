@@ -1098,6 +1098,7 @@ class Payment(models.Model):
     provider = models.CharField(max_length=30, blank=True, default="", db_index=True, verbose_name="ارائه‌دهنده درگاه")
     gateway_amount = models.PositiveBigIntegerField(default=0, verbose_name="مبلغ ارسال‌شده به درگاه")
     gateway_currency = models.CharField(max_length=8, default="IRT", verbose_name="واحد مبلغ درگاه")
+    gateway_config_encrypted = models.TextField(blank=True, editable=False, verbose_name="تنظیمات رمز‌شده تلاش درگاه")
     checkout_url = models.URLField(max_length=800, blank=True, verbose_name="لینک پرداخت درگاه")
     provider_status_code = models.IntegerField(null=True, blank=True, verbose_name="کد وضعیت درگاه")
     provider_message = models.CharField(max_length=500, blank=True, verbose_name="پیام درگاه")

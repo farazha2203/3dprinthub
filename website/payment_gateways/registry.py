@@ -92,13 +92,15 @@ def gateway_setup_status(site_setting=None) -> dict[str, object]:
             "نام، توضیح، Merchant ID، واحد و حالت تست را از صفحه تنظیمات اختصاصی همین پنل مدیریت کنید؛ Merchant ID رمز‌شده ذخیره می‌شود و نمایش داده نمی‌شود.",
             "حالت Sandbox به‌صورت پیش‌فرض فعال است؛ ابتدا با پذیرنده آزمایشی و سفارش جداگانه تست کنید.",
             "بعد از تکمیل پرداخت، Callback، Verify، رسید، دفتر مالی و تحویل را روی سفارش آزمایشی بررسی کنید.",
-            "حالت واقعی فقط با تأیید صریح مدیر ارشد از همین صفحه قابل انتخاب است؛ قبل از آن همه آزمون‌های Sandbox و مجوز فعال‌سازی را کامل کنید.",
+            "فعال‌سازی دریافت وجه واقعی در این صفحه انجام نمی‌شود و به فرایند مجزای تأیید و آزمون نیاز دارد.",
             "نرخ کارمزد فقط برای ثبت/گزارش است و در حال حاضر به مبلغ مشتری اضافه یا از دفتر مالی کسر نمی‌شود.",
         ],
     }
 
 
-def get_payment_gateway(site_setting=None, *, require_enabled: bool = True, provider_slug: str = "") -> BasePaymentGateway:
+def get_payment_gateway(site_setting=None, *, require_enabled: bool = True, provider_slug: str = "", encrypted_snapshot: str | None = None) -> BasePaymentGateway:
+    if encrypted_snapshot:
+        return get_payment_gateway_for_attempt(encrypted_snapshot)
     if require_enabled:
         ready, reason = gateway_configuration_status(site_setting)
         if not ready:
@@ -119,3 +121,19 @@ def get_payment_gateway(site_setting=None, *, require_enabled: bool = True, prov
             timeout=int(getattr(settings, "PAYMENT_GATEWAY_HTTP_TIMEOUT", 15) or 15),
         ))
     raise PaymentGatewayError("درگاه پرداخت انتخاب‌شده پشتیبانی نمی‌شود.")
+
+
+def get_payment_gateway_for_attempt(encrypted_snapshot: str) -> BasePaymentGateway:
+    """Build Verify client from the encrypted config captured at Request time."""
+    from website.payment_secret_storage import decrypt_payment_config
+
+    try:
+        config = decrypt_payment_config(encrypted_snapshot)
+        return ZarinPalGateway(ZarinPalConfig(
+            merchant_id=str(config["merchant_id"]),
+            sandbox=bool(config["sandbox"]),
+            currency=str(config["currency"]),
+            timeout=int(getattr(settings, "PAYMENT_GATEWAY_HTTP_TIMEOUT", 15) or 15),
+        ))
+    except (ImproperlyConfigured, KeyError, TypeError, ValueError) as exc:
+        raise PaymentGatewayError("تنظیمات رمز‌شدهٔ همین تلاش پرداخت در دسترس نیست؛ نیازمند تطبیق اپراتور است.") from exc
