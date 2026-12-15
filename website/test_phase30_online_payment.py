@@ -120,6 +120,16 @@ class Phase30OnlinePaymentTests(TestCase):
         self.assertTrue(payment.authority)
         self.assertTrue(payment.callback_token)
 
+    def test_gateway_payment_respects_admin_maximum_amount(self):
+        self.site.online_payment_maximum_toman = 1
+        self.site.save(update_fields=["online_payment_maximum_toman"])
+        response = self.client.post(
+            reverse("website:quote_gateway_start", args=[self.order.public_token]),
+            {"payment_kind": "deposit"},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Payment.objects.filter(method="gateway").exists())
+
     def test_cancelled_callback_does_not_mark_payment_paid(self):
         self._start()
         payment = Payment.objects.get()

@@ -45,11 +45,12 @@ class Phase50AAdminCommandCenterTests(TestCase):
         response = self.client.get(reverse("admin:website_sitesetting_payment_setup"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "راه‌اندازی پرداخت آنلاین زرین‌پال")
-        self.assertContains(response, "ZARINPAL_MERCHANT_ID")
+        self.assertContains(response, "تنظیمات درگاه پرداخت زرین‌پال")
+        self.assertContains(response, "شناسه پذیرنده زرین‌پال")
         self.assertContains(response, "Sandbox")
         self.assertContains(response, "پیش‌فاکتور خدمات")
         self.assertContains(response, "محصولات فروشگاه")
+        self.assertContains(response, "ذخیره تنظیمات درگاه")
         self.assertNotContains(response, "5a93b2e4")
         self.assertNotContains(response, "ZARINPAL_ACCESS_TOKEN")
 
@@ -68,6 +69,7 @@ class Phase50AAdminCommandCenterTests(TestCase):
         response = self.client.get(reverse("phase50_admin_command_center"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "مرکز مالی، فروش و عملیات")
+        self.assertContains(response, reverse("admin:website_sitesetting_payment_setup"))
         self.assertContains(response, "فروش")
         self.assertContains(response, "خزانه‌داری")
         self.assertContains(response, "حسابداری و دفاتر موجود")

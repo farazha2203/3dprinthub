@@ -1521,3 +1521,7 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Added a reusable integration kit with safe env sample, setup/dependency/infrastructure guide and acceptance matrix.
 - Prevented late Verify from overriding a cancelled Payment/Order or creating a ledger credit; block new attempts while provider outcome awaits reconciliation; base stale-attempt expiry on last update rather than creation time.
 - Focused ZarinPal/payment/Admin/Store suite: 56/56 PASS on Django 6.0.7 with an in-memory SQLite test database; no real payment or Production mutation.
+## 2026-12-15 — Admin-managed ZarinPal settings (Local, not deployed)
+- Added a dedicated Admin form for Merchant ID, limits, currency, fee display, Sandbox and gateway enable/default settings; Merchant ID is encrypted at rest and masked in the UI.
+- Added server-side maximum payment amount checks for service and Store checkout; fee percentage is informational and does not alter checkout totals.
+- Added migration 0031 and focused regressions (65/65 payment/Admin/Store tests pass). Production remains unchanged and Merchant ID is not configured.

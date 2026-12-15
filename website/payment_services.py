@@ -97,6 +97,9 @@ def start_quote_gateway_payment(*, quote: Quote, payment_kind: str, request, sit
         minimum = int(getattr(site_setting, "online_payment_minimum_toman", 0) or 0)
         if minimum and amount < minimum:
             raise PaymentFlowError(f"حداقل مبلغ پرداخت آنلاین {minimum:,} تومان است.")
+        maximum = getattr(site_setting, "online_payment_maximum_toman", None)
+        if maximum and amount > int(maximum):
+            raise PaymentFlowError(f"حداکثر مبلغ پرداخت آنلاین {int(maximum):,} تومان است؛ با پشتیبانی تماس بگیرید.")
 
         duplicate = locked_quote.payments.filter(
             method="gateway",

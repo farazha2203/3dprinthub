@@ -118,10 +118,9 @@ class SiteSettingAdmin(admin.ModelAdmin):
         ("پرداخت", {
             "fields": (
                 "payment_card_number", "payment_card_holder", "default_deposit_percent",
-                "online_payment_enabled", "online_payment_provider", "online_payment_title",
-                "online_payment_minimum_toman", "payment_gateway_status",
+                "payment_gateway_status",
             ),
-            "description": "گزینه پرداخت آنلاین فقط وقتی نمایش داده می‌شود که تنظیم محیط، شناسه پذیرنده و این سوییچ همگی آماده باشند. کلید پذیرنده در این صفحه ذخیره یا نمایش داده نمی‌شود.",
+            "description": "تنظیمات کامل و امن زرین‌پال، از جمله شناسه پذیرنده، مبلغ، واحد و حالت تست، در صفحه اختصاصی راه‌اندازی درگاه انجام می‌شود.",
         }),
         ("SEO", {"fields": ("meta_title", "meta_description")}),
     )
@@ -143,7 +142,7 @@ class SiteSettingAdmin(admin.ModelAdmin):
         ready, reason = gateway_configuration_status(obj)
         if not ready:
             return format_html('<span style="color:#b91c1c;font-weight:700">آماده نیست</span><span> — {}</span>', reason)
-        mode = "Sandbox" if bool(getattr(settings, "ZARINPAL_SANDBOX", False)) else "حالت پذیرنده"
+        mode = "Sandbox" if bool(getattr(obj, "online_payment_sandbox", True)) else "حالت پذیرنده"
         return format_html('<span style="color:#15803d;font-weight:700">آماده اتصال</span><span> — {}</span>', mode)
 
     @admin.display(description="وضعیت تلگرام")
@@ -161,16 +160,66 @@ class SiteSettingAdmin(admin.ModelAdmin):
         ] + super().get_urls()
 
     def payment_setup_view(self, request):
-        from django.shortcuts import render
+        from django.shortcuts import redirect, render
         from .payment_gateways.registry import gateway_setup_status
+        from .forms_payment_admin import ZarinPalAdminSettingsForm
 
-        if not self.has_view_or_change_permission(request):
+        if not self.has_change_permission(request):
             from django.core.exceptions import PermissionDenied
             raise PermissionDenied
+        setting = SiteSetting.objects.order_by("pk").first()
+        existing_merchant = bool(setting and setting.online_payment_merchant_encrypted)
+        initial = {
+            "gateway_name": getattr(setting, "online_payment_title", "پرداخت امن آنلاین"),
+            "description": getattr(setting, "online_payment_description", "درگاه پرداخت آنلاین زرین‌پال"),
+            "minimum_toman": getattr(setting, "online_payment_minimum_toman", 1000),
+            "maximum_toman": getattr(setting, "online_payment_maximum_toman", None),
+            "currency": getattr(setting, "online_payment_currency", "IRT"),
+            "fee_percent": getattr(setting, "online_payment_fee_percent", "1.00"),
+            "enabled": bool(setting and setting.online_payment_enabled),
+            "sandbox": getattr(setting, "online_payment_sandbox", True),
+            "is_default": bool(setting and setting.online_payment_is_default),
+        }
+        form = ZarinPalAdminSettingsForm(
+            request.POST or None,
+            initial=initial,
+            actor=request.user,
+            existing_merchant=existing_merchant,
+        )
+        if request.method == "POST" and form.is_valid():
+            if setting is None:
+                setting = SiteSetting()
+            values = form.cleaned_data
+            setting.online_payment_title = values["gateway_name"]
+            setting.online_payment_description = values["description"]
+            setting.online_payment_minimum_toman = values["minimum_toman"]
+            setting.online_payment_maximum_toman = values["maximum_toman"]
+            setting.online_payment_currency = values["currency"]
+            setting.online_payment_fee_percent = values["fee_percent"]
+            setting.online_payment_enabled = values["enabled"]
+            setting.online_payment_sandbox = values["sandbox"]
+            setting.online_payment_is_default = values["is_default"]
+            if values["clear_merchant_id"]:
+                setting.online_payment_merchant_encrypted = ""
+            elif values["merchant_id"]:
+                setting.set_online_payment_merchant_id(values["merchant_id"])
+            setting.save()
+            changed_fields = [
+                "online_payment_title", "online_payment_description", "online_payment_minimum_toman",
+                "online_payment_maximum_toman", "online_payment_currency", "online_payment_fee_percent",
+                "online_payment_enabled", "online_payment_sandbox", "online_payment_is_default",
+                "online_payment_merchant_encrypted",
+            ]
+            self.log_change(request, setting, {"changed": {"fields": changed_fields}})
+            self.message_user(request, "تنظیمات درگاه ذخیره شد. شناسه پذیرنده به‌صورت رمز‌شده نگهداری می‌شود.", level=messages.SUCCESS)
+            return redirect("admin:website_sitesetting_payment_setup")
         context = {
             **self.admin_site.each_context(request),
-            "title": "راه‌اندازی پرداخت آنلاین زرین‌پال",
-            "setup": gateway_setup_status(SiteSetting.objects.first()),
+            "title": "تنظیمات درگاه پرداخت زرین‌پال",
+            "setup": gateway_setup_status(setting),
+            "form": form,
+            "merchant_mask": gateway_setup_status(setting).get("merchant_mask", "ثبت نشده"),
+            "merchant_configured": gateway_setup_status(setting).get("merchant_configured", False),
             "site_settings_url": reverse("admin:website_sitesetting_changelist"),
             "opts": self.model._meta,
         }

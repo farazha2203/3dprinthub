@@ -8,6 +8,7 @@ from django.db.models import Count, F, Sum
 from django.utils import timezone
 
 from website.models import Payment, PaymentLedgerEntry, SiteSetting
+from website.payment_gateways.registry import gateway_setup_status
 from website.payment_services import payment_gateway_status
 
 
@@ -20,6 +21,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         site = SiteSetting.objects.first()
         ready, reason = payment_gateway_status(site)
+        gateway_setup = gateway_setup_status(site)
         failures = []
         warnings = []
 
@@ -52,7 +54,7 @@ class Command(BaseCommand):
             authority="",
         ).count()
 
-        if bool(getattr(settings, "PAYMENT_GATEWAY_ENABLED", False)) and not ready:
+        if site and site.online_payment_enabled and not ready:
             failures.append(reason)
         if paid_without_ref:
             failures.append(f"{paid_without_ref} پرداخت آنلاین موفق بدون کد پیگیری وجود دارد.")
@@ -70,11 +72,9 @@ class Command(BaseCommand):
             failures.append(f"{callback_without_authority} Callback آنلاین بدون Authority ذخیره شده است.")
         if stale_pending:
             warnings.append(f"{stale_pending} پرداخت آنلاین قدیمی هنوز در انتظار یا Verify است.")
-        if not bool(getattr(settings, "PAYMENT_GATEWAY_ENABLED", False)):
-            warnings.append("درگاه آنلاین در .env غیرفعال است.")
-        if site and not site.online_payment_enabled:
-            warnings.append("درگاه آنلاین در تنظیمات سایت غیرفعال است.")
-        if bool(getattr(settings, "ZARINPAL_SANDBOX", False)):
+        if not (site and site.online_payment_enabled):
+            warnings.append("درگاه آنلاین در تنظیمات پنل غیرفعال است.")
+        if gateway_setup["sandbox"]:
             warnings.append("زرین‌پال در حالت Sandbox است.")
 
         metrics = {

@@ -152,6 +152,14 @@ def gateway_start_view(request, order_number):
     if not ready:
         messages.error(request, reason)
         return redirect("store:order_detail", order_number=order.order_number)
+    minimum = int(getattr(setting, "online_payment_minimum_toman", 0) or 0)
+    maximum = getattr(setting, "online_payment_maximum_toman", None)
+    if minimum and order.total_amount < minimum:
+        messages.error(request, f"حداقل مبلغ پرداخت آنلاین {minimum:,} تومان است؛ روش پرداخت دیگری را انتخاب کنید.")
+        return redirect("store:order_detail", order_number=order.order_number)
+    if maximum and order.total_amount > int(maximum):
+        messages.error(request, f"حداکثر مبلغ پرداخت آنلاین {int(maximum):,} تومان است؛ روش پرداخت دیگری را انتخاب کنید.")
+        return redirect("store:order_detail", order_number=order.order_number)
 
     with transaction.atomic():
         order = StoreOrder.objects.select_for_update().get(pk=order.pk)

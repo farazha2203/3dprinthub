@@ -2760,3 +2760,12 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Root cause:** Callback initiation changed terminal Payment state to `verifying` without preserving its prior state; settlement only rechecked the Order, and stale-attempt expiry used attempt creation time rather than last activity.
 **Correction:** Preserve terminal Payment state during provider Verify. A late successful Verify is stored as `verified_payment_terminal` for Finance reconciliation without ledger credit; unresolved holds block another charge. Expiry now uses `updated_at`, which is refreshed when verification begins. Terminal Orders are also rejected by new checkout attempts.
 **Verification:** Added cancellation-during-Verify and old-created/recently-updated verifying regressions; both pass in the focused payment/Admin/Store suite.
+## 2026-12-15 — ZarinPal credential entry moved to Admin form
+
+**Status:** IMPLEMENTED / LOCAL_TESTED in PR #84 worktree; not deployed.
+
+**Supersedes:** The older Phase50.A3 and Phase30 notes directing the owner to place `ZARINPAL_MERCHANT_ID` in Host environment. That was the former setup contract and is no longer the requested operator workflow.
+
+**Correct flow:** Enter Merchant ID and gateway options at `/admin/website/sitesetting/payment-setup/`. The Admin form encrypts Merchant ID with AES-GCM before database storage, masks it on read, preserves it when left blank, and supports explicit clearing. The stable Django `SECRET_KEY` remains an infrastructure secret because it encrypts/decrypts the stored value; the owner does not enter Merchant ID into a source or environment file. Legacy environment fallback is only for compatibility.
+
+**Verification:** 65 focused payment/Admin/provider/Store tests pass; Django check passes with known Google/CKEditor/Realtime warnings; migrations show no drift; `pip check` and `git diff --check` pass. Merchant ID was not entered; Production was not changed. Before rollout refresh quota and rollback proof on the dedicated tunnel. After deployment, enter the owner credential through the Admin page and run Sandbox checkout/callback/Verify/receipt/ledger/fulfillment acceptance. Keep live activation separately gated.

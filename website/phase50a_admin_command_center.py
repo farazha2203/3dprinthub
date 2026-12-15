@@ -57,6 +57,7 @@ def phase50_admin_command_center(request):
     )
     from store.phase50_commerce_policy import StorePaymentSettings
     from website.models import Payment, SiteSetting
+    from website.payment_gateways.registry import gateway_setup_status
     from website.payment_services import payment_gateway_status
 
     service_pending = Payment.objects.filter(status__in=["pending", "awaiting_review"]).count()
@@ -70,20 +71,19 @@ def phase50_admin_command_center(request):
 
     site_setting = SiteSetting.objects.first()
     gateway_ready, gateway_reason = payment_gateway_status(site_setting)
+    gateway_setup = gateway_setup_status(site_setting)
     gateway_provider = str(
         getattr(site_setting, "online_payment_provider", "")
         or getattr(settings, "PAYMENT_GATEWAY_PROVIDER", "zarinpal")
         or "zarinpal"
     ).strip()
-    gateway_enabled = bool(getattr(settings, "PAYMENT_GATEWAY_ENABLED", False))
+    gateway_enabled = bool(site_setting and site_setting.online_payment_enabled)
     site_gateway_enabled = bool(
         site_setting and getattr(site_setting, "online_payment_enabled", False)
     )
-    merchant_configured = bool(
-        str(getattr(settings, "ZARINPAL_MERCHANT_ID", "") or "").strip()
-    )
-    gateway_currency = str(getattr(settings, "ZARINPAL_CURRENCY", "IRT") or "IRT").upper()
-    gateway_sandbox = bool(getattr(settings, "ZARINPAL_SANDBOX", False))
+    merchant_configured = bool(gateway_setup["merchant_configured"])
+    gateway_currency = str(gateway_setup["currency"])
+    gateway_sandbox = bool(gateway_setup["sandbox"])
 
     manual_settings = StorePaymentSettings.objects.order_by("pk").first()
     manual_destination_configured = bool(
@@ -192,6 +192,7 @@ def phase50_admin_command_center(request):
             "site_gateway_enabled": site_gateway_enabled,
             "provider": gateway_provider,
             "merchant_configured": merchant_configured,
+            "merchant_mask": gateway_setup["merchant_mask"],
             "currency": gateway_currency,
             "sandbox": gateway_sandbox,
             "manual_exists": manual_settings is not None,

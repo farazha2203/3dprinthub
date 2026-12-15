@@ -68,6 +68,9 @@
         {% if not phase50_payment_readiness.gateway_ready and phase50_payment_readiness.gateway_reason %}
         <p class="text-muted mb-0 mt-3">{{ phase50_payment_readiness.gateway_reason }}</p>
         {% endif %}
+        {% if perms.website.change_sitesetting %}
+        <p class="mt-3 mb-0"><a class="button default" href="{% url 'admin:website_sitesetting_payment_setup' %}">تنظیمات و اتصال زرین‌پال</a></p>
+        {% endif %}
         <p class="text-muted mb-0 mt-2">این پنل فقط وضعیت پیکربندی را نشان می‌دهد و هیچ Merchant ID، شماره کارت، شبا یا شماره حسابی نمایش نمی‌دهد.</p>
     </section>
 

@@ -155,9 +155,46 @@ class SiteSetting(models.Model):
         default="پرداخت امن آنلاین",
         verbose_name="عنوان نمایش درگاه",
     )
+    online_payment_description = models.CharField(
+        max_length=255,
+        default="درگاه پرداخت آنلاین زرین‌پال",
+        verbose_name="توضیحات درگاه",
+    )
     online_payment_minimum_toman = models.PositiveIntegerField(
         default=1000,
         verbose_name="حداقل مبلغ پرداخت آنلاین به تومان",
+    )
+    online_payment_maximum_toman = models.PositiveBigIntegerField(
+        blank=True,
+        null=True,
+        verbose_name="حداکثر مبلغ پرداخت آنلاین به تومان",
+        help_text="خالی یعنی بدون سقف اختصاصی سایت؛ سقف درگاه همچنان برقرار است.",
+    )
+    online_payment_fee_percent = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=Decimal("1.00"),
+        verbose_name="نرخ کارمزد درگاه (درصد)",
+        help_text="برای گزارش و تنظیمات؛ به مبلغ مشتری اضافه نمی‌شود.",
+    )
+    online_payment_is_default = models.BooleanField(
+        default=False,
+        verbose_name="روش پیش‌فرض پرداخت آنلاین باشد؟",
+    )
+    online_payment_sandbox = models.BooleanField(
+        default=True,
+        verbose_name="حالت تست (Sandbox)",
+    )
+    online_payment_currency = models.CharField(
+        max_length=8,
+        choices=[("IRT", "تومان (IRT)"), ("IRR", "ریال (IRR)")],
+        default="IRT",
+        verbose_name="واحد مبلغ درگاه",
+    )
+    online_payment_merchant_encrypted = models.TextField(
+        blank=True,
+        editable=False,
+        verbose_name="شناسه پذیرنده رمز‌شده",
     )
     address = models.TextField(blank=True, verbose_name="آدرس")
     working_hours = models.CharField(max_length=150, blank=True, verbose_name="ساعت کاری")
@@ -179,6 +216,18 @@ class SiteSetting(models.Model):
 
     def __str__(self):
         return self.brand_name
+
+    def set_online_payment_merchant_id(self, merchant_id: str) -> None:
+        from .payment_secret_storage import encrypt_gateway_secret
+
+        self.online_payment_merchant_encrypted = encrypt_gateway_secret(merchant_id)
+
+    def get_online_payment_merchant_id(self) -> str:
+        if not self.online_payment_merchant_encrypted:
+            return ""
+        from .payment_secret_storage import decrypt_gateway_secret
+
+        return decrypt_gateway_secret(self.online_payment_merchant_encrypted)
 
 
 class Material(models.Model):

@@ -1207,3 +1207,10 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Focused payment/Admin/Store suite: 56/56 PASS on Django 6.0.7 with in-memory SQLite.
 - [ ] Verify current vendor contract in official docs and merchant panel before each new deployment; official docs were not machine-readable in the 2026-12-15 check.
 - [ ] Continue target-DB concurrency, complete Store/service fulfilment, G0-G6 acceptance, capacity/rollback and release verification. Keep live gateway disabled.
+
+## 2026-12-15 — Admin-entered ZarinPal configuration
+- [x] Add an authenticated Admin setup form matching the owner-provided gateway fields; store the Merchant ID encrypted at rest and never render its raw value.
+- [x] Validate required credential/limits/mode, support blank-preserve and explicit clear, retain manual payment paths, and enforce configured maximums in checkout services.
+- [x] Keep Sandbox as default; document that fee percent is currently informational and does not change customer totals.
+- [x] Focused payment/Admin/Store regressions: 65/65; Django check, migration drift, dependency and diff checks pass (existing optional dependency warnings remain).
+- [ ] Push/review PR #84; deploy only after fresh Host quota and rollback reserves pass; configure the Merchant ID after the Admin page is deployed; perform isolated Sandbox UAT before separate live-activation authorization.
