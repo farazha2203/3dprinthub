@@ -1229,3 +1229,10 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Complete required review and deploy PR #84 with verified rollback capacity; enter Merchant ID from Admin only after deployment.
 - [ ] Run Admin-configured Sandbox UAT for both Store and service payments; implement and verify separate Live activation workflow before customer real payments.
 - [ ] Continue remaining payment security/concurrency gates and G0-G6 acceptance.
+## 2026-12-15 — Payment review hardening follow-up
+- [x] Make normal Admin settings reject Sandbox-off even when online payments remain disabled.
+- [x] Allow safe Admin re-entry of the same Merchant ID to re-encrypt SiteSetting under a rotated current `SECRET_KEY`; preserve encrypted pending-attempt snapshot compatibility.
+- [x] Add focused regressions for disabled-Live configuration rejection and same-credential key rotation.
+- [x] Run pinned-version regressions: Admin 11/11 and combined payment/Admin/Provider/Store 60/60; Django check, migration drift and pip dependency checks pass with known warnings.
+- [ ] Update PR #84 review evidence and finish remaining independent payment/security review.
+- [ ] Keep merge/deploy gated by fresh quota/rollback evidence; enter Merchant ID only via Admin after rollout and run Sandbox UAT before Live workflow acceptance.

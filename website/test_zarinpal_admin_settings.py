@@ -108,6 +108,15 @@ class ZarinPalAdminSettingsTests(TestCase):
         self.assertEqual(self.site.online_payment_merchant_encrypted, "")
         self.assertFalse(self.site.online_payment_enabled)
 
+    def test_regular_settings_form_cannot_store_live_mode_even_when_gateway_is_disabled(self):
+        response = self._post(sandbox="", enabled="")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "حالت Live فقط از گردش مجزای فعال‌سازی قابل تنظیم است")
+        self.site.refresh_from_db()
+        self.assertTrue(self.site.online_payment_sandbox)
+        self.assertFalse(self.site.online_payment_enabled)
+        self.assertEqual(self.site.online_payment_merchant_encrypted, "")
+
     def test_admin_database_configuration_works_without_environment_merchant_or_enable_flag(self):
         self.site.set_online_payment_merchant_id("merchant-secret-test-1234")
         self.site.online_payment_enabled = True
@@ -154,3 +163,22 @@ class ZarinPalAdminSettingsTests(TestCase):
             SECRET_KEY_FALLBACKS=["previous-stable-key-for-rotation-test"],
         ):
             self.assertEqual(decrypt_gateway_secret(ciphertext), "merchant-rotation-test-1234")
+
+    def test_reentering_same_admin_credential_reencrypts_it_with_rotated_secret_key(self):
+        from website.payment_secret_storage import decrypt_gateway_secret
+
+        old_key = "previous-stable-key-for-admin-reencryption-test"
+        new_key = "new-stable-key-for-admin-reencryption-test"
+        merchant_id = "merchant-same-value-rotation-1234"
+        with override_settings(SECRET_KEY=old_key):
+            self.site.set_online_payment_merchant_id(merchant_id)
+            self.site.save()
+            old_ciphertext = self.site.online_payment_merchant_encrypted
+
+        with override_settings(SECRET_KEY=new_key, SECRET_KEY_FALLBACKS=[old_key]):
+            self.client.force_login(self.admin)
+            response = self._post(merchant_id=merchant_id)
+            self.assertRedirects(response, self.url, fetch_redirect_response=False)
+            self.site.refresh_from_db()
+            self.assertNotEqual(self.site.online_payment_merchant_encrypted, old_ciphertext)
+            self.assertEqual(decrypt_gateway_secret(self.site.online_payment_merchant_encrypted), merchant_id)

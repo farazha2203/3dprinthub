@@ -1,7 +1,6 @@
 from django import forms
 from django.conf import settings
 from django.contrib import admin, messages
-from django.core.exceptions import ImproperlyConfigured
 from django.db import models
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
@@ -212,12 +211,9 @@ class SiteSettingAdmin(admin.ModelAdmin):
             if values["clear_merchant_id"]:
                 setting.online_payment_merchant_encrypted = ""
             elif values["merchant_id"]:
-                try:
-                    existing_merchant = setting.get_online_payment_merchant_id()
-                except ImproperlyConfigured:
-                    existing_merchant = ""
-                if values["merchant_id"] != existing_merchant:
-                    setting.set_online_payment_merchant_id(values["merchant_id"])
+                # Re-entering the same credential is the explicit Admin action
+                # for re-encrypting it after a planned SECRET_KEY rotation.
+                setting.set_online_payment_merchant_id(values["merchant_id"])
             setting.save()
             field_map = {
                 "online_payment_title": "gateway_name", "online_payment_description": "description",

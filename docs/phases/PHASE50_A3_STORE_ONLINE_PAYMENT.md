@@ -4,6 +4,8 @@
 
 **Credential configuration correction (2026-12-15):** the candidate Admin-managed setup in PR #84 supersedes older notes below that instructed entering Merchant ID in Host `.env`. Owner enters Merchant ID only through Admin after that UI/migrations are deployed; it is encrypted in SiteSetting and snapshots. Current Production does not serve the setup route yet. No credential has been entered. The normal Admin form keeps Live disabled; the separate Live authorization flow remains unimplemented.
 
+**Security review follow-up (2026-12-15):** the regular settings form now rejects Sandbox-off even when gateway enablement is false. Re-entering the same Merchant ID through Admin re-encrypts SiteSetting with the current key during planned rotation. Admin regressions 11/11 and combined payment/Admin/Provider/Store tests 60/60 pass on pinned Django 6.0.7 and in-memory SQLite; Production is unchanged.
+
 ## Requested delta
 
 Connect the existing Store checkout to the approved ZarinPal adapter, preserve bank transfer, verify the final result server-to-server, and complete the order receipt/fulfillment cycle exactly once.

@@ -2783,3 +2783,14 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Observed:** cPanel StatsBar HTTPS request to `127.0.0.1:2083` failed certificate hostname validation. The account-level `uapi --user=sfkilvrs` command failed because the Host bridge operator is not privileged to setuid.
 **Root cause:** attempted read mechanisms do not provide an authenticated account-level cPanel context from this shell.
 **Handling:** no TLS verification bypass, credential extraction, or quota inference from `df`. Keep the prior last-successful exact quota (~27.8 MiB free) as historical evidence only and mark current quota unverified. Retry via a valid authenticated read-only cPanel session or supported project-owned UAPI flow; preserve rollback backups and do not deploy until the required reserve is freshly proven.
+## 2026-12-15 — Admin gateway settings allowed a disabled Live mode selection
+**Observed:** regular Admin validation rejected only the combination enabled + Sandbox off; an operator could save Sandbox off while keeping online payments disabled.
+**Root cause:** environment validation was conditional on the payment enable checkbox rather than on the ordinary form boundary.
+**Fix:** reject Sandbox-off on every regular Admin save and direct operators to the separately implemented Live flow. Add a regression for disabled gateway + Sandbox off.
+**Verification:** Admin settings suite 11/11 and combined payment/Admin/Provider/Store suite 60/60 pass on pinned Django 6.0.7 with in-memory SQLite. Production remains unchanged and payment enablement is not altered.
+
+## 2026-12-15 — Re-entering an unchanged credential did not rotate stored ciphertext
+**Observed:** Admin skipped encryption when entered Merchant ID equaled the decrypted stored value, so the documented re-entry procedure could not replace ciphertext encrypted under an old `SECRET_KEY`.
+**Root cause:** the view compared plaintext values and treated an explicit nonblank Admin submission as a no-op.
+**Fix:** always re-encrypt any nonblank submitted credential with the current key; blank continues to preserve it. Added a key-rotation regression using old-key fallback.
+**Verification:** same-credential rotation regression passes in Admin suite 11/11; combined payment/Admin/Provider/Store suite passes 60/60 on pinned Django 6.0.7. No Production credential or setting was touched.

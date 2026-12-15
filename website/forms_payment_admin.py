@@ -24,7 +24,12 @@ class ZarinPalAdminSettingsForm(forms.Form):
         help_text="نرخ ثبت‌شده برای گزارش است و به مبلغ پرداخت مشتری افزوده نمی‌شود.",
     )
     enabled = forms.BooleanField(label="درگاه فعال باشد؟", required=False)
-    sandbox = forms.BooleanField(label="حالت تست (Sandbox)", required=False, initial=True)
+    sandbox = forms.BooleanField(
+        label="حالت تست (Sandbox)",
+        required=False,
+        initial=True,
+        help_text="این فرم فقط تنظیمات Sandbox را ذخیره می‌کند؛ تغییر به Live از گردش مجزای فعال‌سازی انجام خواهد شد.",
+    )
     is_default = forms.BooleanField(label="روش پیش‌فرض پرداخت آنلاین باشد؟", required=False)
     merchant_id = forms.CharField(
         label="شناسه پذیرنده زرین‌پال (Merchant ID)",
@@ -70,6 +75,8 @@ class ZarinPalAdminSettingsForm(forms.Form):
         )
         if cleaned.get("enabled") and not merchant_will_exist:
             self.add_error("merchant_id", "برای فعال‌کردن درگاه ابتدا شناسه پذیرنده را ثبت کنید.")
+        if not cleaned.get("sandbox"):
+            self.add_error("sandbox", "حالت Live فقط از گردش مجزای فعال‌سازی قابل تنظیم است؛ این فرم باید در حالت Sandbox بماند.")
         if cleaned.get("enabled") and not cleaned.get("sandbox"):
             self.add_error("enabled", "فعال‌سازی پرداخت واقعی از این فرم مجاز نیست؛ حالت واقعی فقط پس از تکمیل آزمون Sandbox و فرایند مجزای فعال‌سازی قابل استفاده است.")
         return cleaned

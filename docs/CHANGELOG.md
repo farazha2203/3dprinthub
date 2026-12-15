@@ -1540,3 +1540,7 @@ Verification refresh: **51/51** Admin/service/Store focused tests pass after rot
 - Reworked the cross-site adapter example to consume Admin-stored configuration in memory rather than read Merchant ID from environment variables.
 - Removed the Merchant ID variable from `.env.example`; described encrypted storage, per-attempt snapshots and separate Live activation requirements.
 - Updated PR #84 only; no runtime source or Production settings changed.
+## 2026-12-15 — ZarinPal Admin review hardening
+- Regular Admin saves now reject Sandbox-off configuration whether or not online payments are enabled; Live requires a separate flow.
+- Re-entering the existing Merchant ID re-encrypts it using the current Django key, enabling the documented planned rotation flow while preserving blank-to-keep.
+- Added regressions and corrected key-rotation guidance. Pinned Django 6.0.7 verification: Admin 11/11, combined payment/Admin/Provider/Store 60/60, migration drift none, Django check passed with known warnings, and `pip check` clean.
