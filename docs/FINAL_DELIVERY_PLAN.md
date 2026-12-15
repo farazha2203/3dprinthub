@@ -9,24 +9,24 @@
 
 - مخزن: `https://github.com/farazha2203/3dprinthub`
 - شاخه کاری پرداخت: `codex/zarinpal-sandbox-uat-status-20261214`
-- آخرین SHA مستندات Candidate: `a3709044e53f837e5f0d09d021c08d10c8588e78`; سورس و Runner در `8e2cdb8e64b1d005583b520ec7e33954f27e3a34` هستند.
-- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، باز و قابل ادغام از نظر Git؛ CI روی SHA `a3709044` سبز است. Sourcery به علت بزرگی diff بررسی نکرد؛ بازبینی مستقل محدود موردی نیافت اما تأیید GitHub ثبت نشده است. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط از Admin وارد می‌شوند.
+- آخرین SHA مستندات Candidate: `3aed5dd1bbcdef0bc95ce0859970f805e6e5602f`; سورس و Runner در `8e2cdb8e64b1d005583b520ec7e33954f27e3a34` هستند.
+- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، باز و `CLEAN` از نظر Git؛ CI دقیق روی SHA مستندات `3aed5dd1` موفق است (78 تست و checkهای workflow). Sourcery به علت بزرگی diff بررسی نکرد؛ بازبینی مستقل محدود موردی نیافت اما تأیید reviewer در GitHub ثبت نشده است. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط از Admin وارد می‌شوند.
 - مستندات مأموریت: PR #80 پس از مشخص‌شدن اینکه `AGENTS.md` آن بر پایه قدیمی است، بسته شد تا قواعد جاری main عقب نرود. چهار راهنمای مستندات به‌صورت انتخابی و با حفظ AGENTS جاری در [PR #86](https://github.com/farazha2203/3dprinthub/pull/86) روی `main` ثبت شده‌اند؛ PR #86 باز و بدون CI check است.
 - Production، فقط‌خواندنی تأییدشده از تونل اختصاصی: `/home/sfkilvrs/3dprinthub`، شاخه `release/phase50-a2j-hero-20260915`، SHA `73087f04adff86a07aaaaf84c79cc0c357015227`؛ فایل ثبت‌نشده `stderr.log.20261214.gz` حفظ شود.
 - رابط پنل تنظیم زرین‌پال در Candidate: `/admin/website/sitesetting/payment-setup/`. در Production هنوز این Route شناخته نمی‌شود و به `/admin/` برمی‌گردد؛ پس مالک فعلاً نمی‌تواند از آن استفاده کند.
 - Merchant ID و تمام گزینه‌های کسب‌وکاری درگاه باید از فرم Admin وارد شوند و به‌صورت رمز‌شده در SiteSetting ذخیره شوند. این اطلاعات نباید در فایل پروژه، `.env`، Git، لاگ یا چت قرار گیرند. کلید رمزنگاری اصلی برنامه، `DJANGO_SECRET_KEY`، فقط یک راز زیرساختی در secret store است و کاربر آن را در فرم درگاه وارد نمی‌کند.
 - مسیر Qt ویندوز و وابستگی‌های آن که مالک محافظت کرده خارج از دامنه این عملیات است؛ RDP نیز استفاده نمی‌شود. Worktree کثیف اصلی reset، clean یا stage نمی‌شود.
-- فقط تونل اختصاصی 3DPrintHub مجاز است. هیچ تغییر Production تا اثبات سهمیه تازه، نسخه پشتیبان/rollback سالم و گیت‌های Runner انجام نشود. بررسی فعلی `df` فقط ظرفیت فایل‌سیستم را می‌سنجد و سهمیه cPanel نیست؛ ابزار `quota` روی Host نصب نیست. cPanel در مرورگر اکنون فرم ورود نشان می‌دهد؛ تا ورود مجاز، سهمیه فعلی تأیید نشده است. آخرین خوانش دقیق تاریخی حدود 27.8 MiB آزاد و کمتر از reserveهای 32/48 MiB بود.
+- فقط تونل اختصاصی 3DPrintHub مجاز است. هیچ تغییر Production تا اثبات سهمیه تازه، نسخه پشتیبان/rollback سالم و گیت‌های Runner انجام نشود. خوانش UAPI از تونل در 2026-12-15 برابر 29,138,944 بایت (27.79 MiB) فضای آزاد بود؛ کمتر از حداقل 48 MiB Runner. هیچ backupی حذف و هیچ عملیات Deploy/Reserve انجام نشده است.
 
 ## ماتریس G0–G6
 
 | بخش | وضعیت | شواهد فعلی | کار لازم برای بستن |
 |---|---|---|---|
 | G0 — تطبیق خط مبنا | `IN_PROGRESS` | PR #84 روی شاخه مجزاست؛ Host روی `73087f04` است؛ راهنماهای PR #80 در Candidate تلفیق شده و owner precedence به `AGENTS.md` افزوده شد. PR #80 بسته و جانشین امن مستنداتی آن PR #86 روی `main` باز است. | CI/review و ادغام PR #86؛ manifest شاخه اصلی و Worktreeهای مالک با حفظ WIP؛ تعیین تکلیف PR #84 و lineage مقصد. |
-| G1 — آمادگی استقرار | `BLOCKED` | تونل و Host identity سالم‌اند؛ quota UAPI تازه 2,068,000,768/2,097,152,000 bytes مصرف و 29,151,232 bytes (~27.8 MiB) آزاد نشان می‌دهد، کمتر از 48 MiB gate. Runner دقیق جدید pushed و CI آن سبز است؛ PR code review نهایی هنوز نیست. | quota/reserve معتبر، review، backup/rollback کامل و تمام preflightها. |
+| G1 — آمادگی استقرار | `BLOCKED` | تونل و Host identity سالم‌اند؛ quota UAPI تازه 2,068,013,056/2,097,152,000 bytes مصرف و 29,138,944 bytes (27.79 MiB) آزاد نشان می‌دهد، کمتر از 48 MiB gate. Runner دقیق جدید pushed و CI آن سبز است؛ PR code review نهایی هنوز نیست. | quota/reserve معتبر، review، backup/rollback کامل و تمام preflightها. |
 | G2 — پنل و Design System | `IN_PROGRESS` | تنظیمات زرین‌پال و Readiness در PR #84 ساخته شده؛ Production Route را نمی‌شناسد. مستندات UI/UX خوانده شده‌اند. | پس از استقرار، مرورگر دسکتاپ/موبایل، RTL، دسترسی، خطا/موفقیت، Wizardها، ناوبری و صفحات خطادار بررسی و اصلاح شوند. |
 | G3 — فروش تا تحویل | `IN_PROGRESS` | Store و گردش سفارش خدمات/پیش‌فاکتور در کد موجودند؛ payment/receipt/fulfillment regression در Candidate پوشش دارد. | پذیرش end-to-end تازه برای هر دو مسیر با state واقعی و بررسی تولید، QC، ارسال، پنل مشتری و پرداخت دستی. |
-| G4 — پرداخت و سلامت مالی | `IN_PROGRESS` | CI دقیق `022b9a28` شامل 78 تست و check/migration/pip/diff سبز است؛ Local Sandbox E2E قبلی Store و Service سبز است. Production هنوز فرم را ندارد و Live در فرم عادی بسته است. | review مستقل؛ انتشار امن؛ ورود Merchant فقط از Admin؛ Sandbox E2E با credential واردشده از Admin؛ رسید، دفتر و idempotency؛ Live فقط پس از مجوز مستقل. |
+| G4 — پرداخت و سلامت مالی | `IN_PROGRESS` | CI دقیق `3aed5dd1` شامل 78 تست و check/migration/pip/diff سبز است؛ Local Sandbox E2E قبلی Store و Service سبز است. Production هنوز فرم را ندارد و Live در فرم عادی بسته است. | review مستقل؛ انتشار امن؛ ورود Merchant فقط از Admin؛ Sandbox E2E با credential واردشده از Admin؛ رسید، دفتر و idempotency؛ Live فقط پس از مجوز مستقل. |
 | G5 — SEO و عملکرد | `PLANNED` | الزام SEO-first و مستندات عمومی مشخص‌اند؛ ارزیابی جاری/معتبر این مأموریت ثبت نشده است. | audit صفحات عمومی/محصول، metadata/schema، crawl/privacy، mobile CWV و گزارش شواهد Lab/Field. |
 | G6 — پذیرش نهایی | `PLANNED` | PRها و محیط Production هنوز هم‌SHA نیستند؛ Acceptance Matrix کامل نشده است. | اجرای Matrix پایین، تعیین نسخه Release و rollback، استقرار از GitHub و تأیید Production با SHA دقیق. |
 

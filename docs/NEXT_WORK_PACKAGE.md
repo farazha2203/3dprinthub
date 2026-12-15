@@ -14,14 +14,14 @@
 
 - PR: [#84](https://github.com/farazha2203/3dprinthub/pull/84)
 - Branch: `codex/zarinpal-sandbox-uat-status-20261214`
-- آخرین SHA مستندات Candidate: `a3709044e53f837e5f0d09d021c08d10c8588e78` (کد/Runner: `8e2cdb8e64b1d005583b520ec7e33954f27e3a34`)
+- آخرین SHA مستندات Candidate: `3aed5dd1bbcdef0bc95ce0859970f805e6e5602f` (کد/Runner: `8e2cdb8e64b1d005583b520ec7e33954f27e3a34`)
 - Admin Route: `/admin/website/sitesetting/payment-setup/`
-- CI workflow: `.github/workflows/phase50-zarinpal-admin-ci.yml` — روی SHA مستندات جاری `a3709044` با 78 تست، check/migration/pip/diff، Runner allowlist/migration contract و Bash syntax موفق.
+- CI workflow: `.github/workflows/phase50-zarinpal-admin-ci.yml` — روی SHA مستندات جاری `3aed5dd1` با 78 تست، check/migration/pip/diff، Runner allowlist/migration contract و Bash syntax موفق.
 - Merchant ID در SiteSetting به‌صورت AES-GCM ذخیره می‌شود؛ مقدار خام در audit یا UI برگردانده نمی‌شود.
 - Snapshot رمز‌شده برای تلاش پرداخت Store و خدمات، callback/Verify را از تغییرات بعدی Admin مستقل می‌کند.
 - Sandbox از مسیر معمول Admin قابل خاموش‌کردن نیست و فعال‌سازی Live هنوز فرایند مستقل لازم دارد.
 - PR #84 آماده review است؛ بازبینی مستقل محدود موردی نیافت، اما تأیید review در GitHub هنوز ثبت نشده و Sourcery به علت diff بزرگ از بررسی خودداری کرد.
-- سهمیه تازه اکنون قابل تأیید نیست: مرورگر cPanel صفحه ورود را نشان می‌دهد. آخرین quota UAPI تاریخی 29,151,232 بایت (~27.8 MiB) آزاد بود و کمتر از reserve 48 MiB است. Production هنوز SHA `73087f04adff86a07aaaaf84c79cc0c357015227` است؛ آدرس فرم Admin هنوز به داشبورد برمی‌گردد.
+- خوانش تازه UAPI از تونل اختصاصی: 29,138,944 بایت (27.79 MiB) آزاد؛ کمتر از reserve اولیه 48 MiB Runner. Production هنوز SHA `73087f04adff86a07aaaaf84c79cc0c357015227` است؛ آدرس فرم Admin هنوز به داشبورد برمی‌گردد. backupها حفظ شده‌اند و Runner اجرا نشده است.
 - Runner دقیق و safety-contract test در SHA `8e2cdb8e` push شده و CI contract/Bash syntax موفق است: `scripts/host/phase50_zarinpal_admin_deploy.sh` و `scripts/host/test_phase50_zarinpal_admin_deploy.py`. Host migration/backup/restart/deploy هنوز انجام نشده است.
 
 ### اقدام‌های باقی‌مانده
