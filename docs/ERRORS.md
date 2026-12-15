@@ -2730,3 +2730,7 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Capacity gate:** cPanel UAPI reports 2,067,648,512 / 2,097,152,000 bytes used (29,503,488 bytes free, ~28.1 MiB), below the documented 32/48 MiB reserve probes. Keep all verified rollback copies; no cleanup/deploy was performed.
 
 **Prevention:** Keep MySQL timezone conversion out of admin list rendering where the shared Host lacks timezone tables. Verify exact routes in authenticated browser after deployment. Keep ZarinPal disabled until isolated Sandbox end-to-end acceptance.
+
+## 2026-12-15 — cPanel disk limit blocks deployment (reconfirmed)
+**Observed:** cPanel Tools reports Disk Usage 1.93/1.95 GB (98.61%) and nearing-limit warning. Opening details redirected to login because the session expired. Last exact quota API evidence was ~27.84 MiB free, under the 32/48 MiB reserve.
+**Correct handling:** do not log in by entering a credential in this expired browser session, deploy, or prune backups. Resume capacity work only through an authenticated permitted route and preserve rollback evidence.

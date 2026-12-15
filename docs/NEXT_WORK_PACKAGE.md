@@ -7,11 +7,12 @@ Scope: isolated payment acceptance, partial GitHub/Host reconciliation, and deli
 
 ## Verified state (2026-12-15)
 
-- PR #84: open/Draft, head `e9ff2c8ccc925c9c20eeed06495e043e257d1473`, mergeable, no GitHub status checks. Combined payment/Admin/Store regression passed 52/52, including late cancelled-order Verify, temporary Verify retry, and rejection without ledger credit. Store and service no-charge Sandbox E2E paths passed.
+- PR #84: open/Draft/mergeable, current head `8e254c79064b9aef99fb5b153918c6bf28ea99ee`. Latest focused Admin/service/Store regression passed 51/51; Store and service no-charge Sandbox E2E evidence remains valid for the earlier code path. No new Sandbox transaction was run after key-rotation/audit hardening.
 - PR #85 was open/Draft/mergeable with no status checks at `d4b186ec06b4b99e04d47e71439716035caf5269` immediately before this documentation-only push. Refresh its live head from GitHub after the push.
 - PR #80 is open/Draft. Its library docs are already present in the release worktree; its `AGENTS.md` adds a Remote Desktop requirement, conflicting with the owner's explicit prohibition. Do not import that file wholesale.
 - PRs #79, #64 and #65 remain open; current GitHub metadata reports them nonmergeable. Four stale marker-only CI probes (#25/#26/#28/#34) were closed without merging.
-- Fresh read-only Production source is `73087f04adff86a07aaaaf84c79cc0c357015227`; website migrations through 0030 and Store through 0044 are applied. cPanel StatsBar is 1,971/2,000 MB (~29 MB free), below the guarded reserve. Payment gateway remains disabled; do not deploy or delete backups on that evidence.
+- Last verified read-only Production source is `73087f04adff86a07aaaaf84c79cc0c357015227`; website migrations through 0030 and Store through 0044 are applied. cPanel Tools showed 1.93/1.95 GB (98.61%) with a near-limit warning; prior exact quota check showed ~27.84 MiB free, below the guarded reserve. Opening Disk Usage details expired the cPanel browser session; no re-login, deploy, or backup deletion occurred.
+- Merchant ID must be entered via the Admin UI after deploy, per owner instruction; it has not been entered anywhere. Standard settings form blocks live activation. Per-attempt encrypted config snapshots and `SECRET_KEY_FALLBACKS` rotation support were added to PR #84.
 - The owner's final Windows application and every possible related runtime/data dependency are strictly excluded from inspection, testing, inventory, comparison, editing and cleanup. No Remote Desktop. Keep work in isolated, in-scope web worktrees.
 
 ## Next executable sequence
@@ -27,5 +28,5 @@ Scope: isolated payment acceptance, partial GitHub/Host reconciliation, and deli
 - Never use Remote Desktop or another project's Host/tunnel.
 - Do not inspect or compare the protected Windows app, its checkout, or possible dependencies.
 - Do not stage canonical owner WIP, reset/clean worktrees, delete backups, or mutate Production/customer/payment state.
-- Do not put credentials in Git, logs, tests, documentation, database, or chat. Keep Production payments disabled until the documented live-activation gates are satisfied.
+- Do not put credentials in Git, logs, tests, documentation, or diagnostics. The owner explicitly wants Merchant ID stored encrypted through the Admin UI after deployment. Keep Production payments disabled until the documented live-activation gates are satisfied.
 - Continue independent work when a gate is blocked; record the exact blocker and evidence.

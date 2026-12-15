@@ -1213,3 +1213,9 @@ Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR 
 - [ ] Refresh production identity and cPanel reserve read-only; no deploy while reserve is below required probes.
 - [ ] Complete remaining payment edge cases and isolated end-to-end Store/service production-to-delivery acceptance.
 - [ ] Complete evidence-backed Admin, SEO/security/performance and G6 release matrix.
+
+## 2026-12-15 — ZarinPal owner workflow follow-up
+- [x] Make Admin UI the only requested Merchant ID entry point; encrypt at rest and mask on display.
+- [x] Bind new payment attempts to encrypted merchant/environment/currency snapshots; support planned key rotation; audit only actual changes.
+- [ ] Merge/release and deploy only after capacity and rollback reserve are proven.
+- [ ] Enter Merchant ID in Admin after deployment and run fresh Sandbox UAT; preserve separate live activation gate.

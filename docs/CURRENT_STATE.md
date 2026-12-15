@@ -1953,3 +1953,9 @@ Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR 
 - Production was not refreshed or changed. Last recorded Host runtime remains `73087f04adff86a07aaaaf84c79cc0c357015227`; last quota evidence is about 29 MiB free, below the 32/48 MiB deploy reserve. Gateway remains disabled and Merchant ID unset on Production; no live payment/refund was attempted.
 - Added the refreshed G0/G1 snapshot and exact remaining work to `docs/FINAL_DELIVERY_PLAN.md`. Goal is not complete: payment edge-case matrix, full fulfillment acceptance, Admin/SEO/security/performance audits, and release/Production evidence remain.
 - Exact next task: continue isolated payment edge-case and Store/service fulfillment tests; separately refresh read-only Host quota/identity and PR/check state before any release decision. Never clean owner WIP/backups to pass a gate.
+
+## 2026-12-15 — Current PR/Host refresh and ZarinPal safety (IN_PROGRESS)
+- PR #84 current head `8e254c79064b9aef99fb5b153918c6bf28ea99ee`, open/Draft/mergeable. Focused Admin/service/Store tests 51/51; no migration drift; check and diff hygiene pass.
+- Merchant ID entry is Admin-only as requested; not entered yet because code is not deployed. Per-attempt encrypted settings, key rotation fallbacks, actual-change-only audit, and live activation separation are implemented locally on PR #84.
+- cPanel Tools Disk Usage showed 1.93/1.95 GB (98.61%). Navigation to details expired the cPanel login session; no re-login or mutation. Last exact quota API reading remains about 27.84 MiB free, below 32/48 MiB deploy reserves.
+- Production remains at last verified SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no deploy/migration/cleanup or payment credential entry. G0-G6 remain incomplete.

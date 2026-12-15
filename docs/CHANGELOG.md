@@ -1531,3 +1531,6 @@ Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR 
 ## 2026-12-15 — Final delivery plan reconciliation
 - Added a current G0-G6 continuation snapshot with exact payment PR head, test evidence, preservation boundaries and remaining acceptance work.
 - Refreshed PR #84/PR #85 cross-reference and corrected the immediate work package; no application or Production state changed.
+
+## 2026-12-15 — ZarinPal Admin, attempt binding and rotation update
+PR #84 head `8e254c79064b9aef99fb5b153918c6bf28ea99ee` adds encrypted per-attempt Merchant/Sandbox/currency snapshots for Verify, Django `SECRET_KEY_FALLBACKS` decryption during planned key rotation, actual-change-only Admin audit, and a guard preventing live payment activation from the normal settings form. Focused Admin/service/Store tests 51/51. Production remains unchanged; cPanel is at 98.61% disk use and below deploy reserve.

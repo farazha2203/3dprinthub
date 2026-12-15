@@ -21,7 +21,7 @@ Release lineage: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba9
 |---|---|---|
 | Canonical Local | `D:\projects\3DPrintHub`, last observed branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723` | Historical snapshot recorded 96 dirty paths and six commits behind; not refreshed |
 | GitHub Release base | `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e` | known integration base; compare again before promotion |
-| PR #84 payment candidate | `codex/zarinpal-sandbox-uat-status-20261214@181849a308819c3f4130122bc663488d5af11840` | open/Draft/mergeable; shared adapter, payment race guards, 56/56 focused regression; not merged |
+| PR #84 payment candidate | `codex/zarinpal-sandbox-uat-status-20261214@8e254c79064b9aef99fb5b153918c6bf28ea99ee` | open/Draft/mergeable; Admin-entered encrypted credential, per-attempt encrypted settings, key rotation fallbacks, accurate audit, 51/51 focused suite; not merged |
 | PR #85 delivery docs | `codex/final-delivery-route-20261214@01e75970c2d384000f0dc6cf19f37fee732e62a6` | open/Draft/mergeable before this documentation update; refresh after push |
 | Production | Last recorded evidence: `release/phase50-a2j-hero-20260915@73087f04adff86a07aaaaf84c79cc0c357015227` | stale relative to 2026-12-15; read-only refresh required |
 
@@ -48,7 +48,7 @@ Read-only Git worktree metadata inventory, 2026-12-14: partial inventory only. A
 
 ### GitHub pull request snapshot — refreshed from Codex GitHub 2026-12-15
 
-- PR #84: open/Draft/mergeable, head `181849a308819c3f4130122bc663488d5af11840`; authenticated setup/readiness page, Store and service Sandbox evidence, service callback race guards, reusable `shared/payment_gateways/zarinpal.py`, Persian adoption kit and shared registry entry. Combined payment/Admin/Store regression 56/56 on Django 6.0.7 with in-memory SQLite. No GitHub status checks were queried in this refresh.
+- PR #84: open/Draft/mergeable, head `8e254c79064b9aef99fb5b153918c6bf28ea99ee`; authenticated Admin setup/readiness page, Store and service Sandbox evidence, attempt-level encrypted Merchant/Sandbox/currency snapshots, key rotation via `SECRET_KEY_FALLBACKS`, actual-change-only Admin audit, and live activation blocked in the regular settings form. Focused Admin/service/Store tests 51/51. No GitHub status checks were queried in this refresh.
 - PR #85: open/Draft/mergeable at `01e75970c2d384000f0dc6cf19f37fee732e62a` before the current docs update. Its body references old PR #84 evidence and must be refreshed to the current PR head after push.
 - PR #80: open/Draft worker UI/payment documentation; based on `main@834ba6c`, not the current release base. Do not retarget or merge by assumption.
 - PR #79: open/Draft Enamad closeout.
@@ -78,7 +78,7 @@ Preserve the existing seven-stage workflow, immutable financial ledger, canonica
 
 ## G4 — ZarinPal Sandbox and financial integrity (IN_PROGRESS; Store and service Sandbox E2E passed, edge-case matrix incomplete)
 
-Last verified evidence says Production gateway disabled and Merchant ID unset. PR #84 adds an authenticated secret-safe setup/readiness page and does not collect credentials. The owner supplied a Merchant ID in chat; never copy it to Git, logs, tests, database, or browser fields. Use protected Host secret operations. Do not enable live mode or charge/refund real money before Sandbox and independent acceptance.
+Last verified evidence says Production gateway disabled and Merchant ID unset. PR #84 adds a secret-safe Admin form where the owner will enter Merchant ID after the candidate is merged/deployed; no value has been entered or transmitted. Never copy it to Git, logs, test fixtures, or diagnostics. The Admin stores it encrypted in the application database, as explicitly requested by the owner. Do not enable live mode or charge/refund real money before Sandbox and independent acceptance.
 
 Test Store and service quote flows for request, cancel, provider failure, timeout/unknown, invalid amount/authority, duplicate/concurrent/late callback, manual-payment coexistence, receipt/ledger, and exactly-once fulfillment. Reconcile amount, currency, and reference against provider and application records.
 
@@ -210,3 +210,12 @@ The combined isolated regression at exact PR #84 head `ef8c7c8a05c91d4240ab6e1b2
 - Immediately before this documentation-only push, GitHub confirmed PR #84 open/Draft/mergeable at `e9ff2c8ccc925c9c20eeed06495e043e257d1473` and PR #85 open/Draft/mergeable at `d4b186ec06b4b99e04d47e71439716035caf5269`; neither had status checks. The prior `6b88a96...` #85 SHA is historical. The pushed documentation commit advances PR #85, so read its live head again after the push.
 - This check used direct Codex GitHub and local checkout access. Remote Desktop was not used. No protected Catalog Center path, Host state, Production setting, payment record, customer data, or backup was accessed or changed.
 - PR #84 payment/Admin/Store regressions: 52/52 PASS; isolated no-charge Store and service Sandbox E2E pass. Full fulfillment acceptance and Production activation remain open.
+
+### Payment/Admin continuation — refreshed 2026-12-15
+
+- PR #84 now points to `8e254c79064b9aef99fb5b153918c6bf28ea99ee`, open/Draft/mergeable; latest focused Admin/service/Store suite passed 51/51, migration drift none, Django check passed with known optional warnings.
+- Owner's credential-entry requirement is Admin UI only; do not ask for file-based entry. The credential has not yet been entered because the changes are not deployed. The standard settings form blocks live payment activation; separate authorized Live workflow remains outstanding.
+- Each newly created payment attempt now seals Merchant ID, Sandbox mode, and currency. Verify uses its captured config. Django `SECRET_KEY_FALLBACKS` supports controlled rotation; Admin audit lists actual changed fields without secret values.
+- cPanel Tools showed Disk Usage 1.93/1.95 GB (98.61%) and a near-limit warning. Opening Disk Usage details invalidated the browser session and displayed cPanel login; no login/credential entry or Host mutation followed. Last exact quota API reading remains about 27.84 MiB free, below the runner's 32/48 MiB reserves.
+- Production remains unchanged at last verified SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no deploy, migration, cleanup, secret entry, real payment or refund was performed. Protected Windows application and possible dependencies remain excluded; no Remote Desktop used.
+- Immediate next: resolve account capacity through a permitted cPanel/account-support route while preserving verified rollback data; then refresh Host identity/quota/rollback. Continue G0-G6 acceptance independently.
