@@ -60,3 +60,14 @@ Request فعلی: merchant_id, amount, description, callback_url, currency و me
 - live test با مبلغ واقعی نیازمند مجوز جداگانه است. در این سند هیچ live test انجام نشده.
 
 مرجع رسمی ناقص/غیرقابل دسترس = VERIFY_REQUIRED، نه اجازه حدس endpoint یا کد خطا. قبل از release قرارداد جاری، currency، sandbox، refund/fee و پذیرنده مستند و تایید شوند.
+
+
+## کیت بازاستفاده چندسایتی — 2026-12-15
+
+- راهنمای کامل پذیرش و انتقال به Django سایت دیگر: `docs/integrations/zarinpal/README_FA.md`.
+- نمونه Environment بدون راز: `docs/integrations/zarinpal/.env.example`.
+- ماتریس تست/پذیرش: `docs/integrations/zarinpal/ACCEPTANCE_MATRIX_FA.csv`.
+- کد provider مستقل از business model سایت: `shared/payment_gateways/`; `website/payment_gateways/` فقط alias سازگاری موجود را نگه می‌دارد.
+- هدف راهنما جلوگیری از تکرار کشف/پیاده‌سازی provider است؛ مدل سفارش، Callback ownership، receipt، Ledger و fulfillment باید به business model هر سایت جداگانه وصل و تست شود.
+- تست بازآزمایی فعلی بعد از raceهای Payment/Order: مجموعهٔ متمرکز پرداخت/Admin/Store برابر 56/56 PASS در Django 6.0.7 و SQLite درون‌حافظه‌ای. Production و تراکنش واقعی تغییری نکرده‌اند.
+- صفحه رسمی زرین‌پال در fetch روز 2026-12-15 متن قابل خواندن نداد؛ endpoint، Sandbox، currency و codeها برای استفادهٔ تازه باید از قرارداد رسمی/پنل پذیرنده دوباره تأیید شوند.

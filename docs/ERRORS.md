@@ -2753,3 +2753,10 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Fix:** `mark_payment_paid()` now rechecks the parent Order while holding the Quote/Payment settlement locks. If the order is cancelled/refunded, it retains the verified reference and state for Finance reconciliation, leaves the payment pending, creates no ledger credit, and preserves the order status. The callback reports reconciliation rather than success.
 **Verification:** Added a regression that cancels the Order exactly between callback validation and settlement. It passes; the focused payment/Admin/Store suite passes 53/53 on Django 6.0.7 with an in-memory SQLite test database. Existing Google-credentials, CKEditor 4, and in-memory realtime warnings remain.
 **Prevention:** Revalidate parent business-object terminal state inside the same transaction that changes payment status or writes financial ledger entries.
+
+
+## 2026-12-15 — Verify race could override a cancelled Payment and stale creation time expired active verification
+**Observed:** A payment could be cancelled while the provider Verify request was in flight; a late success could pass into settlement. Also, a newly active `verifying` attempt with an old `created_at` could be cancelled by the TTL cleanup while its current verification was still running.
+**Root cause:** Callback initiation changed terminal Payment state to `verifying` without preserving its prior state; settlement only rechecked the Order, and stale-attempt expiry used attempt creation time rather than last activity.
+**Correction:** Preserve terminal Payment state during provider Verify. A late successful Verify is stored as `verified_payment_terminal` for Finance reconciliation without ledger credit; unresolved holds block another charge. Expiry now uses `updated_at`, which is refreshed when verification begins. Terminal Orders are also rejected by new checkout attempts.
+**Verification:** Added cancellation-during-Verify and old-created/recently-updated verifying regressions; both pass in the focused payment/Admin/Store suite.

@@ -36,3 +36,8 @@ Final local broad regression **97/97 PASS** across Catalog Offer formula (includ
 ## Service payment cancellation race — 2026-12-15
 
 The final settlement helper now validates the locked parent Order's terminal state in the same transaction as Payment and ledger changes. Cancellation between provider callback validation and final settlement leaves the verified reference pending for Finance reconciliation, creates no ledger credit, and does not reactivate the Order. A targeted regression reproduces this exact interleaving; combined payment/Admin/Store suite passed 53/53 on Django 6.0.7 with an in-memory SQLite test database.
+
+
+## Payment race and shared provider adapter — 2026-12-15
+
+The shared provider contract is at `shared/payment_gateways/`, with explicit-config reuse and compatibility aliases under `website/payment_gateways/`. At settlement, terminal Order/Payment states cannot be overwritten by late Verify. Successful terminal results and unknown terminal outcomes are retained for Finance review, no ledger credit is created, and another charge is blocked. Stale-attempt cleanup uses `updated_at` so a recently active Verify is not cancelled due only to its old creation time. Targeted integration and race regressions are in the 56/56 focused suite; SQLite test locks do not prove MySQL concurrency behavior.

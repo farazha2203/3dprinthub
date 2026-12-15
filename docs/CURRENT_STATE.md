@@ -1930,3 +1930,13 @@ Current Host runtime SHA was verified by the successful deploy runner; live brow
 - Added regression `test_order_cancelled_between_callback_check_and_settlement_requires_reconciliation`; it passed individually and in the combined payment/Admin/Store suite. Combined suite result: 53/53 PASS on Django 6.0.7 using an in-memory SQLite test database. Django reported existing warnings for empty Google OAuth credentials, unsupported CKEditor 4.22.1, and in-memory realtime channels.
 - No real provider transaction, Production setting, database, customer record, backup, or protected Windows application/dependency was accessed or changed. No Remote Desktop.
 - Exact next task: push this code/test/documentation change to PR #84, refresh GitHub status and review evidence, then continue remaining payment lifecycle and G0-G6 acceptance. Production payments remain disabled.
+
+
+## 2026-12-15 — ZarinPal shared adapter and payment race fixes
+
+- Added reusable provider contracts and ZarinPal adapter at `shared/payment_gateways/`, with backward-compatible `website.payment_gateways` aliases. Explicit `ZarinPalConfig` lets another Django site use the provider code without reading this site's settings. Code source commit: `9133ee4df31abd67cce58ff4d866a9fe18a7dd5d`.
+- Added `docs/integrations/zarinpal/` with reusable setup guide, safe blank environment sample and CSV acceptance matrix; linked the new capability in project docs/registry. Guide documents the actual admin routes, configuration split, software/dependency versions, infra, response codes, tests and site-specific integration boundary.
+- Closed two additional service-payment races: cancelled Payment cannot be revived by a late successful Verify, and an active Verify is not expired based only on old attempt creation time. Unresolved terminal success/timeout remains blocked for new charges and goes to reconciliation; no ledger credit/automatic fulfillment.
+- Focused payment/Admin/Store suite: 56/56 PASS on Django 6.0.7 with an in-memory SQLite database. Existing Google OAuth empty-credential, CKEditor 4.22.1 and in-memory realtime warnings remain. No schema change, real payment, production setting, customer data or protected Windows application/dependency was touched.
+- Official ZarinPal docs page returned no readable text to the web fetcher on 2026-12-15. Endpoint and response contract remain `VERIFY_REQUIRED` for future integrations; verify the vendor documentation and merchant panel before reuse.
+- Exact next task: review/publish PR #84 and continue the remaining G0-G6 acceptance matrix. Production gateway stays disabled; Host quota/rollback gates remain outstanding.

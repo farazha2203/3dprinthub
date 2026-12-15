@@ -1513,3 +1513,11 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 
 - Added a final Order terminal-state check inside the locked payment settlement transaction. A successful provider Verify racing with cancellation is retained for Finance reconciliation without marking the payment paid or writing a ledger credit.
 - Added a regression for cancellation between callback validation and final settlement. Focused payment/Admin/Store suite: 53/53 PASS on Django 6.0.7 with an in-memory SQLite database.
+
+
+## 2026-12-15 — Reusable ZarinPal adapter and payment race guards
+
+- Extracted the provider contract and ZarinPal HTTP adapter to `shared/payment_gateways/`; the `website.payment_gateways` imports remain backward-compatible. Other Django sites can pass explicit `ZarinPalConfig` without depending on this site's settings.
+- Added a reusable integration kit with safe env sample, setup/dependency/infrastructure guide and acceptance matrix.
+- Prevented late Verify from overriding a cancelled Payment/Order or creating a ledger credit; block new attempts while provider outcome awaits reconciliation; base stale-attempt expiry on last update rather than creation time.
+- Focused ZarinPal/payment/Admin/Store suite: 56/56 PASS on Django 6.0.7 with an in-memory SQLite test database; no real payment or Production mutation.

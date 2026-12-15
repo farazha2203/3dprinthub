@@ -1,0 +1,18 @@
+scenario,expected,proof
+request_code_100_authority,save attempt and redirect only to configured official StartPay host,mocked provider unit test plus Sandbox E2E
+request_error_timeout_bad_json,no automatic duplicate request; preserve unknown state,provider tests and payment-service regression
+amount_toman_irt,send integer Toman as IRT per current adapter contract,provider unit test and vendor confirmation
+amount_toman_irr,send integer Toman multiplied by 10 when using IRR,provider unit test and vendor confirmation
+callback_status_nok,no paid state or ledger credit,callback regression
+authority_or_token_mismatch,no provider verify or fulfillment,callback security regression
+verify_code_100_with_ref,mark payment paid exactly once,provider + payment integration tests
+verify_code_101_same_authority_and_ref,idempotent success without duplicate ledger/fulfillment,provider + duplicate callback regression
+verify_rejected_or_amount_mismatch,no paid state; retain safe failure/reconciliation evidence,provider and payment regression
+verify_timeout,keep attempt pending/unknown; bounded retry/reconciliation only,timeout retry regression
+concurrent_or_duplicate_callback,at most one ledger/receipt/fulfillment result; use production DB locking test,local regression plus target-DB staging test
+order_cancelled_after_verify,keep order terminal; retain provider reference for Finance; no automatic ledger credit,settlement race regression
+payment_cancelled_during_verify,retain terminal attempt and success reference; block another charge until Finance resolves,callback cancellation race regression
+old_attempt_currently_verifying,do not expire based only on old creation time,stale-verification regression
+manual_transfer_coexistence,keep bank transfer receipt and review path usable,Store/service regression
+config_secret_safety,Merchant ID absent from Git/database/log/client UI,secret-free setup test and repository scan
+production_activation,no real charge until separately authorized and capacity/rollback/UAT gates pass,owner authorization and verified production evidence

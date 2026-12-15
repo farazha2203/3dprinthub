@@ -121,3 +121,10 @@ python manage.py deployment_readiness_check --strict
 ### Settlement race guard — 2026-12-15
 
 Order terminal state is checked again inside the final Quote/Payment settlement transaction, after provider Verify. This closes the race where cancellation commits after callback validation but before payment finalization. A verified reference is retained for Finance reconciliation; Payment remains pending, no ledger credit is created, and the cancelled/refunded Order remains terminal. The customer callback receives the reconciliation outcome. Regression and combined payment/Admin/Store suite passed 53/53 against an in-memory SQLite test database.
+
+
+### Shared adapter and race acceptance — 2026-12-15
+
+The provider contract/client now lives in `shared/payment_gateways/`; existing imports under `website.payment_gateways` stay compatible. `ZarinPalConfig` supports explicit configuration so another Django app can reuse the provider adapter without importing this site's Django settings. See `docs/integrations/zarinpal/README_FA.md` for exact requirements, environment sample, setup sequence, infrastructure and acceptance matrix.
+
+The final payment settlement checks both Order and Payment terminal states. A verified late callback for a cancelled Payment is stored for Finance reconciliation without reactivation, ledger credit or a fresh charge; unknown outcomes likewise block another attempt. Pending attempt TTL uses last update so an actively verifying old attempt is not expired merely because it was created earlier.

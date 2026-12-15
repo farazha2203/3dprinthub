@@ -1197,3 +1197,13 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Recheck cancelled/refunded Order state within the final service-payment settlement transaction, retain provider reference for Finance reconciliation, avoid ledger credit, and return a reconciliation outcome to the customer callback.
 - [x] Regression reproduces cancellation between callback validation and settlement. Combined payment/Admin/Store tests: 53/53 PASS on Django 6.0.7 with an in-memory SQLite database.
 - [ ] Continue remaining provider callback/concurrency and full order-fulfillment acceptance. Production gateway stays disabled pending capacity, rollback, protected configuration, and authorized activation gates.
+
+
+## 2026-12-15 — Reusable ZarinPal capability and settlement race closure
+
+- [x] Extract provider contracts/client to shared Python module while preserving Website import compatibility.
+- [x] Add an explicit config entry point reusable by another Django project; add docs kit, blank env template and acceptance CSV.
+- [x] Cover cancelled Order after Verify, cancelled Payment during Verify, TTL against active Verify, pending reconciliation hold and no duplicate charge/ledger.
+- [x] Focused payment/Admin/Store suite: 56/56 PASS on Django 6.0.7 with in-memory SQLite.
+- [ ] Verify current vendor contract in official docs and merchant panel before each new deployment; official docs were not machine-readable in the 2026-12-15 check.
+- [ ] Continue target-DB concurrency, complete Store/service fulfilment, G0-G6 acceptance, capacity/rollback and release verification. Keep live gateway disabled.
