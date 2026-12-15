@@ -1254,3 +1254,10 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - Updated evidence: PR #84 head `8e2cdb8e64b1d005583b520ec7e33954f27e3a34`, payment-admin CI PASS (78 tests/checks plus deploy-runner allowlist/migration contract and Bash syntax). PR is ready for review; Sourcery skipped due diff size, scoped independent review found no issues, GitHub approval still pending.
 - Dedicated Host route and fresh Quota UAPI pass read-only identity; 2,068,000,768/2,097,152,000 bytes used (~27.8 MiB free), below the 48 MiB gate. Production remains at `73087f04adff86a07aaaaf84c79cc0c357015227`; no deploy or setting change.
 - A candidate-specific, exact-delta deploy runner and offline safety-contract test are pushed and CI-verified. It fails closed below fresh quota/reserve. Schema rollback is forward-compatible: revert source only and retain additive columns/DB values. Runner has not been executed on Host.
+## 2026-12-15 — Admin-only ZarinPal setup and reusable integration kit
+- [x] Add an Admin form matching the gateway configuration fields; encrypt Merchant ID at rest; keep Sandbox on and prevent ordinary Admin Live activation.
+- [x] Provide a reusable ZarinPal provider adapter, site-adoption guide, configuration-field mapping and acceptance matrix for future sites.
+- [x] Verify Store and Service no-charge Sandbox checkout, server Verify, receipt/ledger, idempotency and Store fulfillment in isolated local test data.
+- [x] Push the exact Candidate/docs update and pass CI on `db06d4a24f392759ef682fbb43e8b4a3ee68893e`.
+- [ ] Deploy the Admin form from GitHub after independent PR review and Host UAPI quota exceeds the guarded 48 MiB reserve; current free quota is 27.79 MiB. Keep backups and Production unchanged until then.
+- [ ] Verify the Admin route live, let the owner enter Merchant ID there, and perform fresh Admin-credential Sandbox UAT. Keep real payments disabled until the separate live-activation process is accepted.

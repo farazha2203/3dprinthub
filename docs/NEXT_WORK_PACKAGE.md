@@ -28,7 +28,7 @@
 
 1. تکمیل review GitHub برای PR #84؛ Sourcery رد کرده و بازبینی محدود مستقل موردی نیافته. هر finding تازه را برطرف کن.
 2. تصمیم/ادغام PR #84 در شاخه release از GitHub فقط بعد از review و گیت‌های عملیاتی.
-3. حفظ تمام Backupها؛ quota فعلی پایین‌تر از reserve است (حدود 27.8 MiB آزاد)، هیچ backupی حذف و هیچ deployی انجام نشود.
+3. حفظ تمام Backupها؛ quota تازه پایین‌تر از reserve است (27.79 MiB آزاد)، هیچ backupی حذف و هیچ deployی انجام نشود. بررسی دوباره فقط با عبور UAPI از حداقل 48 MiB مجاز است.
 4. پس از quota/reserve تازه، backup و rollback gate، انتشار از GitHub با تونل اختصاصی و Runner دقیق؛ Runner قدیمی A3 مناسب نیست.
 5. مرورگر Production: route، فرم، ذخیره masked، readiness، تراکنش Sandbox، callback/Verify، رسید/ledger و fulfillment برای Store و Service.
 6. Live غیرفعال بماند تا Sandbox پذیرفته شود و مجوز/فرایند مستقل فعال‌سازی واقعی کامل شود.

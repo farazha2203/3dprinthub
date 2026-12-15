@@ -1570,3 +1570,7 @@ Verification refresh: **51/51** Admin/service/Store focused tests pass after rot
 - Identified that the older Phase50.A3 deployment runner only accepts Store.0044 and its old baseline; it cannot safely deploy this Admin candidate. No Production operation performed.
 - First CI attempt exposed the Production-default media directory in a receipt-upload test; isolated CI media now points at runner temp storage.
 - Final GitHub payment CI passed at candidate SHA `8e2cdb8e`; 78 focused tests, compile, Django check, migration drift, dependency/diff checks, exact deploy-runner contract and Bash syntax. Fresh Host quota remains below deployment reserve.
+## 2026-12-15 — Admin-only ZarinPal configuration release gate
+- Confirmed the setup form, encrypted Admin credential storage, Store/Service Sandbox checkout path, reusable provider adapter and multi-site adoption guide are in PR #84; merchant/business settings are entered only through Admin, never a project settings file.
+- Candidate docs SHA `db06d4a24f392759ef682fbb43e8b4a3ee68893e` passed workflow run `49546301907`; Production remains at `73087f04adff86a07aaaaf84c79cc0c357015227` and does not serve the setup route.
+- Fresh UAPI quota is 29,138,944 bytes (27.79 MiB) free, below the runner's 48 MiB gate. No reserve probe, backup deletion or deployment was performed. Preserve all backups; the Admin route and owner credential entry remain pending deployment.
