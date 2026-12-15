@@ -1952,3 +1952,9 @@ Current Host runtime SHA was verified by the successful deploy runner; live brow
 
 ## 2026-12-15 — Admin gateway safety follow-up (LOCAL_TESTED / NOT DEPLOYED)
 Owner clarification: Merchant ID and gateway settings are entered only through Admin UI; the source/config file is not the credential-entry path. The regular form refuses enabling non-Sandbox payments; a separate authorized Live activation flow is not yet implemented. Every new service/store attempt stores encrypted Merchant/Sandbox/currency snapshot for later Verify, independent of subsequent Admin edits. Added migrations website.0032 and store.0045. Focused Admin/service/store tests: 50/50 PASS; Django check and migration-drift check pass with known optional warnings. Legacy attempts without a snapshot keep compatibility through current configured gateway; new attempts always carry a snapshot. Production unchanged; Host quota prevents deploy.
+
+## 2026-12-15 — Encryption rotation and Admin audit follow-up (LOCAL_TESTED / NOT DEPLOYED)
+- Payment credential decryption now accepts Django `SECRET_KEY_FALLBACKS` during planned key rotation; newly stored values always use the current `SECRET_KEY`. Runbooks now state how to retain the old key temporarily and remove it after re-encryption.
+- Admin change history records only actual changed settings, with a generic credential changed/cleared marker; it never includes Merchant ID values. Regression added for rotation and audit precision.
+- These changes follow the same PR #84 branch. Production unchanged; deployment still requires increased cPanel quota and verified rollback reserve.
+Verification refresh: after key-rotation fallback and precise audit changes, Admin/service/Store focused suite passed 51/51; `manage.py check` passed with existing warnings, migration drift none, `git diff --check` passed.

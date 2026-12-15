@@ -30,7 +30,7 @@
 
 ## تنظیمات عملیاتی
 
-Merchant ID را در فرم ادمین `/admin/website/sitesetting/payment-setup/` وارد کنید؛ در فایل `.env` قرار ندهید. تنظیمات عمومی اتصال مانند timeout و پیشوند توضیح می‌توانند از محیط برنامه خوانده شوند. `SECRET_KEY` نصب باید پایدار و در secret store نگهداری شود تا اطلاعات رمز‌شده قابل‌بازیابی بماند.
+Merchant ID را در فرم ادمین `/admin/website/sitesetting/payment-setup/` وارد کنید؛ در فایل `.env` قرار ندهید. تنظیمات عمومی اتصال مانند timeout و پیشوند توضیح می‌توانند از محیط برنامه خوانده شوند. `SECRET_KEY` باید پایدار و در secret store بماند. هنگام چرخش برنامه‌ریزی‌شده، کلید قبلی را موقتاً در `SECRET_KEY_FALLBACKS` نگه دارید تا ciphertextهای موجود قابل بازگشایی باشند و پس از بازرمزگذاری آن‌ها، کلید قبلی را حذف کنید.
 
 ```env
 PAYMENT_GATEWAY_PROVIDER=zarinpal

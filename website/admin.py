@@ -1,6 +1,7 @@
 from django import forms
 from django.conf import settings
 from django.contrib import admin, messages
+from django.core.exceptions import ImproperlyConfigured
 from django.db import models
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
@@ -189,6 +190,15 @@ class SiteSettingAdmin(admin.ModelAdmin):
         if request.method == "POST" and form.is_valid():
             if setting is None:
                 setting = SiteSetting()
+            previous = {
+                name: getattr(setting, name)
+                for name in (
+                    "online_payment_title", "online_payment_description", "online_payment_minimum_toman",
+                    "online_payment_maximum_toman", "online_payment_currency", "online_payment_fee_percent",
+                    "online_payment_enabled", "online_payment_sandbox", "online_payment_is_default",
+                    "online_payment_merchant_encrypted",
+                )
+            }
             values = form.cleaned_data
             setting.online_payment_title = values["gateway_name"]
             setting.online_payment_description = values["description"]
@@ -202,14 +212,23 @@ class SiteSettingAdmin(admin.ModelAdmin):
             if values["clear_merchant_id"]:
                 setting.online_payment_merchant_encrypted = ""
             elif values["merchant_id"]:
-                setting.set_online_payment_merchant_id(values["merchant_id"])
+                try:
+                    existing_merchant = setting.get_online_payment_merchant_id()
+                except ImproperlyConfigured:
+                    existing_merchant = ""
+                if values["merchant_id"] != existing_merchant:
+                    setting.set_online_payment_merchant_id(values["merchant_id"])
             setting.save()
-            changed_fields = [
-                "online_payment_title", "online_payment_description", "online_payment_minimum_toman",
-                "online_payment_maximum_toman", "online_payment_currency", "online_payment_fee_percent",
-                "online_payment_enabled", "online_payment_sandbox", "online_payment_is_default",
-                "online_payment_merchant_encrypted",
-            ]
+            field_map = {
+                "online_payment_title": "gateway_name", "online_payment_description": "description",
+                "online_payment_minimum_toman": "minimum_toman", "online_payment_maximum_toman": "maximum_toman",
+                "online_payment_currency": "currency", "online_payment_fee_percent": "fee_percent",
+                "online_payment_enabled": "enabled", "online_payment_sandbox": "sandbox",
+                "online_payment_is_default": "is_default",
+            }
+            changed_fields = [name for name, form_name in field_map.items() if previous[name] != getattr(setting, name)]
+            if previous["online_payment_merchant_encrypted"] != setting.online_payment_merchant_encrypted:
+                changed_fields.append("شناسه پذیرنده تغییر/حذف شد")
             self.log_change(request, setting, {"changed": {"fields": changed_fields}})
             self.message_user(request, "تنظیمات درگاه ذخیره شد. شناسه پذیرنده به‌صورت رمز‌شده نگهداری می‌شود.", level=messages.SUCCESS)
             return redirect("admin:website_sitesetting_payment_setup")

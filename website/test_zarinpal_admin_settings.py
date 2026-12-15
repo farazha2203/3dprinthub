@@ -64,6 +64,11 @@ class ZarinPalAdminSettingsTests(TestCase):
         self.assertContains(response, "merc…1234")
         self.assertContains(response, "حالت تست (Sandbox)")
         self.assertFalse(LogEntry.objects.filter(change_message__contains="merchant-secret-test-1234").exists())
+        log = LogEntry.objects.filter(object_id=str(self.site.pk)).latest("action_time")
+        self.assertIn("شناسه پذیرنده تغییر/حذف شد", log.change_message)
+        self.assertIn("online_payment_enabled", log.change_message)
+        self.assertIn("online_payment_description", log.change_message)
+        self.assertNotIn("online_payment_fee_percent", log.change_message)
 
     def test_blank_merchant_field_keeps_existing_secret(self):
         self.site.set_online_payment_merchant_id("old-merchant-secret-1234")
@@ -138,3 +143,14 @@ class ZarinPalAdminSettingsTests(TestCase):
         self.assertEqual(gateway.merchant_id, "merchant-original-1234")
         self.assertTrue(gateway.sandbox)
         self.assertEqual(gateway.currency, "IRR")
+
+    def test_gateway_ciphertext_can_be_read_during_planned_secret_key_rotation(self):
+        from website.payment_secret_storage import decrypt_gateway_secret, encrypt_gateway_secret
+
+        with override_settings(SECRET_KEY="previous-stable-key-for-rotation-test"):
+            ciphertext = encrypt_gateway_secret("merchant-rotation-test-1234")
+        with override_settings(
+            SECRET_KEY="new-stable-key-for-rotation-test",
+            SECRET_KEY_FALLBACKS=["previous-stable-key-for-rotation-test"],
+        ):
+            self.assertEqual(decrypt_gateway_secret(ciphertext), "merchant-rotation-test-1234")

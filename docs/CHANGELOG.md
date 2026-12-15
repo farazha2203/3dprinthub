@@ -1530,3 +1530,9 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Kept Merchant ID entry in Admin UI and blocked enabling live payments from the regular settings form; separate live activation remains a distinct not-yet-implemented gate.
 - Store and service payment attempts now persist an AES-GCM encrypted snapshot of Merchant ID, Sandbox mode, and currency. Verify uses that attempt snapshot so later settings edits do not route an in-flight payment to a different merchant/environment.
 - Added `website.0032_payment_attempt_gateway_snapshot` and `store.0045_payment_attempt_gateway_snapshot`. Focused Admin/service/store tests: 50/50 PASS; Django check, migration drift and diff hygiene pass. Production unchanged; deployment remains blocked by Host quota.
+
+## 2026-12-15 — Credential rotation and Admin audit
+- Credential decrypt supports `SECRET_KEY_FALLBACKS` for controlled Django key rotation; new ciphertext uses the active key. Documented a safe overlap/removal sequence.
+- Admin audit now lists only changed configuration fields and records credential replacement/clear without logging its value.
+- Regression coverage added. Local verification and PR update follow; Production untouched.
+Verification refresh: **51/51** Admin/service/Store focused tests pass after rotation and audit changes; `manage.py check` and migration drift check pass with the existing optional warnings.

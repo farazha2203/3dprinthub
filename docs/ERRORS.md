@@ -2774,3 +2774,8 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Observed:** callbacks used current Admin Merchant ID and Sandbox mode even though amount/currency were stored on payment. Editing gateway settings while a payment was pending could route Verify to the wrong merchant/environment. The regular setup form also allowed an enabled Live configuration in one save.
 **Fix:** encrypt Merchant ID + Sandbox + currency into each new payment attempt; use that immutable snapshot for callback/operator Verify. Prevent the regular setup form from enabling non-Sandbox payments. Legacy attempts with no snapshot retain compatibility through current configuration; fresh Production audit had no gateway pending attempts at the time checked. New schema migrations are additive.
 **Verification:** 50/50 focused Admin/service/store tests; Django system check, migration drift and `git diff --check` pass. Local only; Production unchanged and deploy remains quota-blocked.
+
+## 2026-12-15 — Payment credential rotation and audit scope (fixed locally)
+**Observed:** ciphertext could only be decrypted using the current Django SECRET_KEY, and Admin audit marked every setting changed on every save.
+**Fix:** accept SECRET_KEY_FALLBACKS during key rotation; always encrypt newly saved values with the current key. Record only fields whose values actually changed and use a generic credential-change marker.
+**Verification:** added focused regressions to the payment/Admin suite; Production remains unchanged.
