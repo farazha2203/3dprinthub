@@ -60,6 +60,26 @@ class StoreZarinPalCheckoutTests(TestCase):
         self.assertTrue(hasattr(order, "invoice"))
         self.assertEqual(order.events.filter(title="پرداخت سفارش تأیید شد").count(), 1)
 
+    def test_gateway_start_enforces_admin_minimum_and_maximum_amounts(self):
+        order = self._checkout_gateway()
+        setting = SiteSetting.objects.get()
+        setting.online_payment_minimum_toman = order.total_amount + 1
+        setting.save(update_fields=["online_payment_minimum_toman"])
+        with patch("store.phase50_store_gateway.get_payment_gateway") as get_gateway:
+            response = self.client.get(reverse("store:gateway_start", args=[order.order_number]))
+        self.assertRedirects(response, reverse("store:order_detail", args=[order.order_number]), fetch_redirect_response=False)
+        get_gateway.assert_not_called()
+        self.assertEqual(order.payments.filter(method="gateway", authority="").count(), 1)
+
+        setting.online_payment_minimum_toman = 0
+        setting.online_payment_maximum_toman = order.total_amount - 1
+        setting.save(update_fields=["online_payment_minimum_toman", "online_payment_maximum_toman"])
+        with patch("store.phase50_store_gateway.get_payment_gateway") as get_gateway:
+            response = self.client.get(reverse("store:gateway_start", args=[order.order_number]))
+        self.assertRedirects(response, reverse("store:order_detail", args=[order.order_number]), fetch_redirect_response=False)
+        get_gateway.assert_not_called()
+        self.assertEqual(order.payments.filter(method="gateway", authority="").count(), 1)
+
     def test_gateway_callback_requires_exact_authority_and_verified_status(self):
         order = self._checkout(quantity=1)
         payment = StorePayment.objects.create(order=order, amount=order.total_amount, method="gateway", authority="EXPECTED")

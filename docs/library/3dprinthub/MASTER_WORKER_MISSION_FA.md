@@ -14,6 +14,7 @@ AGENTS.md، CURRENT_STATE، ROADMAP، PATHS، ERRORS، HOST_CONSTRAINTS، active
 - برای هر گردش UI: Browser/Playwright، برای خطا/سرعت/network Chrome DevTools، برای داده مالی DBHub read-only فقط در صورت نیاز. اگر ابزار موجود نیست ذکر و روش معادل مجاز استفاده شود؛ ادعای استفاده ساختگی ممنوع. از کار با داده واقعی مشتری/merchant در ابزار خارجی خودداری کن.
 - SmartBase Admin 2.3.1 و Tailwind 3.4.17 فعلی مبنا هستند؛ ابتدا امکانات داخلی SmartBase tables/charts/permissions/dashboard. تغییر stack، پنل موازی، Stripe/Supabase یا نصب React صرفاً به دلیل پیشنهاد پلاگین ممنوع. dependencyهای گرافیکی فقط برای gap اثبات‌شده.
 - قبل از تغییر درگاه، مطالعه مستندات داخلی phase30 و official ZarinPal و SDK؛ حفظ adapter فعلی، ledger و flow manual. هیچ merchant secret یا پرداخت واقعی بدون مجوز.
+- اطلاعات پذیرنده و تنظیمات کسب‌وکاری درگاه را فقط از فرم Admin همان سایت بگیر؛ مالک نباید Merchant ID، محیط، ارز یا محدودیت مبلغ را در source، `.env`، فایل پروژه، فرمان یا Git وارد کند. راز زیرساختی رمزنگاری برنامه جداست و فقط در secret store می‌ماند.
 
 ## ۳. ایجنت‌های تخصصی (مشاور محدود)
 در Codex در صورت پشتیبانی از subagents، برای هر بسته بزرگ فقط ۲ تا ۳ کار مستقل را parallel واگذار کن؛ یک master مسئول تصمیم/تغییر کد. اسم‌ها نقش پیشنهادی‌اند، نه ایجنت نصب‌شده. اگر ابزار نیست، Master همان بررسی را انجام دهد.

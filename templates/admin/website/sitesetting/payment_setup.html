@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block content %}
+<div dir="rtl" style="max-width:1120px;margin:1.25rem auto;color:#172033">
+  <section style="padding:1.4rem 1.6rem;border-radius:16px;background:#172033;color:#fff;margin-bottom:1rem">
+    <h1 style="color:#fff;margin:0 0 .6rem">تنظیمات درگاه پرداخت زرین‌پال</h1>
+    <p style="margin:.3rem 0 1rem">تنظیمات درگاه را همین‌جا وارد کنید. شناسه پذیرنده رمز‌شده در پایگاه‌داده ذخیره می‌شود و بعد از ثبت، مقدار اصلی قابل مشاهده نیست.</p>
+    <strong>{% if setup.ready %}وضعیت: آماده پرداخت در حالت انتخاب‌شده{% else %}وضعیت: هنوز آماده دریافت وجه نیست{% endif %}</strong>
+    {% if not setup.ready %}<p style="margin-bottom:0">{{ setup.reason }}</p>{% endif %}
+  </section>
+
+  <section style="padding:1rem 1.25rem;border:1px solid #dbe2ea;border-radius:14px;background:#fff;margin-bottom:1rem">
+    <h2 style="margin-top:0">وضعیت فعلی</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:.65rem 1.5rem">
+      <span>شناسه پذیرنده: <b>{{ merchant_mask }}</b></span>
+      <span>حالت: <b>{% if setup.sandbox %}Sandbox{% else %}واقعی{% endif %}</b></span>
+      <span>واحد: <b>{{ setup.currency }}</b></span>
+      <span>وضعیت درگاه: <b>{% if setup.ready %}آماده{% else %}غیرفعال یا ناقص{% endif %}</b></span>
+    </div>
+    <ul style="padding-right:1.25rem;margin-bottom:0">{% for check in setup.checks %}<li style="margin:.35rem 0">{% if check.ok %}✓{% else %}○{% endif %} <b>{{ check.label }}:</b> {{ check.detail }}</li>{% endfor %}</ul>
+  </section>
+
+  <form method="post" autocomplete="off" style="padding:1.25rem;border:1px solid #dbe2ea;border-radius:14px;background:#fff">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div role="alert" style="padding:.8rem;background:#fff1f2;color:#9f1239;border-radius:8px;margin-bottom:1rem">{{ form.non_field_errors }}</div>{% endif %}
+    <h2 style="margin-top:0">مشخصات و اتصال API</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
+      {% for field in form %}
+        {% if field.name == "enabled" or field.name == "sandbox" or field.name == "is_default" or field.name == "clear_merchant_id" or field.name == "confirm_live_mode" %}{% else %}
+        <div style="padding:.8rem;border:1px solid #e5eaf0;border-radius:10px">
+          <label for="{{ field.id_for_label }}" style="display:block;font-weight:700;margin-bottom:.4rem">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div style="font-size:.85rem;color:#64748b;margin-top:.35rem">{{ field.help_text }}</div>{% endif %}
+          {% for error in field.errors %}<div role="alert" style="color:#b91c1c;margin-top:.35rem">{{ error }}</div>{% endfor %}
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <h2>وضعیت و روش پرداخت</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:1rem 1.5rem;padding:.75rem 0">
+      {% for field in form %}
+        {% if field.name == "enabled" or field.name == "sandbox" or field.name == "is_default" or field.name == "clear_merchant_id" %}
+          <label for="{{ field.id_for_label }}" style="display:flex;align-items:flex-start;gap:.5rem">{{ field }}<span><b>{{ field.label }}</b>{% if field.help_text %}<small style="display:block;color:#64748b">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small role="alert" style="display:block;color:#b91c1c">{{ error }}</small>{% endfor %}</span></label>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div role="note" style="margin:.8rem 0;padding:1rem;border:1px solid #fed7aa;background:#fff7ed;border-radius:10px;color:#9a3412">این صفحه برای ثبت امن شناسه و آماده‌سازی Sandbox است. فعال‌کردن دریافت وجه واقعی از فرم تنظیمات عمومی انجام نمی‌شود و به فرایند مجزای تأیید و آزمون نیاز دارد.</div>
+    <p style="color:#475569">پرداخت کارت‌به‌کارت باقی می‌ماند. نرخ کارمزد در این نسخه برای ثبت و گزارش نگهداری می‌شود و از مبلغ مشتری کم یا به آن اضافه نمی‌شود. سقف‌های واقعی زرین‌پال نیز مستقل از این تنظیمات برقرارند.</p>
+    <div style="display:flex;gap:.75rem;align-items:center">
+      <button type="submit" class="default" style="padding:.7rem 1.2rem">ذخیره تنظیمات درگاه</button>
+      <a href="{{ site_settings_url }}" class="button">بازگشت به تنظیمات سایت</a>
+    </div>
+  </form>
+
+  <section style="padding:1rem 1.25rem;border:1px solid #dbe2ea;border-radius:14px;background:#fff;margin-top:1rem">
+    <h2 style="margin-top:0">این تنظیمات کجا استفاده می‌شوند؟</h2>
+    <p>یک اتصال مشترک برای پرداخت محصولات فروشگاه و پیش‌فاکتور خدمات؛ نتیجه فقط پس از Verify سمت سرور ثبت می‌شود و پرداخت دستی موجود حفظ شده است.</p>
+    <p>برای ثبت کلید، همین فرم را استفاده کنید. نیازی نیست Merchant ID را در فایل تنظیمات وارد کنید.</p>
+  </section>
+</div>
+{% endblock %}

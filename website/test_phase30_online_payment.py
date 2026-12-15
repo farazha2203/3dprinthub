@@ -1,13 +1,15 @@
 from __future__ import annotations
 
-from unittest.mock import patch
+from datetime import timedelta
+from unittest.mock import Mock, patch
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from .models import Material, Order, Payment, PaymentLedgerEntry, Quote, SiteSetting
-from .payment_gateways.base import GatewayRequestResult, GatewayVerifyResult
+from .payment_gateways.base import GatewayRequestResult, GatewayVerifyResult, PaymentGatewayTemporaryError
 
 
 class FakeGateway:
@@ -118,6 +120,16 @@ class Phase30OnlinePaymentTests(TestCase):
         self.assertTrue(payment.authority)
         self.assertTrue(payment.callback_token)
 
+    def test_gateway_payment_respects_admin_maximum_amount(self):
+        self.site.online_payment_maximum_toman = 1
+        self.site.save(update_fields=["online_payment_maximum_toman"])
+        response = self.client.post(
+            reverse("website:quote_gateway_start", args=[self.order.public_token]),
+            {"payment_kind": "deposit"},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Payment.objects.filter(method="gateway").exists())
+
     def test_cancelled_callback_does_not_mark_payment_paid(self):
         self._start()
         payment = Payment.objects.get()
@@ -178,6 +190,153 @@ class Phase30OnlinePaymentTests(TestCase):
         self.assertEqual(payment.amount, self.quote.total_price)
         self.assertEqual(payment.status, "paid")
         self.assertEqual(self.order.status, "paid")
+
+    @patch("website.payment_services.get_payment_gateway", return_value=FakeGateway())
+    def test_verified_late_callback_for_cancelled_order_requires_reconciliation(self, mocked_gateway):
+        self._start()
+        payment = Payment.objects.get()
+        self.order.status = "cancelled"
+        self.order.save(update_fields=["status"])
+
+        response = self.client.get(
+            reverse("website:quote_gateway_callback", args=[payment.callback_token]),
+            {"Status": "OK", "Authority": payment.authority},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        payment.refresh_from_db()
+        self.order.refresh_from_db()
+        self.assertEqual(payment.status, "pending")
+        self.assertEqual(payment.ref_id, "987654321")
+        self.assertEqual(payment.raw_response["verify_state"], "verified_order_terminal")
+        self.assertEqual(self.order.status, "cancelled")
+        self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 0)
+        from django.contrib.messages import get_messages
+
+        self.assertTrue(any("واحد مالی" in str(message) for message in get_messages(response.wsgi_request)))
+
+    @patch("website.payment_services.get_payment_gateway", return_value=FakeGateway())
+    def test_order_cancelled_between_callback_check_and_settlement_requires_reconciliation(self, mocked_gateway):
+        self._start()
+        payment = Payment.objects.get()
+        from . import payment_services
+
+        settle = payment_services.mark_payment_paid
+
+        def cancel_before_settlement(*args, **kwargs):
+            Order.objects.filter(pk=self.order.pk).update(status="cancelled")
+            return settle(*args, **kwargs)
+
+        callback_url = reverse("website:quote_gateway_callback", args=[payment.callback_token])
+        with patch("website.payment_services.mark_payment_paid", side_effect=cancel_before_settlement):
+            response = self.client.get(callback_url, {"Status": "OK", "Authority": payment.authority})
+
+        self.assertEqual(response.status_code, 302)
+        payment.refresh_from_db()
+        self.order.refresh_from_db()
+        self.assertEqual(payment.status, "pending")
+        self.assertEqual(payment.ref_id, "987654321")
+        self.assertEqual(payment.raw_response["verify_state"], "verified_order_terminal")
+        self.assertEqual(self.order.status, "cancelled")
+        self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 0)
+        from django.contrib.messages import get_messages
+
+        self.assertTrue(any("واحد مالی" in str(message) for message in get_messages(response.wsgi_request)))
+
+    @patch("website.payment_services.get_payment_gateway", return_value=FakeGateway())
+    def test_verified_callback_during_payment_cancellation_keeps_terminal_state_and_blocks_new_charge(self, mocked_gateway):
+        self._start()
+        payment = Payment.objects.get()
+        gateway = FakeGateway()
+
+        def cancel_during_verify(**kwargs):
+            Payment.objects.filter(pk=payment.pk).update(status="cancelled")
+            return GatewayVerifyResult(
+                success=True, status_code=100, ref_id="CANCEL-RACE-REF",
+                raw_response={"data": {"code": 100, "ref_id": "CANCEL-RACE-REF"}},
+            )
+
+        gateway.verify_payment = Mock(side_effect=cancel_during_verify)
+        callback_url = reverse("website:quote_gateway_callback", args=[payment.callback_token])
+        with patch("website.payment_services.get_payment_gateway", return_value=gateway):
+            response = self.client.get(callback_url, {"Status": "OK", "Authority": payment.authority})
+
+        self.assertEqual(response.status_code, 302)
+        payment.refresh_from_db()
+        self.assertEqual(payment.status, "cancelled")
+        self.assertEqual(payment.ref_id, "CANCEL-RACE-REF")
+        self.assertEqual(payment.raw_response["verify_state"], "verified_payment_terminal")
+        self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 0)
+        self.assertEqual(Payment.objects.count(), 1)
+        self._start()
+        self.assertEqual(Payment.objects.count(), 1)
+
+    def test_recently_verifying_attempt_is_not_expired_by_old_creation_time(self):
+        payment = Payment.objects.create(
+            quote=self.quote,
+            amount=self.quote.deposit_amount,
+            payment_kind="deposit",
+            method="gateway",
+            status="verifying",
+            authority="ACTIVE-VERIFY-AUTHORITY",
+            checkout_url="https://gateway.example/start/ACTIVE-VERIFY-AUTHORITY",
+        )
+        Payment.objects.filter(pk=payment.pk).update(
+            created_at=timezone.now() - timedelta(hours=2),
+            updated_at=timezone.now(),
+        )
+
+        response = self._start()
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse("website:quote_detail", args=[self.order.public_token]))
+        payment.refresh_from_db()
+        self.assertEqual(payment.status, "verifying")
+        self.assertEqual(Payment.objects.count(), 1)
+
+    def test_temporary_verify_failure_can_retry_without_ledger_credit(self):
+        self._start()
+        payment = Payment.objects.get()
+        gateway = FakeGateway()
+        gateway.verify_payment = Mock(side_effect=[
+            PaymentGatewayTemporaryError("temporary timeout"),
+            GatewayVerifyResult(success=True, status_code=100, ref_id="RETRY-REF"),
+        ])
+        callback_url = reverse("website:quote_gateway_callback", args=[payment.callback_token])
+        with patch("website.payment_services.get_payment_gateway", return_value=gateway):
+            first = self.client.get(callback_url, {"Status": "OK", "Authority": payment.authority})
+            payment.refresh_from_db()
+            self.assertEqual(payment.status, "pending")
+            self.assertEqual(payment.retry_count, 1)
+            self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 0)
+            second = self.client.get(callback_url, {"Status": "OK", "Authority": payment.authority})
+
+        self.assertEqual(first.status_code, 302)
+        self.assertEqual(second.status_code, 302)
+        payment.refresh_from_db()
+        self.assertEqual(payment.status, "paid")
+        self.assertEqual(payment.ref_id, "RETRY-REF")
+        self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 1)
+
+    @patch("website.payment_services.get_payment_gateway")
+    def test_provider_verify_rejection_never_creates_ledger(self, get_gateway):
+        self._start()
+        payment = Payment.objects.get()
+        gateway = FakeGateway()
+        gateway.verify_payment = Mock(return_value=GatewayVerifyResult(
+            success=False, status_code=-51, message="amount mismatch", raw_response={"data": {"code": -51}},
+        ))
+        get_gateway.return_value = gateway
+        response = self.client.get(
+            reverse("website:quote_gateway_callback", args=[payment.callback_token]),
+            {"Status": "OK", "Authority": payment.authority},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        payment.refresh_from_db()
+        self.assertEqual(payment.status, "failed")
+        self.assertEqual(payment.provider_status_code, -51)
+        self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 0)
 
     @override_settings(PAYMENT_GATEWAY_ENABLED=False)
     def test_disabled_gateway_does_not_create_payment(self):

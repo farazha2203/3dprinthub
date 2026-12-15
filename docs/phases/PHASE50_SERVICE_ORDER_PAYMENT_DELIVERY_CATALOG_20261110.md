@@ -5,6 +5,8 @@ Status: LOCAL_TESTED (97/97 broad regressions PASS; no migration drift, compile,
 ## Owner intent and acceptance
 Service order admin must let an operator approve a price then allow the owner/customer to submit multiple receipts; payment kinds: deposit, partial, full/balance. Bank transfer receipts and optionally online verified gateway remain customer-controlled; office POS and cash are recorded by the finance operator and independently confirmed. Manual receipts go to awaiting_review unless a privileged operator explicitly confirms them. Finances calculate cumulative paid, awaiting review and available balances without fake ledger or order paid flags. Shipping/hand-off: use the *same active* Store ShippingMethod list to record post, courier and pickup/office; dispatched and delivered states are distinct. The operator can manually mark delivered only after a paid, accepted immutable quote. The customer sees the shipment status and tracking.
 
+Late verified online callback for a cancelled service order: retain provider reference and verification evidence for financial reconciliation, keep Payment pending, create no ledger credit, and preserve the cancelled Order state. The callback UI must tell the customer that Finance review is required. Regression: `Phase30OnlinePaymentTests.test_verified_late_callback_for_cancelled_order_requires_reconciliation`.
+
 The service quote's catalog-linked path must select the identical active MaterialColorOption (type/brand/color/rate) and PrintQuality models used on the Store. Prices from the selected Desktop-managed Offer are: per-gram sale price = roll sale price / roll weight; chargeable grams = part + support×multiplier; machine = print hours×Offer's print_hourly_rate; supervision = print hours×Offer's supervision_hourly_rate; preheat = preheat hours×Offer's preheat_hourly_rate; assembly per piece, quantity. Desktop rounds monetary components HALF_UP, and the total must use the same raw combined HALF_UP rounding (record any ±1 rounding adjustment separately). A chosen Offer prices the service Quote; legacy non-Offer draft quotes preserve their prior formula and confirmed quotes retain existing immutable snapshots. Per-unit vs batch print-time is explicit.
 
 ## Scope of code changes
@@ -29,3 +31,13 @@ Keep live Order #1 (draft/4 pieces/200 minutes/`per_piece`/805000 Toman) unchang
 
 ## Test / release evidence
 Final local broad regression **97/97 PASS** across Catalog Offer formula (including fractional total rounding), old Quote pricing and payment/gateway functionality, customer partial receipts, cash/POS idempotency, delivery with post/courier/pickup, original private images, and website baseline. `manage.py check` PASS with known prior notices, `makemigrations --check --dry-run` no drift, Python compile PASS, shell `bash -n` PASS, Git diff hygiene PASS. Tested candidate SHA and backed-up guarded deploy evidence must be recorded only after execution. Host read-only preflight reverified clean SHA `df1be38355da6f3fa16ce5f480e5da81b5ae239a`, migrations 0025/0026 applied.
+
+
+## Service payment cancellation race — 2026-12-15
+
+The final settlement helper now validates the locked parent Order's terminal state in the same transaction as Payment and ledger changes. Cancellation between provider callback validation and final settlement leaves the verified reference pending for Finance reconciliation, creates no ledger credit, and does not reactivate the Order. A targeted regression reproduces this exact interleaving; combined payment/Admin/Store suite passed 53/53 on Django 6.0.7 with an in-memory SQLite test database.
+
+
+## Payment race and shared provider adapter — 2026-12-15
+
+The shared provider contract is at `shared/payment_gateways/`, with explicit-config reuse and compatibility aliases under `website/payment_gateways/`. At settlement, terminal Order/Payment states cannot be overwritten by late Verify. Successful terminal results and unknown terminal outcomes are retained for Finance review, no ledger credit is created, and another charge is blocked. Stale-attempt cleanup uses `updated_at` so a recently active Verify is not cancelled due only to its old creation time. Targeted integration and race regressions are in the 56/56 focused suite; SQLite test locks do not prove MySQL concurrency behavior.

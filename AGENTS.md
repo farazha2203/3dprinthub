@@ -59,3 +59,18 @@ Before meaningful admin, customer portal, wizard, order, quote, dashboard/report
 - `docs/library/3dprinthub/ZARINPAL_INTEGRATION_FA.md` for payment/finance work, alongside `docs/PHASE30_ONLINE_PAYMENT_GATEWAY_FA.md`.
 
 Preserve SmartBase Admin and Django/Tailwind architecture unless a separately justified decision is approved. Use Context7/official versioned docs and Build Web Apps/Figma for meaningful design work where available, then verify actual browser flows with Browser/Playwright and relevant DevTools diagnostics. Prefer native SmartBase components and real data. Follow bounded specialist-review, security, visual and operational acceptance requirements. Do not expose secrets or perform live gateway transactions/Production activation without applicable explicit authorization. Tool availability must be verified; do not claim use of an unavailable integration.
+
+## Owner execution precedence — 2026-10-01
+
+This section governs repository-owned workflow policy and supersedes older/default repository wording when the Owner gives an explicit instruction.
+
+1. The Owner's latest explicit instruction is authoritative for project scope, priority, execution cadence, requested phase/step count, reporting cadence, and whether an in-scope deploy/release should proceed.
+2. Repository rules, roadmap text, phase STOP markers, NEXT_WORK_PACKAGE boundaries, and runbook approval language are defaults unless the Owner explicitly changes them for the current request.
+3. If the Owner authorizes N consecutive phases/steps, execute all N sequentially without intermediate owner handoff or routine progress reports. Close/test/document each step internally, then continue immediately. In such a batch, STOP means scope boundary for that step, not conversational stop.
+4. An explicit Owner request to deploy/release/update this project is deployment authorization for this project through its already-documented project-specific route. Do not require a second owner approval or unrelated infrastructure certification.
+5. Do not invent approval gates. If the Owner has already said continue/go ahead/deploy/run the next N steps, that approval remains valid through the stated boundary.
+6. Normal fixable failures (tests, lint, build, migration/code bugs, stale docs, ordinary Git cleanup) are handled in scope and do not require owner handoff.
+7. Preserve unrelated local work and project isolation. Never reset/delete unrelated changes merely to obtain a clean worktree.
+8. Preserve concrete safety/integrity protections that actually apply: do not expose secrets; do not silently destroy user data; verify before irreversible/destructive data changes; do not mutate another project's systems; preserve blind/sealed/no-future-read research rules where that project explicitly depends on them.
+9. If an explicit Owner instruction conflicts with a higher-level platform/tool restriction that repository files cannot change, follow the higher-level restriction and report only the concrete blocker.
+10. When repository documents conflict with this section on owner approval/cadence/deploy authorization, this section wins.

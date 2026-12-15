@@ -1,9 +1,24 @@
+## 2026-12-15 — Service quote Sandbox acceptance correction
+A fresh no-charge run through an isolated SQLite database and a local callback reachable from the checkout browser passed: provider `Status=OK`; server Verify code `100` and reference present; service Payment and Order `paid`; one ledger entry; duplicate callback preserved paid state and ledger count `1`. The earlier `testserver`/expired-Authority result was inconclusive and is superseded, not a confirmed application failure. Production gateway remains disabled; Host quota is still below deploy/rollback reserve. No Production/customer data or the protected Windows Catalog Center was accessed.
 ## 2026-12-12 — Host quota inspection for template-only deployment
 Observed: the Host shell has no quota command, and generic UAPI DiskUsage module loading fails. The account-level Quota get_local_quota_info read succeeded and showed 2,075,529,216 of 2,097,152,000 bytes used; filesystem df alone understates cPanel account quota.
 
 Correct handling: use cPanel StatsBar get_stats display=diskusage for the deploy gate. Keep the existing standard deployer's large reserve intact. For this no-database template-only change, use its dedicated runner with a real 4 MiB account probe, minimum free headroom, exact changed-file allowlist, source backup, and source rollback. Do not delete retained backups to force the release.
 
 Verification: live account quota was read through the 3DPrintHub reverse tunnel; deployment remains pending until runner and production checks complete.
+## 2026-12-15 — Initial service quote Sandbox attempt was inconclusive (resolved by repeat)
+**Observed:** An isolated no-charge ZarinPal Sandbox checkout for a service quote returned `Status=OK`, but the callback flow ended with `Payment.status=failed`; the test assertion found no `verify_state` in the saved response. The Sandbox checkout Authority later expired. The browser could not resolve the test-only callback hostname `testserver`, so it could not provide an end-to-end reachable callback for a clean repeat.
+**Resolution:** A fresh Sandbox attempt using a callback reachable from the checkout browser verified successfully (provider code 100, reference present), with paid payment/order, one ledger entry and idempotent duplicate callback. The earlier Authority had expired; it did not establish a product Verify defect.
+**Corrective verification:** Fresh isolated SQLite + local callback `127.0.0.1:8765`; provider checkout `Status=OK`; server Verify code `100` with a reference; paid Payment/Order; exactly one ledger entry and idempotent duplicate callback.
+**Safety:** The fresh test used a disposable SQLite database and sandbox UUID. No Production order, payment, ledger, inventory, fulfillment, setting, or customer data was touched; no real charge was made. Production activation remains separately gated.
+**Prevention:** Treat checkout `Status=OK` as a redirect result only. Acceptance requires callback, provider Verify, paid state, receipt/ledger, and idempotent fulfillment evidence for each checkout domain.
+
+## 2026-12-14 — ZarinPal Sandbox request smoke does not prove checkout settlement
+**Observed:** A direct request to the official ZarinPal Sandbox endpoint returned an Authority and sandbox checkout URL when run with a disposable UUID under temporary Django settings. Production `phase30_payment_audit` remains `OK`, while `gateway_ready=0` and `PAYMENT_GATEWAY_ENABLED=False`.
+**Boundary:** The smoke exercised only request creation. It did not visit checkout, execute callback Verify, create a StorePayment/ledger event, issue a receipt, or trigger fulfillment. No Production business state or setting changed.
+**Correct next step:** Configure the owner-provided Merchant ID through a masked Host secret channel and run the complete Sandbox path against an isolated test order/environment. Keep global Production checkout disabled until end-to-end acceptance. Do not equate Authority creation with a successful payment.
+**Prevention:** Record provider request, browser checkout, server Verify, ledger/receipt, and fulfillment as separate acceptance gates; a request-only probe is not Sandbox UAT.
+
 ## 2026-10-13 — Isolated worktree test environment has no `.env`
 **Observed:** the first Django test invocation from the clean Release worktree stopped during settings initialization because `DJANGO_SECRET_KEY` was absent. This was a Local test-environment setup issue, not an application/test failure.
 
@@ -2720,3 +2735,96 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Correction:** Release `73087f04adff86a07aaaaf84c79cc0c357015227` replaces affected `date_hierarchy` usage with timezone-safe date filters and fixes the two display methods. Guarded GitHub-first deployment applied Store.0044 and passed all backups, state-preservation and post-migration checks.
 **Verification:** authenticated live browser confirmed `/admin/store/storepayment/`, `/admin/website/payment/`, `/admin/website/paymentledgerentry/` and `/admin/website/sitesetting/` return their functional Admin pages. Guarded runtime smoke rendered 13 related Admin changelists HTTP 200; Home and Store HTTP 200. No payment state was changed.
 **Unresolved separate item:** online gateway cannot start until Merchant ID is configured. `PAYMENT_GATEWAY_ENABLED=False`, Sandbox remains on; no credential was configured and no charge was made. Other alleged 500s require their exact route for diagnosis.
+## 2026-12-14 — Merchant ID cannot be configured in web Admin by design (SUPERSEDED 2026-12-15)
+**Historical observation:** Owner wants the supplied ZarinPal Merchant ID activated. The then-current code used Host environment values.
+**Superseded handling:** The owner explicitly clarified that Merchant ID must be entered via the Admin UI and does not want file-based entry. The current candidate implements encrypted Admin storage and masked display. Do not copy the value into `.env`, source, logs, tests, or diagnostics. Keep Production payments disabled pending deployment and separate Sandbox/live acceptance gates.
+**Current verification:** See the 2026-12-15 Admin-managed setup and payment-safety entries below.
+## 2026-12-15 — Late verified callback could reactivate a cancelled service order
+**Observed:** An isolated regression created a valid pending service payment, cancelled its Order, then returned a successful provider Verify. The callback marked Payment `paid`, created a ledger credit, and changed the cancelled Order state.
+**Root cause:** `process_gateway_callback()` rechecked the Payment but `mark_payment_paid()` did not guard the parent Order's terminal cancellation state after the external Verify call.
+**Fix:** Reacquire Quote then Payment locks after Verify; for a cancelled Order, retain provider reference and response with `verify_state=verified_order_terminal`, keep Payment pending, create no ledger entry, preserve the cancelled Order, and display a Finance reconciliation message.
+**Verification:** The regression failed before the fix (`paid` observed instead of `pending`) and passed after the fix on an in-memory SQLite test database. Combined payment/Admin/Store regression passed 52/52, including temporary Verify retry and rejected Verify with zero ledger credits; Django check, no-migration check, syntax and diff checks passed.
+**Prevention:** Treat callbacks as delayed/untrusted even after valid provider Verify; recheck parent order terminal state under the financial lock before recording a credit.
+
+
+## 2026-12-15 — Service payment cancellation race at settlement boundary
+**Observed:** A cancellation occurring after the callback's post-Verify order check but immediately before `mark_payment_paid()` could still let the separate settlement transaction mark the payment paid and create a ledger credit.
+**Root cause:** Terminal-order validation existed in the callback but not at the final settlement boundary; cancellation could commit in the gap between those transactions.
+**Fix:** `mark_payment_paid()` now rechecks the parent Order while holding the Quote/Payment settlement locks. If the order is cancelled/refunded, it retains the verified reference and state for Finance reconciliation, leaves the payment pending, creates no ledger credit, and preserves the order status. The callback reports reconciliation rather than success.
+**Verification:** Added a regression that cancels the Order exactly between callback validation and settlement. It passes; the focused payment/Admin/Store suite passes 53/53 on Django 6.0.7 with an in-memory SQLite test database. Existing Google-credentials, CKEditor 4, and in-memory realtime warnings remain.
+**Prevention:** Revalidate parent business-object terminal state inside the same transaction that changes payment status or writes financial ledger entries.
+
+
+## 2026-12-15 — Verify race could override a cancelled Payment and stale creation time expired active verification
+**Observed:** A payment could be cancelled while the provider Verify request was in flight; a late success could pass into settlement. Also, a newly active `verifying` attempt with an old `created_at` could be cancelled by the TTL cleanup while its current verification was still running.
+**Root cause:** Callback initiation changed terminal Payment state to `verifying` without preserving its prior state; settlement only rechecked the Order, and stale-attempt expiry used attempt creation time rather than last activity.
+**Correction:** Preserve terminal Payment state during provider Verify. A late successful Verify is stored as `verified_payment_terminal` for Finance reconciliation without ledger credit; unresolved holds block another charge. Expiry now uses `updated_at`, which is refreshed when verification begins. Terminal Orders are also rejected by new checkout attempts.
+**Verification:** Added cancellation-during-Verify and old-created/recently-updated verifying regressions; both pass in the focused payment/Admin/Store suite.
+## 2026-12-15 — ZarinPal credential entry moved to Admin form
+
+**Status:** IMPLEMENTED / LOCAL_TESTED in PR #84 worktree; not deployed.
+
+**Supersedes:** The older Phase50.A3 and Phase30 notes directing the owner to place `ZARINPAL_MERCHANT_ID` in Host environment. That was the former setup contract and is no longer the requested operator workflow.
+
+**Correct flow:** Enter Merchant ID and gateway options at `/admin/website/sitesetting/payment-setup/`. The Admin form encrypts Merchant ID with AES-GCM before database storage, masks it on read, preserves it when left blank, and supports explicit clearing. The stable Django `SECRET_KEY` remains an infrastructure secret because it encrypts/decrypts the stored value; the owner does not enter Merchant ID into a source or environment file. Legacy environment fallback is only for compatibility.
+
+**Verification:** 65 focused payment/Admin/provider/Store tests pass; Django check passes with known Google/CKEditor/Realtime warnings; migrations show no drift; `pip check` and `git diff --check` pass. Merchant ID was not entered; Production was not changed. Before rollout refresh quota and rollback proof on the dedicated tunnel. After deployment, enter the owner credential through the Admin page and run Sandbox checkout/callback/Verify/receipt/ledger/fulfillment acceptance. Keep live activation separately gated.
+
+## 2026-12-15 — Payment attempt could verify against changed gateway settings (fixed locally)
+**Observed:** callbacks used current Admin Merchant ID and Sandbox mode even though amount/currency were stored on payment. Editing gateway settings while a payment was pending could route Verify to the wrong merchant/environment. The regular setup form also allowed an enabled Live configuration in one save.
+**Fix:** encrypt Merchant ID + Sandbox + currency into each new payment attempt; use that immutable snapshot for callback/operator Verify. Prevent the regular setup form from enabling non-Sandbox payments. Legacy attempts with no snapshot retain compatibility through current configuration; fresh Production audit had no gateway pending attempts at the time checked. New schema migrations are additive.
+**Verification:** 50/50 focused Admin/service/store tests; Django system check, migration drift and `git diff --check` pass. Local only; Production unchanged and deploy remains quota-blocked.
+
+## 2026-12-15 — Payment credential rotation and audit scope (fixed locally)
+**Observed:** ciphertext could only be decrypted using the current Django SECRET_KEY, and Admin audit marked every setting changed on every save.
+**Fix:** accept SECRET_KEY_FALLBACKS during key rotation; always encrypt newly saved values with the current key. Record only fields whose values actually changed and use a generic credential-change marker.
+**Verification:** added focused regressions to the payment/Admin suite; Production remains unchanged.
+## 2026-12-15 — Fresh cPanel quota read could not be verified
+**Observed:** cPanel StatsBar HTTPS request to `127.0.0.1:2083` failed certificate hostname validation. The account-level `uapi --user=sfkilvrs` command failed because the Host bridge operator is not privileged to setuid.
+**Root cause:** attempted read mechanisms do not provide an authenticated account-level cPanel context from this shell.
+**Handling:** no TLS verification bypass, credential extraction, or quota inference from `df`. Keep the prior last-successful exact quota (~27.8 MiB free) as historical evidence only and mark current quota unverified. Retry via a valid authenticated read-only cPanel session or supported project-owned UAPI flow; preserve rollback backups and do not deploy until the required reserve is freshly proven.
+## 2026-12-15 — Admin gateway settings allowed a disabled Live mode selection
+**Observed:** regular Admin validation rejected only the combination enabled + Sandbox off; an operator could save Sandbox off while keeping online payments disabled.
+**Root cause:** environment validation was conditional on the payment enable checkbox rather than on the ordinary form boundary.
+**Fix:** reject Sandbox-off on every regular Admin save and direct operators to the separately implemented Live flow. Add a regression for disabled gateway + Sandbox off.
+**Verification:** Admin settings suite 11/11 and combined payment/Admin/Provider/Store suite 60/60 pass on pinned Django 6.0.7 with in-memory SQLite. Production remains unchanged and payment enablement is not altered.
+
+## 2026-12-15 — Re-entering an unchanged credential did not rotate stored ciphertext
+**Observed:** Admin skipped encryption when entered Merchant ID equaled the decrypted stored value, so the documented re-entry procedure could not replace ciphertext encrypted under an old `SECRET_KEY`.
+**Root cause:** the view compared plaintext values and treated an explicit nonblank Admin submission as a no-op.
+**Fix:** always re-encrypt any nonblank submitted credential with the current key; blank continues to preserve it. Added a key-rotation regression using old-key fallback.
+**Verification:** same-credential rotation regression passes in Admin suite 11/11; combined payment/Admin/Provider/Store suite passes 60/60 on pinned Django 6.0.7. No Production credential or setting was touched.
+# ERR-2026-12-15 — Payment Admin route absent on current Production release
+
+- Symptom: Authenticated navigation to `/admin/website/sitesetting/payment-setup/` on Production returns to `/admin/`; the shell reports the `payment-setup` target does not exist.
+- Scope: Current Production is `73087f04adff86a07aaaaf84c79cc0c357015227`; candidate implementation is in PR #84 at `300ec6a23461695cd45c1276ba1f2000ef53e7c2`. This is a release gap, not evidence that the candidate route itself fails.
+- Root cause: Candidate code and additive migrations `website.0031/0032` and `store.0045` are not deployed to Production.
+- Correct fix: Review/CI the candidate, pass the existing quota/backup/rollback gates, deploy only from GitHub using the dedicated 3DPrintHub runner, then verify route, form permissions and migration state in authenticated browser.
+- Verification: Read-only Production browser returned to `/admin/`; Host identity remains on the prior release SHA. Candidate route has focused local coverage; combined payment/Admin/provider/Store suite passes 60/60.
+- Prevention: Do not tell the owner that Admin setup is ready before the exact Production route and schema are live. Do not copy Merchant ID into files or bypass quota/rollback requirements.
+
+# ERR-2026-12-15 — Fresh cPanel quota probe unavailable
+
+- Symptom: Host has no `quota` executable; `df -Pk /home/sfkilvrs` reports filesystem capacity only. cPanel StatsBar by loopback previously failed certificate hostname validation, and account-level UAPI CLI refuses normal-user setuid. The visible cPanel browser tab is at the login form.
+- Root cause: No authenticated, TLS-valid cPanel quota channel is available to this session.
+- Failed approaches: Filesystem `df` is not an account quota measure; do not disable certificate validation; do not run privileged UAPI as an unprivileged user.
+- Correct fix: Use authenticated cPanel UI/StatsBar through a valid browser session or another documented read-only authenticated cPanel mechanism, then capture exact bytes and timestamp.
+- Verification/status: Dedicated Host reverse bridge and Host identity pass. Exact fresh quota remains unverified; last valid evidence was about 27.8 MiB free, below required reserve. No backup or file was deleted.
+- Prevention: Never infer account quota from disk-wide free space or delete retained rollbacks to force a deploy.
+# 2026-12-15 — Fresh cPanel quota recheck and Admin-payment rollout remain gated
+- The dedicated 3DPrintHub route and read-only identity succeeded. Fresh `Quota.get_local_quota_info` returned 2,068,000,768 bytes used of 2,097,152,000 (29,151,232 bytes, about 27.8 MiB free), below the Admin candidate's 48 MiB reserve.
+- Production is still SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no files, database, backups, settings, or payment state changed. Preserve `stderr.log.20261214.gz`.
+- Stop before any write, reservation probe, backup creation, migration, Git mutation or restart until a fresh valid quota gate meets reserve. Do not remove prior backups to obtain capacity.
+- A candidate-specific runner is pushed at `8e2cdb8e` and its GitHub allowlist/migration contract plus Bash syntax passed. It checks quota/reserve before writes and preserves additive schema/data on source rollback. Do not invoke it until the quota/rollback gates are freshly proven.
+# ERR-2026-12-15 — Phase50.A3 runner does not cover Admin ZarinPal candidate
+- Symptom: the existing `phase50_a3_store_online_payment_deploy.sh` requires historical baseline `ffacd85...`, enforces exactly one migration (`store.0044`), and its strict delta allowlist excludes the Admin-managed gateway code and migrations.
+- Root cause: that runner was authored for Store callback-token deployment, before the Admin settings and per-attempt snapshots were added.
+- Correct handling: do not run it for PR #84. First pass candidate-specific CI, then author and contract-test a runner pinned to the current verified Host SHA that handles the exact migrations `website.0031/0032` and `store.0045`, checks MySQL prestate, backups and rollback for all three apps, and preserves disabled Live mode.
+- Verification: inspected the checked-in runner and candidate diff; it does not cover this change. Production remains unchanged. Fresh quota is still unavailable and last valid evidence (~27.8 MiB free) is below the 48 MiB gate.
+- Prevention: runner applicability is proven by exact baseline, migration plan, allowlist and rollback inspection; never treat a prior Phase50 runner as generic deploy tooling.
+# ERR-2026-12-15 — Payment CI inherited Production MEDIA_ROOT
+- Symptom: the first GitHub Python 3.12 payment job reached all migrations and 77/78 focused tests passed; the manual receipt upload errored creating `/home/sfkilvrs/public_html/media`.
+- Root cause: CI inherited the repository's Production default for `MEDIA_ROOT`, which is not writable on GitHub runners.
+- Correct fix: set `MEDIA_ROOT` to a runner-temporary directory in the isolated CI environment; do not alter application or Production media paths for this test-only issue.
+- Verification: rerun the identical CI suite with the temporary media path and require all checks to pass.
+- Prevention: CI must define disposable database and media paths explicitly whenever tests upload files.

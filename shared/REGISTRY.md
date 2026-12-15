@@ -10,6 +10,7 @@ Track reusable capabilities to avoid rebuilding from zero.
 | WhatsApp | TBD | TBD | TBD | TBD | AUDIT_REQUIRED | Approved API |
 | AI Provider Layer | TBD | TBD | TBD | TBD | AUDIT_REQUIRED | Reusable abstraction |
 | Guided Setup/Wizard | TBD | TBD | TBD | TBD | AUDIT_REQUIRED | Dependency-aware |
+| ZarinPal v4 provider adapter | farazha2203/3dprinthub | `shared/payment_gateways/`; `docs/integrations/zarinpal/` | `9133ee4df31abd67cce58ff4d866a9fe18a7dd5d` | Python / requests; optional Django settings | VERIFIED | Provider client only; each site must bind its own order, callback, ledger and fulfillment flow. No secrets in source. |
 
 Statuses: EXPERIMENTAL / VERIFIED / CANONICAL / DEPRECATED. Record exact source commit and compatibility notes.
 

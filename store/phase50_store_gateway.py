@@ -53,7 +53,7 @@ def reconcile_gateway_payment(payment_id, *, actor=None):
     if not gateway_amount or currency not in {"IRT", "IRR"}:
         return "snapshot_missing"
 
-    gateway = get_payment_gateway(_site_setting(), require_enabled=False, provider_slug="zarinpal")
+    gateway = get_payment_gateway(_site_setting(), require_enabled=False, provider_slug="zarinpal", encrypted_snapshot=payment.gateway_config_encrypted)
     checked_at = timezone.now().isoformat()
     try:
         result = gateway.verify_payment(
@@ -152,6 +152,15 @@ def gateway_start_view(request, order_number):
     if not ready:
         messages.error(request, reason)
         return redirect("store:order_detail", order_number=order.order_number)
+    minimum = int(getattr(setting, "online_payment_minimum_toman", 0) or 0)
+    maximum = getattr(setting, "online_payment_maximum_toman", None)
+    if minimum and order.total_amount < minimum:
+        messages.error(request, f"حداقل مبلغ پرداخت آنلاین {minimum:,} تومان است؛ روش پرداخت دیگری را انتخاب کنید.")
+        return redirect("store:order_detail", order_number=order.order_number)
+    if maximum and order.total_amount > int(maximum):
+        messages.error(request, f"حداکثر مبلغ پرداخت آنلاین {int(maximum):,} تومان است؛ روش پرداخت دیگری را انتخاب کنید.")
+        return redirect("store:order_detail", order_number=order.order_number)
+    gateway = get_payment_gateway(setting)
 
     with transaction.atomic():
         order = StoreOrder.objects.select_for_update().get(pk=order.pk)
@@ -176,9 +185,10 @@ def gateway_start_view(request, order_number):
             messages.warning(request, "وضعیت درخواست قبلی درگاه نامشخص است؛ برای جلوگیری از پرداخت تکراری، با پشتیبانی تماس بگیرید.")
             return redirect("store:order_detail", order_number=order.order_number)
         payment.raw_response = {"request_state": "requesting", "requested_at": timezone.now().isoformat()}
-        payment.save(update_fields=["raw_response", "updated_at"])
+        from website.payment_secret_storage import encrypt_current_payment_config
+        payment.gateway_config_encrypted = encrypt_current_payment_config(setting, gateway)
+        payment.save(update_fields=["raw_response", "gateway_config_encrypted", "updated_at"])
 
-    gateway = get_payment_gateway(setting)
     callback = request.build_absolute_uri(reverse("store:gateway_callback", kwargs={"callback_token": payment.callback_token}))
     try:
         result = gateway.create_payment(
@@ -263,7 +273,7 @@ def gateway_callback_view(request, callback_token):
 
     setting = _site_setting()
     try:
-        gateway = get_payment_gateway(setting, require_enabled=False, provider_slug="zarinpal")
+        gateway = get_payment_gateway(setting, require_enabled=False, provider_slug="zarinpal", encrypted_snapshot=payment.gateway_config_encrypted)
         request_snapshot = payment.raw_response if isinstance(payment.raw_response, dict) else {}
         result = gateway.verify_payment(
             amount_toman=payment.amount,

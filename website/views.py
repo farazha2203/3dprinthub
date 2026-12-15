@@ -242,6 +242,10 @@ def quote_gateway_callback_view(request, callback_token):
         messages.warning(request, "پرداخت تکمیل نشد یا در صفحه درگاه لغو شد. می‌توانید دوباره تلاش کنید.")
     elif outcome in {"retry", "verifying"}:
         messages.info(request, "تأیید پرداخت هنوز نهایی نشده است. چند لحظه دیگر همین صفحه را دوباره باز کنید.")
+    elif outcome == "reconciliation":
+        messages.warning(request, "درگاه پرداخت را تأیید کرده است، اما سفارش لغو شده و دریافت وجه باید توسط واحد مالی بررسی شود.")
+    elif outcome == "payment_reconciliation":
+        messages.warning(request, "درگاه پرداخت را تأیید کرده یا نتیجه هنوز قطعی نیست، اما این تلاش قبلاً بسته شده است؛ پیش از پرداخت مجدد واحد مالی باید آن را تطبیق دهد.")
     else:
         messages.error(request, "تأیید پرداخت ناموفق بود. هیچ مبلغی در سایت به‌عنوان پرداخت‌شده ثبت نشد.")
     return redirect("website:quote_detail", token=token)

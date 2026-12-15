@@ -1,3 +1,5 @@
+## 2026-12-15 — Service quote Sandbox acceptance correction
+A fresh no-charge run through an isolated SQLite database and a local callback reachable from the checkout browser passed: provider `Status=OK`; server Verify code `100` and reference present; service Payment and Order `paid`; one ledger entry; duplicate callback preserved paid state and ledger count `1`. The earlier `testserver`/expired-Authority result was inconclusive and is superseded, not a confirmed application failure. Production gateway remains disabled; Host quota is still below deploy/rollback reserve. No Production/customer data or the protected Windows Catalog Center was accessed.
 ## 2026-12-12 — Enamad trust seal on the homepage
 Status: LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING. The exact owner-supplied official Enamad markup is below the Home footer only. The dedicated deployment runner is limited to this template delta, no DB/static/media changes, and quota-safe verified rollback. Close after live Home HTTP/markup verification. See docs/phases/PHASE50_ENAMAD_HOME_EMBED.md.
 ## 2026-12-08 — Phase50.A2U customer order journey visual completion
@@ -1164,15 +1166,98 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] Only after Host gates pass, deploy approved GitHub commit and verify payment Admin, customer order, receipt and gateway readiness. Real-money/live merchant activation requires separate authorization.
 
 ## 2026-12-14 — Payment Admin reliability and ZarinPal setup
+- [x] Prove Store product Sandbox checkout, real callback Verify, paid receipt/order, exactly-once fulfillment event and idempotent repeated callback in isolated in-memory SQLite (2026-12-15; no Production data).
+- [x] Verify service quote Sandbox callback using a fresh reachable local target and Authority; Verify code 100, paid Payment/Order, exactly one ledger entry and duplicate callback idempotency.
+- [ ] Refresh Host quota to the documented deploy/rollback reserve before any release; preserve existing rollback artifacts.
+- [ ] Keep Production gateway disabled until Store and service acceptance are complete and live activation is separately authorized.
+- [x] Add authenticated, secret-safe Payment Setup page and SiteSetting shortcut; display Store/service coverage and separate server/site readiness gates (Local 42 focused regressions pass).
+- [ ] Enter Merchant ID through protected Host Environment (owner action); Sandbox E2E all the way through callback, verify, receipt/ledger and fulfillment.
 - [x] Reproduce the live Admin HTTP 500 and confirm the MySQL timezone-table/date-hierarchy root cause.
 - [x] Implement the no-schema Admin correction; add changelist render coverage for 13 payment/order/finance/source lists and two profit display regressions.
 - [x] Audit the credential contract and masked live state. Site switch is on, but the environment gateway and merchant credential are unset; Sandbox remains on.
-- [ ] Publish/review the minimal no-migration hotfix PR against the Production release base.
-- [ ] Resolve official cPanel quota headroom without deleting valid rollback evidence; meet project reserve and full-backup gates.
-- [ ] Deploy through the dedicated route and verify all affected Admin pages in Production.
-- [ ] Set the merchant ID through a masked Host prompt and complete provider-authorized Sandbox checkout, callback, receipt and fulfillment UAT.
+- [x] Publish/review and deploy the minimal no-migration Admin hotfix through the dedicated route; Production runtime is `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- [x] Resolve deploy quota/rollback gates and verify all 13 affected Admin changelists plus owner-reported payment routes in Production.
+- [x] Verify direct provider Sandbox request connectivity with a disposable UUID under temporary settings; no app or Production business state changed.
+- [ ] Set the owner-provided Merchant ID through a masked Host secret channel and complete Sandbox checkout, callback, receipt/ledger and exactly-once fulfillment UAT against an isolated test target.
+- [ ] Inspect any other reported 500 pages after their exact URLs are supplied; the eight verified finance/payment pages currently load.
 - [ ] Do not enable live charges until separately authorized live-merchant UAT.
 
 **2026-12-14 release-preparation update:** Scoped A3 deploy runner and rollback contract are implemented and covered by an offline self-test. A direct `RequestFactory` regression renders all 13 affected changelists. Combined payment/Admin tests pass 47/47. PR #82 remains Draft until this tested delta is pushed/reviewed. Dedicated tunnel is healthy; live cPanel reserve/backup proof is still required before promotion. No Production mutation has occurred.
 
 **2026-12-14 Production closeout:** PR #82 merged and A3 deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`. Real quota reserves, complete rollback, Store.0044, unchanged financial states, 13 Admin renders and authenticated checks of the four reported Admin routes passed. Remaining phase work is masked Merchant ID configuration and provider Sandbox UAT; live charges remain disabled. Diagnose further reported 500s from exact URLs only.
+## 2026-12-15 — Service payment callback safety
+
+- Phase30 late-callback case: IMPLEMENTED / LOCAL_TESTED. Cancelled service orders stay cancelled after a late successful Verify; the provider reference is retained for Finance reconciliation, Payment stays pending, and no ledger credit is written.
+- Combined payment/Admin/Store regressions: 52/52 PASS, including temporary Verify retry and rejected Verify without ledger credit. Production gateway remains disabled. Host quota is below the deploy reserve, so deployment remains BLOCKED pending capacity/rollback proof.
+- Remaining: provider timeout/amount/currency and concurrent callback matrix; full service and Store production/quality/delivery acceptance.
+
+
+## 2026-12-15 — Payment settlement race follow-up
+
+- [x] Recheck cancelled/refunded Order state within the final service-payment settlement transaction, retain provider reference for Finance reconciliation, avoid ledger credit, and return a reconciliation outcome to the customer callback.
+- [x] Regression reproduces cancellation between callback validation and settlement. Combined payment/Admin/Store tests: 53/53 PASS on Django 6.0.7 with an in-memory SQLite database.
+- [ ] Continue remaining provider callback/concurrency and full order-fulfillment acceptance. Production gateway stays disabled pending capacity, rollback, protected configuration, and authorized activation gates.
+
+
+## 2026-12-15 — Reusable ZarinPal capability and settlement race closure
+
+- [x] Extract provider contracts/client to shared Python module while preserving Website import compatibility.
+- [x] Add an explicit config entry point reusable by another Django project; add docs kit, blank env template and acceptance CSV.
+- [x] Cover cancelled Order after Verify, cancelled Payment during Verify, TTL against active Verify, pending reconciliation hold and no duplicate charge/ledger.
+- [x] Focused payment/Admin/Store suite: 56/56 PASS on Django 6.0.7 with in-memory SQLite.
+- [ ] Verify current vendor contract in official docs and merchant panel before each new deployment; official docs were not machine-readable in the 2026-12-15 check.
+- [ ] Continue target-DB concurrency, complete Store/service fulfilment, G0-G6 acceptance, capacity/rollback and release verification. Keep live gateway disabled.
+
+## 2026-12-15 — Admin-entered ZarinPal configuration
+- [x] Add an authenticated Admin setup form matching the owner-provided gateway fields; store the Merchant ID encrypted at rest and never render its raw value.
+- [x] Validate required credential/limits/mode, support blank-preserve and explicit clear, retain manual payment paths, and enforce configured maximums in checkout services.
+- [x] Keep Sandbox as default; document that fee percent is currently informational and does not change customer totals.
+- [x] Focused payment/Admin/Store regressions: 65/65; Django check, migration drift, dependency and diff checks pass (existing optional dependency warnings remain).
+- [ ] Push/review PR #84; deploy only after fresh Host quota and rollback reserves pass; configure the Merchant ID after the Admin page is deployed; perform isolated Sandbox UAT before separate live-activation authorization.
+
+## 2026-12-15 — ZarinPal settings and attempt isolation
+- [x] Enter Merchant ID through Admin UI, encrypt at rest, mask in UI; no file-based Merchant ID entry.
+- [x] Refuse enabling live payments in the normal settings form; keep actual live activation as an independent future approval/acceptance gate.
+- [x] Snapshot Merchant ID, Sandbox mode and currency per Store/service payment attempt using authenticated encryption; Verify uses that snapshot.
+- [x] Focused tests 50/50 PASS and migration drift check clean.
+- [ ] Deploy migrations and UI after Host quota/rollback reserve is sufficient; Production settings remain unchanged.
+- [ ] Run fresh Sandbox UAT using credential entered in Admin, then build separately authorized Live activation workflow.
+## 2026-12-15 — Admin-only credential setup and reusable integration kit
+- [x] Correct cross-site guide to pass Admin-stored/decrypted Merchant ID to the shared adapter in memory; remove Merchant ID from `.env.example`.
+- [x] Record exact current Production/Admin-route and GitHub PR evidence; no credential entry or Production mutation.
+- [ ] Get an exact fresh cPanel quota report using a valid authenticated read-only route; do not bypass TLS or delete backups.
+- [ ] Complete required review and deploy PR #84 with verified rollback capacity; enter Merchant ID from Admin only after deployment.
+- [ ] Run Admin-configured Sandbox UAT for both Store and service payments; implement and verify separate Live activation workflow before customer real payments.
+- [ ] Continue remaining payment security/concurrency gates and G0-G6 acceptance.
+## 2026-12-15 — Payment review hardening follow-up
+- [x] Make normal Admin settings reject Sandbox-off even when online payments remain disabled.
+- [x] Allow safe Admin re-entry of the same Merchant ID to re-encrypt SiteSetting under a rotated current `SECRET_KEY`; preserve encrypted pending-attempt snapshot compatibility.
+- [x] Add focused regressions for disabled-Live configuration rejection and same-credential key rotation.
+- [x] Run pinned-version regressions: Admin 11/11 and combined payment/Admin/Provider/Store 60/60; Django check, migration drift and pip dependency checks pass with known warnings.
+- [ ] Update PR #84 review evidence and finish remaining independent payment/security review.
+- [ ] Keep merge/deploy gated by fresh quota/rollback evidence; enter Merchant ID only via Admin after rollout and run Sandbox UAT before Live workflow acceptance.
+
+## 2026-12-15 — Final delivery route
+- [x] Add one G0-G6 plan and an actionable next work package; reconcile current PR #84, PR #80, Host SHA and live Admin route evidence.
+- [ ] G0: finish the current Local/GitHub/Production WIP and lineage manifest while preserving the canonical dirty workspace and protected Qt application.
+- [ ] G1: obtain fresh account quota and rollback evidence through valid cPanel authentication; filesystem `df` is not quota evidence.
+- [ ] G2/G3: complete Admin navigation/setup, all reported HTTP 500 routes, customer/admin order journeys and actual browser QA.
+- [ ] G4: ship the Admin-managed gateway settings, verify sandbox receipt/ledger/fulfillment for Store and Service; keep Live gated on independent authorization.
+- [ ] G5/G6: perform current SEO/performance/security acceptance and close the evidence-backed release matrix.
+- Active plan: `docs/FINAL_DELIVERY_PLAN.md`; immediate work package: `docs/NEXT_WORK_PACKAGE.md`.
+## 2026-12-15 — ZarinPal configuration must be Admin-entered
+- Candidate Admin route remains `/admin/website/sitesetting/payment-setup/` in PR #84; current Production does not serve it yet. Merchant ID and all gateway business fields must be entered only from the authorized Admin form, stored encrypted, and never requested in project files.
+- Shared adoption guide now requires each future website to implement the same Admin-entry and encrypted-storage boundary before using the shared provider. PR #80 was closed to avoid reverting current main instructions; its four docs were selectively carried to PR #86 on `main`, review/CI pending.
+## 2026-12-15 — CI and deployment gate for Admin-managed ZarinPal
+- Added a credential-free CI workflow for candidate Admin/provider/Store/Service regressions; GitHub execution pending.
+- The older Phase50.A3 runner accepts only the 0044 Store callback-token migration and its pinned historical baseline; it cannot deploy website.0031/0032 or store.0045. Prepare a new exact-delta runner only after candidate CI and fresh quota evidence.
+- Updated evidence: PR #84 head `8e2cdb8e64b1d005583b520ec7e33954f27e3a34`, payment-admin CI PASS (78 tests/checks plus deploy-runner allowlist/migration contract and Bash syntax). PR is ready for review; Sourcery skipped due diff size, scoped independent review found no issues, GitHub approval still pending.
+- Dedicated Host route and fresh Quota UAPI pass read-only identity; 2,068,000,768/2,097,152,000 bytes used (~27.8 MiB free), below the 48 MiB gate. Production remains at `73087f04adff86a07aaaaf84c79cc0c357015227`; no deploy or setting change.
+- A candidate-specific, exact-delta deploy runner and offline safety-contract test are pushed and CI-verified. It fails closed below fresh quota/reserve. Schema rollback is forward-compatible: revert source only and retain additive columns/DB values. Runner has not been executed on Host.
+## 2026-12-15 — Admin-only ZarinPal setup and reusable integration kit
+- [x] Add an Admin form matching the gateway configuration fields; encrypt Merchant ID at rest; keep Sandbox on and prevent ordinary Admin Live activation.
+- [x] Provide a reusable ZarinPal provider adapter, site-adoption guide, configuration-field mapping and acceptance matrix for future sites.
+- [x] Verify Store and Service no-charge Sandbox checkout, server Verify, receipt/ledger, idempotency and Store fulfillment in isolated local test data.
+- [x] Push the exact Candidate/docs update and pass CI on `db06d4a24f392759ef682fbb43e8b4a3ee68893e`.
+- [ ] Deploy the Admin form from GitHub after independent PR review and Host UAPI quota exceeds the guarded 48 MiB reserve; current free quota is 27.79 MiB. Keep backups and Production unchanged until then.
+- [ ] Verify the Admin route live, let the owner enter Merchant ID there, and perform fresh Admin-credential Sandbox UAT. Keep real payments disabled until the separate live-activation process is accepted.

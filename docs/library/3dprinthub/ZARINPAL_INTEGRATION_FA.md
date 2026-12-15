@@ -1,6 +1,8 @@
 # زرین‌پال — مرجع توسعه امن برای 3D Print Hub
 تاریخ: 2026-12-14 | دامنه: توسعه و پذیرش؛ نه فعال‌سازی یا پرداخت واقعی
 
+> قرارداد اپراتوری جاری (2026-12-15): مالک Merchant ID و گزینه‌های درگاه را فقط در فرم Admin `/admin/website/sitesetting/payment-setup/` وارد می‌کند. نام متغیرهای محیطی و adapter fallback در پایین، برای شناسایی سازگاری تاریخی کد هستند و دستور ورود credential برای نصب جدید محسوب نمی‌شوند. مسیر Admin فعلاً در Candidate PR #84 است و هنوز در Production فعال نیست. کلید رمزنگاری اصلی برنامه از secret store زیرساخت می‌آید؛ Merchant ID در فایل قرار نمی‌گیرد.
+
 ## ۱. منابع و محدودیت اعتبارسنجی
 - مستندات رسمی زرین‌پال: https://www.zarinpal.com/docs/ (صفحه رسمی یافت شد اما متن endpoint در این بررسی قابل بازیابی نبود؛ Worker باید قرارداد روز و امکانات پذیرنده را قبل از تغییر verify کند).
 - SDK رسمی پایتون: https://github.com/ZarinPal/Zarinpal-Python-Sdk (README و examples/tests؛ Python >=3.12 طبق README؛ request/verify، fee، transaction، refund/reversal و sandbox در SDK معرفی شده‌اند. وجود قابلیت SDK به معنی مجوز پذیرنده نیست.)
@@ -17,6 +19,8 @@ ZarinPlus با زرین‌پال یکی فرض نشود. فقط منبع رسم�
 ## ۲. آنچه در سورس/سند موجود دیده شد
 Adapter درخواست و verify، مبلغ integer تومان سایت، تبدیل IRT بدون ضریب یا IRR ×10، timeout و sandbox/production URL، پذیرش request code=100 با Authority و verify code=100/101 با ref_id در adapter. phase30 پرداخت بیعانه/full/balance و manual را توصیف می‌کند، callback_token، مالکیت، مبلغ محاسبه سمت سرور، event_key و gate فعال‌سازی دوبخشی؛ تست‌های mock برای واحد پول و code101 در مخزن موجودند. اجرای آنها، رفتار live و فعال بودن terminal در این نوبت تایید نشده. استرداد API واقعی طبق phase30 در آن فاز به پنل اضافه نشده بود؛ وضعیت فعلی دوباره بررسی شود.
 
+تکمیل امنیتی فعلی: اگر Verify موفق پس از لغو سفارش خدماتی برگردد، callback مرجع را با `verify_state=verified_order_terminal` نگه می‌دارد و پرداخت را در حالت pending برای بررسی مالی می‌گذارد؛ سفارش لغوشده را فعال نمی‌کند و Ledger نمی‌سازد. Regression ایزوله برای این حالت افزوده شد.
+
 ## ۳. قرارداد endpoint فعلی در مخزن (نه ادعای تایید live)
 | عملیات | Production default | Sandbox default |
 |---|---|---|
@@ -27,8 +31,8 @@ Adapter درخواست و verify، مبلغ integer تومان سایت، تبد
 Request فعلی: merchant_id, amount, description, callback_url, currency و metadata اختیاری؛ verify فعلی: merchant_id, amount, authority, currency. مقادیر و الزامات را با vendor جاری و terminal تست کن. Callback از مرورگر untrusted است. Status OK تنها نشانه بازگشت است، نه پول قطعی. Verify از backend با snapshot مبلغ/واحد/authority/پذیرنده و محیط درست. Code 101 فقط با تطبیق قطعی همان attempt و reference، نه ثبت درآمد جدید. اگر ref_id یا پاسخ مورد انتظار مبهم بود وضعیت reconciliation/unknown و پیگیری انسانی؛ پرداخت موفق جعلی تولید نکن.
 
 ## ۴. تنظیمات و امنیت
-نام‌های فعلی: PAYMENT_GATEWAY_ENABLED، PAYMENT_GATEWAY_PROVIDER، PAYMENT_GATEWAY_HTTP_TIMEOUT، PAYMENT_GATEWAY_PENDING_TTL_MINUTES، PAYMENT_GATEWAY_VERIFY_LOCK_SECONDS، PAYMENT_GATEWAY_DESCRIPTION_PREFIX، ZARINPAL_MERCHANT_ID، ZARINPAL_ACCESS_TOKEN، ZARINPAL_SANDBOX، ZARINPAL_CURRENCY و URLهای محیط. از .env.example و settings واقعی بررسی کن؛ نام جدید بی‌دلیل نساز.
-- secrets فقط environment/secret store؛ نه Git، log، screenshot، UI client، agent prompt.
+تنظیمات عملیاتی پذیرنده شامل Merchant ID، محیط Sandbox، واحد پول، کف/سقف مبلغ و فعال/پیش‌فرض باید در فرم Admin وارد شود؛ برای اپراتور هیچ دستور ثبت این مقادیر در فایل یا `.env` وجود ندارد. نام‌های `PAYMENT_GATEWAY_HTTP_TIMEOUT`، `PAYMENT_GATEWAY_PENDING_TTL_MINUTES`، `PAYMENT_GATEWAY_VERIFY_LOCK_SECONDS` و `PAYMENT_GATEWAY_DESCRIPTION_PREFIX` فقط پارامترهای فنی نصب هستند. `PAYMENT_GATEWAY_ENABLED` و `PAYMENT_GATEWAY_PROVIDER` در تنظیمات سراسری فعلی با مدل کسب‌وکاری Admin ترکیب می‌شوند؛ تغییرشان روش واردکردن Merchant نیست. متغیرهای قدیمی `ZARINPAL_MERCHANT_ID`، `ZARINPAL_ACCESS_TOKEN`، `ZARINPAL_SANDBOX`، `ZARINPAL_CURRENCY` و URLهای محیط برای شناسایی سازگاری تاریخی کد ذکر شده‌اند، نه برای پیکربندی جدید پذیرنده؛ مسیر جدید Admin منبع تنظیمات کسب‌وکار است.
+- Merchant ID فقط از Admin مجاز و در SiteSetting رمز‌شده ذخیره شود؛ نه فایل، Git، log، screenshot، chat یا UI سمت کاربر. `DJANGO_SECRET_KEY` و سایر اسرار زیرساخت فقط در secret store باقی بمانند.
 - production HTTPS و callback domain مصوب؛ URLها و redirect allowlist vendor؛ عدم ارسال راز به URL دلخواه.
 - مقدار پول مثبت، integer/Decimal و واحد واضح؛ snapshot دقیق provider amount و currency. تست 125000 تومان -> 125000 IRT یا 1250000 IRR.
 - تغییر تنظیمات currency/terminal/environment نباید verify تلاش قبلی را به مقصد غلط ببرد؛ رفتار موجود audit و gap رفع شود. قطع فروش جدید مانع verify تلاش قبلی نشود.
@@ -58,3 +62,19 @@ Request فعلی: merchant_id, amount, description, callback_url, currency و me
 - live test با مبلغ واقعی نیازمند مجوز جداگانه است. در این سند هیچ live test انجام نشده.
 
 مرجع رسمی ناقص/غیرقابل دسترس = VERIFY_REQUIRED، نه اجازه حدس endpoint یا کد خطا. قبل از release قرارداد جاری، currency، sandbox، refund/fee و پذیرنده مستند و تایید شوند.
+
+
+## کیت بازاستفاده چندسایتی — 2026-12-15
+
+- راهنمای کامل پذیرش و انتقال به Django سایت دیگر: `docs/integrations/zarinpal/README_FA.md`.
+- نمونه Environment در `docs/integrations/zarinpal/.env.example` فقط الگوی عمومی/تاریخی است؛ Merchant ID و گزینه‌های کسب‌وکاری را از Admin وارد کنید.
+- ماتریس تست/پذیرش: `docs/integrations/zarinpal/ACCEPTANCE_MATRIX_FA.csv`.
+- کد provider مستقل از business model سایت: `shared/payment_gateways/`; `website/payment_gateways/` فقط alias سازگاری موجود را نگه می‌دارد.
+- هدف راهنما جلوگیری از تکرار کشف/پیاده‌سازی provider است؛ مدل سفارش، Callback ownership، receipt، Ledger و fulfillment باید به business model هر سایت جداگانه وصل و تست شود.
+- تست بازآزمایی فعلی بعد از raceهای Payment/Order: مجموعهٔ متمرکز پرداخت/Admin/Store برابر 56/56 PASS در Django 6.0.7 و SQLite درون‌حافظه‌ای. Production و تراکنش واقعی تغییری نکرده‌اند.
+- صفحه رسمی زرین‌پال در fetch روز 2026-12-15 متن قابل خواندن نداد؛ endpoint، Sandbox، currency و codeها برای استفادهٔ تازه باید از قرارداد رسمی/پنل پذیرنده دوباره تأیید شوند.
+
+## Admin credential entry and attempt binding (2026-12-15)
+Merchant ID is entered and managed through `/admin/website/sitesetting/payment-setup/`; do not ask the owner to place it in source or configuration files. SiteSetting stores AES-GCM ciphertext and the UI masks the value. Each new service and Store attempt stores its own encrypted Merchant ID, Sandbox flag, and currency snapshot; callback and operator Verify use this snapshot to avoid routing an in-flight payment after an Admin edit. The regular settings form refuses enabling live payments. A separate authorized live activation workflow remains outstanding. Legacy attempts without a snapshot temporarily use current configured settings for compatibility; do not extend that fallback to newly created attempts.
+
+Key rotation: keep the current Django `SECRET_KEY` in the protected secret store. For planned rotation, configure the prior key in `SECRET_KEY_FALLBACKS`, rotate so new ciphertext uses the new current key, re-enter the same Merchant ID in the Admin field to re-encrypt SiteSetting, and remove the old fallback only after all pending encrypted attempt snapshots have settled or been safely reconciled. Admin audit records changed field names, never credential values. The regular setup form rejects Sandbox-off saves; Live activation belongs to a separately implemented and accepted flow.

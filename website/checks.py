@@ -48,15 +48,8 @@ def online_payment_configuration_check(app_configs, **kwargs):
                 id="3dprinthub.E030",
             )
         )
-    if not str(getattr(settings, "ZARINPAL_MERCHANT_ID", "") or "").strip():
-        issues.append(
-            Error(
-                "Online payment is enabled but ZARINPAL_MERCHANT_ID is empty.",
-                hint="Set the merchant ID in the server .env or disable PAYMENT_GATEWAY_ENABLED.",
-                id="3dprinthub.E031",
-            )
-        )
-    if str(getattr(settings, "ZARINPAL_CURRENCY", "IRT") or "").upper() not in {"IRT", "IRR"}:
+    legacy_merchant = str(getattr(settings, "ZARINPAL_MERCHANT_ID", "") or "").strip()
+    if legacy_merchant and str(getattr(settings, "ZARINPAL_CURRENCY", "IRT") or "").upper() not in {"IRT", "IRR"}:
         issues.append(
             Error(
                 "ZARINPAL_CURRENCY must be IRT or IRR.",
@@ -64,7 +57,7 @@ def online_payment_configuration_check(app_configs, **kwargs):
                 id="3dprinthub.E032",
             )
         )
-    if not getattr(settings, "DEBUG", False) and bool(getattr(settings, "ZARINPAL_SANDBOX", False)):
+    if legacy_merchant and not getattr(settings, "DEBUG", False) and bool(getattr(settings, "ZARINPAL_SANDBOX", False)):
         issues.append(
             Warning(
                 "ZarinPal sandbox is enabled in production mode.",

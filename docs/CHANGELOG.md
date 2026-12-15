@@ -1,3 +1,23 @@
+## 2026-12-15 — Production payment Admin route recheck
+- Authenticated browser verified the service payments list, payment ledger list, and SiteSetting list render; the earlier payment-page 500 screenshots were not reproduced. The Admin-only ZarinPal setup route remains unavailable in Production.
+- Rechecked Host source identity read-only at `73087f04`; no Host state changed.
+
+## 2026-12-15 — ZarinPal Admin release gate re-verified
+- Recorded that candidate `9adaf436` has passing CI while PR #84 remains open without a GitHub approval; authenticated Production still redirects the proposed Admin setup route to `/admin/`.
+- Corrected delivery notes to distinguish the historical ~27.8 MiB quota reading from a current measurement. cPanel currently requires sign-in, so no fresh quota is verified; no Production changes were made.
+
+## 2026-12-15 — Service quote Sandbox acceptance correction
+## 2026-12-15 — Admin-only gateway setup rule clarified
+- Made the reusable ZarinPal adoption guide require an Admin form as the only merchant/business-settings entry path on every site; clarified that `.env` examples do not contain or request Merchant ID.
+- Updated Master Mission and final delivery plan to distinguish operator-entered gateway values from the application's infrastructure encryption key. No runtime code, credentials or Production state changed.
+- Closed stale-base PR #80 to avoid reverting current `AGENTS.md`; selectively carried the four docs and current project rules to PR #86 on `main`.
+A fresh no-charge run through an isolated SQLite database and a local callback reachable from the checkout browser passed: provider `Status=OK`; server Verify code `100` and reference present; service Payment and Order `paid`; one ledger entry; duplicate callback preserved paid state and ledger count `1`. The earlier `testserver`/expired-Authority result was inconclusive and is superseded, not a confirmed application failure. Production gateway remains disabled; Host quota is still below deploy/rollback reserve. No Production/customer data or the protected Windows Catalog Center was accessed.
+## 2026-12-15 — Phase50.A3 ZarinPal Sandbox UAT continuation
+- Store product Sandbox checkout completed through `Status=OK`, real server-side Verify, paid receipt/order, one fulfillment event and idempotent duplicate callback in isolated in-memory SQLite (`SANDBOX_E2E=PASS`). No Production/customer data was used.
+- Initial service quote Sandbox result was inconclusive because the browser could not reach `testserver` and the Authority expired. Superseded by a fresh passing service E2E: Verify code 100, paid order/payment, one ledger entry and idempotent callback.
+- No code, Production setting/data, real charge, Merchant ID, or protected Windows Catalog Center path/runtime/data was changed. Temporary service test script removed; in-memory database discarded.
+- Fresh Host quota is about 28 MiB free, below deployment and rollback reserve. No Host deployment or backup cleanup attempted. Gateway remains disabled and Merchant ID unset.
+
 ## 2026-12-12 — Enamad trust seal (in progress)
 - Added a Home-only partial containing the owner-provided Enamad HTML unchanged and included it below the homepage footer.
 - Added a narrowly scoped, quota-aware GitHub-to-Host deploy and rollback runner; no database, media, or static asset operation is in scope.
@@ -1492,3 +1512,65 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Passed real 48/32 MiB quota probes and created a verified source/.env/full-MySQL rollback (21,317,527 bytes) at `/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment`.
 - Applied Store.0044; empty migration plan, unchanged live order/payment state, callback token uniqueness, 13/13 Admin render smoke and public Home/Store checks all passed.
 - Authenticated browser verified StorePayment, Website Payment, Payment Ledger and SiteSetting pages now load. Gateway remains safely disabled because Merchant ID is not configured; Sandbox transaction UAT and live-payment acceptance remain pending.
+- Added authenticated ZarinPal Payment Setup page with masked readiness state, setup instructions and Store/service checkout coverage. No credential persistence, Production activation, or live payment was performed. Local focused payment/Admin regression: 42/42 passed.
+- Added authenticated ZarinPal Payment Setup page with masked readiness state, setup instructions and Store/service checkout coverage. No credential persistence, Production activation, or live payment was performed. Local focused payment/Admin regression: 42/42 passed.
+## 2026-12-15 — Reconcile late verified service payments
+
+- Prevented a late successful ZarinPal Verify from marking a cancelled service order paid or creating a ledger credit. Preserve its provider reference and `verified_order_terminal` state for Finance review; keep the order cancelled and payment pending.
+- Added regressions proving the cancelled-order race, temporary Verify retry and rejected Verify behavior. Combined payment/Admin/Store tests pass 52/52; temporary errors do not create premature ledger credits, and rejected Verify creates none. System check, no-migration check, AST syntax and diff hygiene pass.
+- No Production configuration/data or real transaction changed.
+
+
+## 2026-12-15 — Guard service payment settlement against cancellation races
+
+- Added a final Order terminal-state check inside the locked payment settlement transaction. A successful provider Verify racing with cancellation is retained for Finance reconciliation without marking the payment paid or writing a ledger credit.
+- Added a regression for cancellation between callback validation and final settlement. Focused payment/Admin/Store suite: 53/53 PASS on Django 6.0.7 with an in-memory SQLite database.
+
+
+## 2026-12-15 — Reusable ZarinPal adapter and payment race guards
+
+- Extracted the provider contract and ZarinPal HTTP adapter to `shared/payment_gateways/`; the `website.payment_gateways` imports remain backward-compatible. Other Django sites can pass explicit `ZarinPalConfig` without depending on this site's settings.
+- Added a reusable integration kit with safe env sample, setup/dependency/infrastructure guide and acceptance matrix.
+- Prevented late Verify from overriding a cancelled Payment/Order or creating a ledger credit; block new attempts while provider outcome awaits reconciliation; base stale-attempt expiry on last update rather than creation time.
+- Focused ZarinPal/payment/Admin/Store suite: 56/56 PASS on Django 6.0.7 with an in-memory SQLite test database; no real payment or Production mutation.
+## 2026-12-15 — Admin-managed ZarinPal settings (Local, not deployed)
+- Added a dedicated Admin form for Merchant ID, limits, currency, fee display, Sandbox and gateway enable/default settings; Merchant ID is encrypted at rest and masked in the UI.
+- Added server-side maximum payment amount checks for service and Store checkout; fee percentage is informational and does not alter checkout totals.
+- Added migration 0031 and focused regressions (65/65 payment/Admin/Store tests pass). Production remains unchanged and Merchant ID is not configured.
+
+## 2026-12-15 — Payment Admin safety follow-up
+- Kept Merchant ID entry in Admin UI and blocked enabling live payments from the regular settings form; separate live activation remains a distinct not-yet-implemented gate.
+- Store and service payment attempts now persist an AES-GCM encrypted snapshot of Merchant ID, Sandbox mode, and currency. Verify uses that attempt snapshot so later settings edits do not route an in-flight payment to a different merchant/environment.
+- Added `website.0032_payment_attempt_gateway_snapshot` and `store.0045_payment_attempt_gateway_snapshot`. Focused Admin/service/store tests: 50/50 PASS; Django check, migration drift and diff hygiene pass. Production unchanged; deployment remains blocked by Host quota.
+
+## 2026-12-15 — Credential rotation and Admin audit
+- Credential decrypt supports `SECRET_KEY_FALLBACKS` for controlled Django key rotation; new ciphertext uses the active key. Documented a safe overlap/removal sequence.
+- Admin audit now lists only changed configuration fields and records credential replacement/clear without logging its value.
+- Regression coverage added. Local verification and PR update follow; Production untouched.
+Verification refresh: **51/51** Admin/service/Store focused tests pass after rotation and audit changes; `manage.py check` and migration drift check pass with the existing optional warnings.
+## 2026-12-15 — Admin-only ZarinPal integration kit clarification
+- Reworked the cross-site adapter example to consume Admin-stored configuration in memory rather than read Merchant ID from environment variables.
+- Removed the Merchant ID variable from `.env.example`; described encrypted storage, per-attempt snapshots and separate Live activation requirements.
+- Updated PR #84 only; no runtime source or Production settings changed.
+## 2026-12-15 — ZarinPal Admin review hardening
+- Regular Admin saves now reject Sandbox-off configuration whether or not online payments are enabled; Live requires a separate flow.
+- Re-entering the existing Merchant ID re-encrypts it using the current Django key, enabling the documented planned rotation flow while preserving blank-to-keep.
+- Added regressions and corrected key-rotation guidance. Pinned Django 6.0.7 verification: Admin 11/11, combined payment/Admin/Provider/Store 60/60, migration drift none, Django check passed with known warnings, and `pip check` clean.
+# 2026-12-15 — Final delivery planning and Admin-only payment configuration clarification
+
+- Added a G0-G6 final delivery plan and one actionable next work package, based on current PR, Host and authenticated Admin-route observations.
+- Restored the Owner execution precedence section supplied for this project into `AGENTS.md` without replacing the release branch's existing Host and safety rules.
+- Clarified in the reusable ZarinPal integration guide that Merchant ID and gateway business settings are entered only in the Admin UI; environment variable names are legacy compatibility information. The Admin setup route is still not deployed.
+- No Production, customer, payment or backup data changed. PR #84 remains Draft and deploy remains gated by valid fresh quota and rollback evidence.
+## 2026-12-15 — Admin-only gateway setup rule clarified
+- Made the reusable ZarinPal adoption guide require an Admin form as the only merchant/business-settings entry path on every site; clarified that `.env` examples do not contain or request Merchant ID.
+- Updated Master Mission and final delivery plan to distinguish operator-entered gateway values from the application's infrastructure encryption key. No runtime code, credentials or Production state changed.
+## 2026-12-15 — Add CI coverage for Admin-managed ZarinPal candidate
+- Added a credential-free Python 3.12/SQLite workflow for encrypted Admin configuration, migration drift, Store/Service callbacks, provider and readiness regressions.
+- Identified that the older Phase50.A3 deployment runner only accepts Store.0044 and its old baseline; it cannot safely deploy this Admin candidate. No Production operation performed.
+- First CI attempt exposed the Production-default media directory in a receipt-upload test; isolated CI media now points at runner temp storage.
+- Final GitHub payment CI passed at candidate SHA `8e2cdb8e`; 78 focused tests, compile, Django check, migration drift, dependency/diff checks, exact deploy-runner contract and Bash syntax. Fresh Host quota remains below deployment reserve.
+## 2026-12-15 — Admin-only ZarinPal configuration release gate
+- Confirmed the setup form, encrypted Admin credential storage, Store/Service Sandbox checkout path, reusable provider adapter and multi-site adoption guide are in PR #84; merchant/business settings are entered only through Admin, never a project settings file.
+- Candidate docs SHA `db06d4a24f392759ef682fbb43e8b4a3ee68893e` passed workflow run `49546301907`; Production remains at `73087f04adff86a07aaaaf84c79cc0c357015227` and does not serve the setup route.
+- Fresh UAPI quota is 29,138,944 bytes (27.79 MiB) free, below the runner's 48 MiB gate. No reserve probe, backup deletion or deployment was performed. Preserve all backups; the Admin route and owner credential entry remain pending deployment.

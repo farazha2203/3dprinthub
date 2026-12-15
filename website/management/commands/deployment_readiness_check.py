@@ -10,6 +10,7 @@ from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 
 from website.models import SiteSetting
+from website.payment_gateways.registry import gateway_setup_status
 
 
 class Command(BaseCommand):
@@ -76,16 +77,16 @@ class Command(BaseCommand):
             "LINK_WORKER_HEALTH_TOKEN حداقل ۲۴ کاراکتر تصادفی باشد.",
         )
 
-        gateway_enabled = bool(getattr(settings, "PAYMENT_GATEWAY_ENABLED", False))
         try:
             site_setting = SiteSetting.objects.first()
         except Exception:
             site_setting = None
-        if gateway_enabled:
+        gateway_setup = gateway_setup_status(site_setting)
+        if site_setting and site_setting.online_payment_enabled:
             add(
                 "payment_merchant",
-                bool(getattr(settings, "ZARINPAL_MERCHANT_ID", "")),
-                "ZARINPAL_MERCHANT_ID باید فقط در .env سرور تنظیم شود.",
+                bool(gateway_setup["merchant_configured"]),
+                "شناسه پذیرنده باید از فرم تنظیمات زرین‌پال در پنل ثبت شود.",
             )
             add(
                 "payment_site_toggle",
@@ -94,13 +95,13 @@ class Command(BaseCommand):
             )
             add(
                 "payment_currency",
-                getattr(settings, "ZARINPAL_CURRENCY", "IRT") in {"IRT", "IRR"},
-                "واحد درگاه باید IRT یا IRR باشد.",
+                gateway_setup["currency"] in {"IRT", "IRR"},
+                "واحد درگاه در پنل باید IRT یا IRR باشد.",
             )
             add(
                 "payment_live_mode",
-                not bool(getattr(settings, "ZARINPAL_SANDBOX", False)),
-                "برای دریافت وجه واقعی، ZARINPAL_SANDBOX باید صفر باشد.",
+                not bool(gateway_setup["sandbox"]),
+                "درگاه هنوز در Sandbox است؛ دریافت واقعی پس از مجوز و UAT فعال شود.",
             )
         else:
             add(

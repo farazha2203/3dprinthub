@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 from django.test import SimpleTestCase, override_settings
 
 from website.payment_gateways.base import PaymentGatewayError
-from website.payment_gateways.zarinpal import ZarinPalGateway
+from website.payment_gateways.zarinpal import ZarinPalConfig, ZarinPalGateway
 
 
 @override_settings(
@@ -21,6 +21,15 @@ class Phase30ZarinPalProviderTests(SimpleTestCase):
     def test_rial_amount_is_ten_times_toman(self):
         gateway = ZarinPalGateway()
         self.assertEqual(gateway.amount_for_provider(125000), 1250000)
+
+    def test_adapter_accepts_explicit_config_for_reuse_by_another_site(self):
+        config = ZarinPalConfig(merchant_id="sandbox-only", sandbox=True, currency="IRR", timeout=7)
+        with patch.object(ZarinPalConfig, "from_django_settings", side_effect=AssertionError("site settings must not be read")):
+            gateway = ZarinPalGateway(config)
+        self.assertEqual(gateway.merchant_id, "sandbox-only")
+        self.assertEqual(gateway.currency, "IRR")
+        self.assertEqual(gateway.timeout, 7)
+        self.assertTrue(gateway.request_url.startswith("https://sandbox.zarinpal.com/"))
 
     @patch("website.payment_gateways.zarinpal.requests.post")
     def test_request_accepts_only_code_100_with_authority(self, post):

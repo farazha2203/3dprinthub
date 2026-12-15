@@ -336,10 +336,16 @@ class CheckoutOperationsForm(forms.Form):
         site_setting = SiteSetting.objects.first()
         online_ready, _reason = gateway_configuration_status(site_setting)
         if online_ready:
-            self.fields["payment_method"].choices = [
-                ("bank_transfer", "کارت به کارت / واریز بانکی"),
-                ("gateway", getattr(site_setting, "online_payment_title", "پرداخت امن آنلاین") or "پرداخت امن آنلاین"),
-            ]
+            gateway_choice = (
+                "gateway",
+                getattr(site_setting, "online_payment_title", "پرداخت امن آنلاین") or "پرداخت امن آنلاین",
+            )
+            manual_choice = ("bank_transfer", "کارت به کارت / واریز بانکی")
+            choices = [manual_choice, gateway_choice]
+            if getattr(site_setting, "online_payment_is_default", False):
+                choices.reverse()
+                self.fields["payment_method"].initial = "gateway"
+            self.fields["payment_method"].choices = choices
         if user and user.is_authenticated:
             self.fields["saved_address"].queryset = StoreAddress.objects.filter(user=user)
 
