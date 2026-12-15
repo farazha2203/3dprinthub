@@ -1206,3 +1206,10 @@ Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR 
 - G3 Store and service payment Sandbox E2E paths pass; full production/quality/delivery acceptance remains open. G4 payment edge-case matrix remains open despite Sandbox success.
 - G2, G5, and G6 remain IN_PROGRESS/NOT_STARTED pending Admin, SEO/security/performance, and requirement-matrix evidence.
 - Current PR heads and check state are recorded in `docs/g0-pr-disposition.csv`; GitHub presently reports no status checks for PR #84/#85.
+## 2026-12-15 — Final delivery continuation checkpoint
+- [x] Reconcile the current PR #84 payment candidate: `181849a308819c3f4130122bc663488d5af11840`; open/Draft/mergeable.
+- [x] Record reusable provider package and adoption kit; targeted payment/Admin/Store regression 56/56 PASS.
+- [x] Record G0/G1 boundaries and next work in `docs/FINAL_DELIVERY_PLAN.md`; preserve canonical WIP and protected Windows application.
+- [ ] Refresh production identity and cPanel reserve read-only; no deploy while reserve is below required probes.
+- [ ] Complete remaining payment edge cases and isolated end-to-end Store/service production-to-delivery acceptance.
+- [ ] Complete evidence-backed Admin, SEO/security/performance and G6 release matrix.

@@ -1528,3 +1528,6 @@ Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR 
 
 - Refreshed the current GitHub PR #84/#85 head SHAs in the active work package and final delivery record; clarified that an earlier #85 SHA was a historical snapshot.
 - Recorded that verification proceeded through direct Codex local/GitHub access without Remote Desktop, preserving the protected Windows Catalog Center boundary.
+## 2026-12-15 — Final delivery plan reconciliation
+- Added a current G0-G6 continuation snapshot with exact payment PR head, test evidence, preservation boundaries and remaining acceptance work.
+- Refreshed PR #84/PR #85 cross-reference and corrected the immediate work package; no application or Production state changed.

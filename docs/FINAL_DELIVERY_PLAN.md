@@ -20,8 +20,10 @@ Release lineage: `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba9
 | Source | Verified identity | Status |
 |---|---|---|
 | Canonical Local | `D:\projects\3DPrintHub`, last observed branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723` | Historical snapshot recorded 96 dirty paths and six commits behind; not refreshed |
-| GitHub Release base | `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e` | isolated delivery worktree base |
-| Production | Last known evidence: `release/phase50-a2j-hero-20260915@73087f04adff86a07aaaaf84c79cc0c357015227` | historical; refresh required |
+| GitHub Release base | `release/phase50-a2u-order-journey-base-20261207@78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e` | known integration base; compare again before promotion |
+| PR #84 payment candidate | `codex/zarinpal-sandbox-uat-status-20261214@181849a308819c3f4130122bc663488d5af11840` | open/Draft/mergeable; shared adapter, payment race guards, 56/56 focused regression; not merged |
+| PR #85 delivery docs | `codex/final-delivery-route-20261214@01e75970c2d384000f0dc6cf19f37fee732e62a6` | open/Draft/mergeable before this documentation update; refresh after push |
+| Production | Last recorded evidence: `release/phase50-a2j-hero-20260915@73087f04adff86a07aaaaf84c79cc0c357015227` | stale relative to 2026-12-15; read-only refresh required |
 
 Do not inspect, test, edit, or clean the owner's final Windows application or any possible runtime/data dependencies. Its checkout and related paths are deliberately excluded from this delivery inventory. The canonical dirty-file semantic map is also excluded from this work because it previously included that protected application; preserve the remaining owner WIP without staging or changing it.
 
@@ -44,9 +46,10 @@ Read-only Git worktree metadata inventory, 2026-12-14: partial inventory only. A
 | `D:\projects\3DPrintHub-order-hotfix-20261107` | `fix/phase50-order-admin-attachment-path-20261107 @ 12e319ac` | 2 | Preserve; no upstream |
 | `D:\projects\3DPrintHub-order-media-fix` | `codex/fix-order-media-thumbnails @ 74c3b1a8` | 10 | Preserve; one commit ahead |
 
-### GitHub pull request snapshot
+### GitHub pull request snapshot — refreshed from Codex GitHub 2026-12-15
 
-- PR #84: open/Draft, current head `e9ff2c8ccc925c9c20eeed06495e043e257d1473`; authenticated setup/readiness page, Store and service Sandbox evidence, and safe Verify retry/reconciliation. Combined regression 52/52; no GitHub status checks.
+- PR #84: open/Draft/mergeable, head `181849a308819c3f4130122bc663488d5af11840`; authenticated setup/readiness page, Store and service Sandbox evidence, service callback race guards, reusable `shared/payment_gateways/zarinpal.py`, Persian adoption kit and shared registry entry. Combined payment/Admin/Store regression 56/56 on Django 6.0.7 with in-memory SQLite. No GitHub status checks were queried in this refresh.
+- PR #85: open/Draft/mergeable at `01e75970c2d384000f0dc6cf19f37fee732e62a` before the current docs update. Its body references old PR #84 evidence and must be refreshed to the current PR head after push.
 - PR #80: open/Draft worker UI/payment documentation; based on `main@834ba6c`, not the current release base. Do not retarget or merge by assumption.
 - PR #79: open/Draft Enamad closeout.
 - Several older CI/validation PRs still need individual classification by changed files, checks, and ancestry.
@@ -89,7 +92,10 @@ Publish a requirement-by-requirement matrix for Store, service orders, productio
 
 ## Immediate next work package
 
-Complete the in-scope payment edge-case matrix and refresh the partial GitHub/Host evidence. Do not generate or compare path inventories for the protected Windows application or its dependencies. Preserve all other owner worktrees and do not stage their changes.
+1. Finish G0 PR/tree ancestry reconciliation and refresh Host identity/quota read-only; do not inventory or inspect the protected Windows application or its dependencies.
+2. Complete remaining payment edge cases in isolated tests (provider failure, timeout/unknown, invalid amount/Authority, concurrent Verify and manual-payment conflict); keep production payments disabled.
+3. Complete isolated end-to-end Store and service fulfillment journeys through production/quality/dispatch/delivery, then G2/G5 audits and evidence-backed G6 matrix.
+4. Do not deploy while cPanel headroom is below runner reserve; do not delete backups to force a gate. Continue unrelated work that does not require Host writes.
 
 ## G0 historical inventory boundary
 
@@ -148,6 +154,16 @@ The earlier read-only SQLite and directory-size inventory was performed against 
 Using the documented Host Python `/home/sfkilvrs/virtualenv/3dprinthub/3.12/bin/python` through `D:\projects\.chatgpt-gateway\project-host.ps1 -Project 3dprinthub`, `manage.py showmigrations website --plan` exited 0. Website migration recorder shows applied through `website.0030_reconcile_delivered_order_journey`; the displayed Store dependency chain is also applied through `store.0042_phase49_3i51_filament_registry_descriptions`. No pending item appeared in this plan output. This was read-only; it does not prove source parity or payment acceptance. Django emitted existing warnings: CKEditor 4.22.1 is unsupported, and Store realtime uses an in-memory channel layer which cannot relay events across production processes. No migration or database write was run.
 
 The final Windows Catalog Center and its possible runtime/data dependencies remain completely excluded from further inspection and action per owner clarification. All future implementation and tests must stay on independently verified website/Admin/Store checkout paths.
+
+### Current verified continuation — 2026-12-15
+
+- Payment worktree `C:\Users\Emad-PC\.codex\worktrees\payment-readiness-check\3DPrintHub`, branch `codex/zarinpal-sandbox-uat-status-20261214`, clean at `181849a308819c3f4130122bc663488d5af11840`; remote branch matched after push.
+- PR #84 metadata/body refreshed to this exact head; open, Draft, mergeable. It records 56/56 focused tests and no live charge/Production mutation. PR #85 body was refreshed to cite this payment evidence; its current head must be re-read after its next docs push.
+- Re-read required/current docs in the payment worktree. `docs/NEXT_WORK_PACKAGE.md`, `docs/AI_EXECUTION_RULES.md`, and `docs/SEO_FIRST_DEVELOPMENT.md` do not exist on that PR branch; the final delivery plan is this branch's canonical next-work record. The shared UI/UX and engineering reference files and named payment/mission docs exist.
+- Local identity: canonical `D:\projects\3DPrintHub` is branch `wip/phase50-a2l-owner-qa-20260917` at `77067a0902669a47f40dbdd28e6b231b581ba723`; preserved, not modified. The isolated payment worktree is separate. Current `git worktree list` reports 14 checkout entries; prior surface-level manifests are historical/partial and must not be used to inspect the protected app.
+- Production/Host was not refreshed in this continuation. Last valid documented Host SHA remains `73087f04adff86a07aaaaf84c79cc0c357015227`, quota about 29 MiB free, below required 32/48 MiB reserves; no Host mutation/deploy is authorized by insufficient rollback capacity.
+- No schema changes, real payment/refund, credential use, backup cleanup, protected Windows app inspection, or Remote Desktop occurred.
+- G0/G1 and full G2/G3/G5/G6 remain IN_PROGRESS/NOT_STARTED as marked above. The next concrete task is isolated payment edge-case and fulfillment acceptance, while refreshing read-only GitHub/Host evidence when needed.
 
 ### Current Production and payment closeout — refreshed 2026-12-14
 
