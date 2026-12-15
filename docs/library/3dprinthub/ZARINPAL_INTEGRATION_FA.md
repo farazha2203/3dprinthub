@@ -31,7 +31,7 @@ Adapter درخواست و verify، مبلغ integer تومان سایت، تبد
 Request فعلی: merchant_id, amount, description, callback_url, currency و metadata اختیاری؛ verify فعلی: merchant_id, amount, authority, currency. مقادیر و الزامات را با vendor جاری و terminal تست کن. Callback از مرورگر untrusted است. Status OK تنها نشانه بازگشت است، نه پول قطعی. Verify از backend با snapshot مبلغ/واحد/authority/پذیرنده و محیط درست. Code 101 فقط با تطبیق قطعی همان attempt و reference، نه ثبت درآمد جدید. اگر ref_id یا پاسخ مورد انتظار مبهم بود وضعیت reconciliation/unknown و پیگیری انسانی؛ پرداخت موفق جعلی تولید نکن.
 
 ## ۴. تنظیمات و امنیت
-نام‌های کد/محیط فعلی: PAYMENT_GATEWAY_ENABLED، PAYMENT_GATEWAY_PROVIDER، PAYMENT_GATEWAY_HTTP_TIMEOUT، PAYMENT_GATEWAY_PENDING_TTL_MINUTES، PAYMENT_GATEWAY_VERIFY_LOCK_SECONDS، PAYMENT_GATEWAY_DESCRIPTION_PREFIX، ZARINPAL_MERCHANT_ID، ZARINPAL_ACCESS_TOKEN، ZARINPAL_SANDBOX، ZARINPAL_CURRENCY و URLهای محیط. در Candidate جدید Merchant ID و گزینه‌های کسب‌وکاری از Admin می‌آیند؛ مقادیر env قدیمی فقط fallback سازگاری هستند. نام تازه بی‌دلیل نساز.
+تنظیمات عملیاتی پذیرنده شامل Merchant ID، محیط Sandbox، واحد پول، کف/سقف مبلغ و فعال/پیش‌فرض باید در فرم Admin وارد شود؛ برای اپراتور هیچ دستور ثبت این مقادیر در فایل یا `.env` وجود ندارد. نام‌های `PAYMENT_GATEWAY_HTTP_TIMEOUT`، `PAYMENT_GATEWAY_PENDING_TTL_MINUTES`، `PAYMENT_GATEWAY_VERIFY_LOCK_SECONDS` و `PAYMENT_GATEWAY_DESCRIPTION_PREFIX` فقط پارامترهای فنی نصب هستند. `PAYMENT_GATEWAY_ENABLED` و `PAYMENT_GATEWAY_PROVIDER` در تنظیمات سراسری فعلی با مدل کسب‌وکاری Admin ترکیب می‌شوند؛ تغییرشان روش واردکردن Merchant نیست. متغیرهای قدیمی `ZARINPAL_MERCHANT_ID`، `ZARINPAL_ACCESS_TOKEN`، `ZARINPAL_SANDBOX`، `ZARINPAL_CURRENCY` و URLهای محیط برای شناسایی سازگاری تاریخی کد ذکر شده‌اند، نه برای پیکربندی جدید پذیرنده؛ مسیر جدید Admin منبع تنظیمات کسب‌وکار است.
 - Merchant ID فقط از Admin مجاز و در SiteSetting رمز‌شده ذخیره شود؛ نه فایل، Git، log، screenshot، chat یا UI سمت کاربر. `DJANGO_SECRET_KEY` و سایر اسرار زیرساخت فقط در secret store باقی بمانند.
 - production HTTPS و callback domain مصوب؛ URLها و redirect allowlist vendor؛ عدم ارسال راز به URL دلخواه.
 - مقدار پول مثبت، integer/Decimal و واحد واضح؛ snapshot دقیق provider amount و currency. تست 125000 تومان -> 125000 IRT یا 1250000 IRR.
@@ -67,7 +67,7 @@ Request فعلی: merchant_id, amount, description, callback_url, currency و me
 ## کیت بازاستفاده چندسایتی — 2026-12-15
 
 - راهنمای کامل پذیرش و انتقال به Django سایت دیگر: `docs/integrations/zarinpal/README_FA.md`.
-- نمونه Environment بدون راز: `docs/integrations/zarinpal/.env.example`.
+- نمونه Environment در `docs/integrations/zarinpal/.env.example` فقط الگوی عمومی/تاریخی است؛ Merchant ID و گزینه‌های کسب‌وکاری را از Admin وارد کنید.
 - ماتریس تست/پذیرش: `docs/integrations/zarinpal/ACCEPTANCE_MATRIX_FA.csv`.
 - کد provider مستقل از business model سایت: `shared/payment_gateways/`; `website/payment_gateways/` فقط alias سازگاری موجود را نگه می‌دارد.
 - هدف راهنما جلوگیری از تکرار کشف/پیاده‌سازی provider است؛ مدل سفارش، Callback ownership، receipt، Ledger و fulfillment باید به business model هر سایت جداگانه وصل و تست شود.

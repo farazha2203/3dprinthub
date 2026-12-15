@@ -1,4 +1,8 @@
 ## 2026-12-15 — Service quote Sandbox acceptance correction
+## 2026-12-15 — Admin-only gateway setup rule clarified
+- Made the reusable ZarinPal adoption guide require an Admin form as the only merchant/business-settings entry path on every site; clarified that `.env` examples do not contain or request Merchant ID.
+- Updated Master Mission and final delivery plan to distinguish operator-entered gateway values from the application's infrastructure encryption key. No runtime code, credentials or Production state changed.
+- Closed stale-base PR #80 to avoid reverting current `AGENTS.md`; selectively carried the four docs and current project rules to PR #86 on `main`.
 A fresh no-charge run through an isolated SQLite database and a local callback reachable from the checkout browser passed: provider `Status=OK`; server Verify code `100` and reference present; service Payment and Order `paid`; one ledger entry; duplicate callback preserved paid state and ledger count `1`. The earlier `testserver`/expired-Authority result was inconclusive and is superseded, not a confirmed application failure. Production gateway remains disabled; Host quota is still below deploy/rollback reserve. No Production/customer data or the protected Windows Catalog Center was accessed.
 ## 2026-12-15 — Phase50.A3 ZarinPal Sandbox UAT continuation
 - Store product Sandbox checkout completed through `Status=OK`, real server-side Verify, paid receipt/order, one fulfillment event and idempotent duplicate callback in isolated in-memory SQLite (`SANDBOX_E2E=PASS`). No Production/customer data was used.
@@ -1550,3 +1554,6 @@ Verification refresh: **51/51** Admin/service/Store focused tests pass after rot
 - Restored the Owner execution precedence section supplied for this project into `AGENTS.md` without replacing the release branch's existing Host and safety rules.
 - Clarified in the reusable ZarinPal integration guide that Merchant ID and gateway business settings are entered only in the Admin UI; environment variable names are legacy compatibility information. The Admin setup route is still not deployed.
 - No Production, customer, payment or backup data changed. PR #84 remains Draft and deploy remains gated by valid fresh quota and rollback evidence.
+## 2026-12-15 — Admin-only gateway setup rule clarified
+- Made the reusable ZarinPal adoption guide require an Admin form as the only merchant/business-settings entry path on every site; clarified that `.env` examples do not contain or request Merchant ID.
+- Updated Master Mission and final delivery plan to distinguish operator-entered gateway values from the application's infrastructure encryption key. No runtime code, credentials or Production state changed.

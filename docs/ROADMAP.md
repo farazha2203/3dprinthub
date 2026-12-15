@@ -1245,3 +1245,6 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [ ] G4: ship the Admin-managed gateway settings, verify sandbox receipt/ledger/fulfillment for Store and Service; keep Live gated on independent authorization.
 - [ ] G5/G6: perform current SEO/performance/security acceptance and close the evidence-backed release matrix.
 - Active plan: `docs/FINAL_DELIVERY_PLAN.md`; immediate work package: `docs/NEXT_WORK_PACKAGE.md`.
+## 2026-12-15 — ZarinPal configuration must be Admin-entered
+- Candidate Admin route remains `/admin/website/sitesetting/payment-setup/` in PR #84; current Production does not serve it yet. Merchant ID and all gateway business fields must be entered only from the authorized Admin form, stored encrypted, and never requested in project files.
+- Shared adoption guide now requires each future website to implement the same Admin-entry and encrypted-storage boundary before using the shared provider. PR #80 was closed to avoid reverting current main instructions; its four docs were selectively carried to PR #86 on `main`, review/CI pending.
