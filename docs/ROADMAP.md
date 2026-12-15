@@ -1236,3 +1236,12 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Run pinned-version regressions: Admin 11/11 and combined payment/Admin/Provider/Store 60/60; Django check, migration drift and pip dependency checks pass with known warnings.
 - [ ] Update PR #84 review evidence and finish remaining independent payment/security review.
 - [ ] Keep merge/deploy gated by fresh quota/rollback evidence; enter Merchant ID only via Admin after rollout and run Sandbox UAT before Live workflow acceptance.
+
+## 2026-12-15 — Final delivery route
+- [x] Add one G0-G6 plan and an actionable next work package; reconcile current PR #84, PR #80, Host SHA and live Admin route evidence.
+- [ ] G0: finish the current Local/GitHub/Production WIP and lineage manifest while preserving the canonical dirty workspace and protected Qt application.
+- [ ] G1: obtain fresh account quota and rollback evidence through valid cPanel authentication; filesystem `df` is not quota evidence.
+- [ ] G2/G3: complete Admin navigation/setup, all reported HTTP 500 routes, customer/admin order journeys and actual browser QA.
+- [ ] G4: ship the Admin-managed gateway settings, verify sandbox receipt/ledger/fulfillment for Store and Service; keep Live gated on independent authorization.
+- [ ] G5/G6: perform current SEO/performance/security acceptance and close the evidence-backed release matrix.
+- Active plan: `docs/FINAL_DELIVERY_PLAN.md`; immediate work package: `docs/NEXT_WORK_PACKAGE.md`.

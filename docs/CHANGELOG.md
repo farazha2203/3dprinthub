@@ -1544,3 +1544,9 @@ Verification refresh: **51/51** Admin/service/Store focused tests pass after rot
 - Regular Admin saves now reject Sandbox-off configuration whether or not online payments are enabled; Live requires a separate flow.
 - Re-entering the existing Merchant ID re-encrypts it using the current Django key, enabling the documented planned rotation flow while preserving blank-to-keep.
 - Added regressions and corrected key-rotation guidance. Pinned Django 6.0.7 verification: Admin 11/11, combined payment/Admin/Provider/Store 60/60, migration drift none, Django check passed with known warnings, and `pip check` clean.
+# 2026-12-15 — Final delivery planning and Admin-only payment configuration clarification
+
+- Added a G0-G6 final delivery plan and one actionable next work package, based on current PR, Host and authenticated Admin-route observations.
+- Restored the Owner execution precedence section supplied for this project into `AGENTS.md` without replacing the release branch's existing Host and safety rules.
+- Clarified in the reusable ZarinPal integration guide that Merchant ID and gateway business settings are entered only in the Admin UI; environment variable names are legacy compatibility information. The Admin setup route is still not deployed.
+- No Production, customer, payment or backup data changed. PR #84 remains Draft and deploy remains gated by valid fresh quota and rollback evidence.

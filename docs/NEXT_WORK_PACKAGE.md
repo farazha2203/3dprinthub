@@ -1,0 +1,42 @@
+# Next Work Package — 3DPrintHub Final Delivery
+
+تاریخ بازبینی: 2026-12-15
+مرجع: [`FINAL_DELIVERY_PLAN.md`](FINAL_DELIVERY_PLAN.md)
+وضعیت: `IN_PROGRESS`؛ وابستگی جاریِ استقرار: سهمیه دقیق cPanel و rollback reserve.
+
+## بسته فعال: انتشار امن تنظیمات زرین‌پال از Admin
+
+### هدف کاربر
+
+مالک در صفحه Admin بتواند نام درگاه، توضیح، Merchant ID، کف/سقف مبلغ، واحد پول، نرخ کارمزد نمایشی، فعال/پیش‌فرض و حالت Sandbox را وارد و ذخیره کند؛ هیچ Merchant ID در فایل تنظیمات وارد نشود.
+
+### شواهد Candidate
+
+- PR: [#84](https://github.com/farazha2203/3dprinthub/pull/84)
+- Branch: `codex/zarinpal-sandbox-uat-status-20261214`
+- آخرین SHA ثبت‌شده: `300ec6a23461695cd45c1276ba1f2000ef53e7c2`
+- Admin Route: `/admin/website/sitesetting/payment-setup/`
+- Merchant ID در SiteSetting به‌صورت AES-GCM ذخیره می‌شود؛ مقدار خام در audit یا UI برگردانده نمی‌شود.
+- Snapshot رمز‌شده برای تلاش پرداخت Store و خدمات، callback/Verify را از تغییرات بعدی Admin مستقل می‌کند.
+- Sandbox از مسیر معمول Admin قابل خاموش‌کردن نیست و فعال‌سازی Live هنوز فرایند مستقل لازم دارد.
+- تست‌های محلی پرداخت/Admin/Provider/Store: 60/60 PASS؛ Django system check با هشدارهای شناخته‌شده PASS؛ migration drift و pip check PASS.
+
+### اقدام‌های باقی‌مانده
+
+1. دریافت quota معتبر cPanel؛ Host CLI ابزار `quota` ندارد و `df` برای سهمیه حساب کافی نیست. cPanel در مرورگر فعلی نشست ورود می‌خواهد.
+2. حفظ تمام Backupها؛ هیچ حذف یا deploy تا عبور reserve و تأیید rollback انجام نشود.
+3. گرفتن review/CI معتبر برای PR #84؛ فعلاً PR باز و Draft است و GitHub هیچ checkی گزارش نکرده.
+4. پس از گیت‌های مجاز، انتشار فقط از commit تأییدشده GitHub با Runner اختصاصی 3DPrintHub.
+5. مرورگر Production: route، فرم، ذخیره masked، readiness، ایجاد تراکنش Sandbox، callback/Verify، رسید/ledger و fulfillment برای Store و Service.
+6. Live غیرفعال بماند تا Sandbox پذیرفته شود و مجوز مستقل برای فعال‌سازی واقعی صادر و ثبت شود.
+
+### محدوده و ایمنی
+
+- تغییرهای مجاز: Candidate پرداخت/Admin و اسناد اجرایی مرتبط در همان worktree.
+- دست‌نخورده: worktree اصلی و WIP مالک، مسیر Qt ویندوز محافظت‌شده و وابستگی‌هایش، داده مشتری/مالی Production، Merchant ID در هر فایل یا لاگ.
+- تست: suiteهای پرداخت، Admin، Provider، Store؛ Django check، migration drift، dependency check و مرورگر واقعی پس از انتشار.
+- Production: فقط read-only تا quota/backup/rollback و گیت انتشار تأیید شوند؛ بدون charge/refund و بدون فعال‌سازی Live.
+
+## ادامه مأموریت
+
+پس از بسته پرداخت، G0 تا G6 طبق Acceptance Matrix در `FINAL_DELIVERY_PLAN.md` ادامه یابد؛ مأموریت تا اثبات هر معیار و تعیین وضعیت دقیق Production باز می‌ماند.

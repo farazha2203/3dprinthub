@@ -1,6 +1,8 @@
 # زرین‌پال — مرجع توسعه امن برای 3D Print Hub
 تاریخ: 2026-12-14 | دامنه: توسعه و پذیرش؛ نه فعال‌سازی یا پرداخت واقعی
 
+> قرارداد اپراتوری جاری (2026-12-15): مالک Merchant ID و گزینه‌های درگاه را فقط در فرم Admin `/admin/website/sitesetting/payment-setup/` وارد می‌کند. نام متغیرهای محیطی و adapter fallback در پایین، برای شناسایی سازگاری تاریخی کد هستند و دستور ورود credential برای نصب جدید محسوب نمی‌شوند. مسیر Admin فعلاً در Candidate PR #84 است و هنوز در Production فعال نیست. کلید رمزنگاری اصلی برنامه از secret store زیرساخت می‌آید؛ Merchant ID در فایل قرار نمی‌گیرد.
+
 ## ۱. منابع و محدودیت اعتبارسنجی
 - مستندات رسمی زرین‌پال: https://www.zarinpal.com/docs/ (صفحه رسمی یافت شد اما متن endpoint در این بررسی قابل بازیابی نبود؛ Worker باید قرارداد روز و امکانات پذیرنده را قبل از تغییر verify کند).
 - SDK رسمی پایتون: https://github.com/ZarinPal/Zarinpal-Python-Sdk (README و examples/tests؛ Python >=3.12 طبق README؛ request/verify، fee، transaction، refund/reversal و sandbox در SDK معرفی شده‌اند. وجود قابلیت SDK به معنی مجوز پذیرنده نیست.)
@@ -29,8 +31,8 @@ Adapter درخواست و verify، مبلغ integer تومان سایت، تبد
 Request فعلی: merchant_id, amount, description, callback_url, currency و metadata اختیاری؛ verify فعلی: merchant_id, amount, authority, currency. مقادیر و الزامات را با vendor جاری و terminal تست کن. Callback از مرورگر untrusted است. Status OK تنها نشانه بازگشت است، نه پول قطعی. Verify از backend با snapshot مبلغ/واحد/authority/پذیرنده و محیط درست. Code 101 فقط با تطبیق قطعی همان attempt و reference، نه ثبت درآمد جدید. اگر ref_id یا پاسخ مورد انتظار مبهم بود وضعیت reconciliation/unknown و پیگیری انسانی؛ پرداخت موفق جعلی تولید نکن.
 
 ## ۴. تنظیمات و امنیت
-نام‌های فعلی: PAYMENT_GATEWAY_ENABLED، PAYMENT_GATEWAY_PROVIDER، PAYMENT_GATEWAY_HTTP_TIMEOUT، PAYMENT_GATEWAY_PENDING_TTL_MINUTES، PAYMENT_GATEWAY_VERIFY_LOCK_SECONDS، PAYMENT_GATEWAY_DESCRIPTION_PREFIX، ZARINPAL_MERCHANT_ID، ZARINPAL_ACCESS_TOKEN، ZARINPAL_SANDBOX، ZARINPAL_CURRENCY و URLهای محیط. از .env.example و settings واقعی بررسی کن؛ نام جدید بی‌دلیل نساز.
-- secrets فقط environment/secret store؛ نه Git، log، screenshot، UI client، agent prompt.
+نام‌های کد/محیط فعلی: PAYMENT_GATEWAY_ENABLED، PAYMENT_GATEWAY_PROVIDER، PAYMENT_GATEWAY_HTTP_TIMEOUT، PAYMENT_GATEWAY_PENDING_TTL_MINUTES، PAYMENT_GATEWAY_VERIFY_LOCK_SECONDS، PAYMENT_GATEWAY_DESCRIPTION_PREFIX، ZARINPAL_MERCHANT_ID، ZARINPAL_ACCESS_TOKEN، ZARINPAL_SANDBOX، ZARINPAL_CURRENCY و URLهای محیط. در Candidate جدید Merchant ID و گزینه‌های کسب‌وکاری از Admin می‌آیند؛ مقادیر env قدیمی فقط fallback سازگاری هستند. نام تازه بی‌دلیل نساز.
+- Merchant ID فقط از Admin مجاز و در SiteSetting رمز‌شده ذخیره شود؛ نه فایل، Git، log، screenshot، chat یا UI سمت کاربر. `DJANGO_SECRET_KEY` و سایر اسرار زیرساخت فقط در secret store باقی بمانند.
 - production HTTPS و callback domain مصوب؛ URLها و redirect allowlist vendor؛ عدم ارسال راز به URL دلخواه.
 - مقدار پول مثبت، integer/Decimal و واحد واضح؛ snapshot دقیق provider amount و currency. تست 125000 تومان -> 125000 IRT یا 1250000 IRR.
 - تغییر تنظیمات currency/terminal/environment نباید verify تلاش قبلی را به مقصد غلط ببرد؛ رفتار موجود audit و gap رفع شود. قطع فروش جدید مانع verify تلاش قبلی نشود.

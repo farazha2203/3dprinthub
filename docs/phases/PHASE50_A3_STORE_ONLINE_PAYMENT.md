@@ -6,6 +6,8 @@
 
 **Security review follow-up (2026-12-15):** the regular settings form now rejects Sandbox-off even when gateway enablement is false. Re-entering the same Merchant ID through Admin re-encrypts SiteSetting with the current key during planned rotation. Admin regressions 11/11 and combined payment/Admin/Provider/Store tests 60/60 pass on pinned Django 6.0.7 and in-memory SQLite; Production is unchanged.
 
+**Final-delivery refresh (2026-12-15):** authenticated Production browser still redirects `/admin/website/sitesetting/payment-setup/` to `/admin/`; Candidate PR #84 has not been deployed. The dedicated Host tunnel and identity remain healthy at `73087f04adff86a07aaaaf84c79cc0c357015227`. A current account-quota value could not be obtained: Host has no `quota` command, filesystem `df` is not account quota, and cPanel currently requires an authenticated browser session. Keep all backups; do not merge/deploy until a valid fresh quota and rollback gate pass. G0-G6 current statuses and exact task sequence are in `docs/FINAL_DELIVERY_PLAN.md` and `docs/NEXT_WORK_PACKAGE.md`.
+
 ## Requested delta
 
 Connect the existing Store checkout to the approved ZarinPal adapter, preserve bank transfer, verify the final result server-to-server, and complete the order receipt/fulfillment cycle exactly once.

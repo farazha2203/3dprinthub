@@ -2794,3 +2794,20 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Root cause:** the view compared plaintext values and treated an explicit nonblank Admin submission as a no-op.
 **Fix:** always re-encrypt any nonblank submitted credential with the current key; blank continues to preserve it. Added a key-rotation regression using old-key fallback.
 **Verification:** same-credential rotation regression passes in Admin suite 11/11; combined payment/Admin/Provider/Store suite passes 60/60 on pinned Django 6.0.7. No Production credential or setting was touched.
+# ERR-2026-12-15 — Payment Admin route absent on current Production release
+
+- Symptom: Authenticated navigation to `/admin/website/sitesetting/payment-setup/` on Production returns to `/admin/`; the shell reports the `payment-setup` target does not exist.
+- Scope: Current Production is `73087f04adff86a07aaaaf84c79cc0c357015227`; candidate implementation is in PR #84 at `300ec6a23461695cd45c1276ba1f2000ef53e7c2`. This is a release gap, not evidence that the candidate route itself fails.
+- Root cause: Candidate code and additive migrations `website.0031/0032` and `store.0045` are not deployed to Production.
+- Correct fix: Review/CI the candidate, pass the existing quota/backup/rollback gates, deploy only from GitHub using the dedicated 3DPrintHub runner, then verify route, form permissions and migration state in authenticated browser.
+- Verification: Read-only Production browser returned to `/admin/`; Host identity remains on the prior release SHA. Candidate route has focused local coverage; combined payment/Admin/provider/Store suite passes 60/60.
+- Prevention: Do not tell the owner that Admin setup is ready before the exact Production route and schema are live. Do not copy Merchant ID into files or bypass quota/rollback requirements.
+
+# ERR-2026-12-15 — Fresh cPanel quota probe unavailable
+
+- Symptom: Host has no `quota` executable; `df -Pk /home/sfkilvrs` reports filesystem capacity only. cPanel StatsBar by loopback previously failed certificate hostname validation, and account-level UAPI CLI refuses normal-user setuid. The visible cPanel browser tab is at the login form.
+- Root cause: No authenticated, TLS-valid cPanel quota channel is available to this session.
+- Failed approaches: Filesystem `df` is not an account quota measure; do not disable certificate validation; do not run privileged UAPI as an unprivileged user.
+- Correct fix: Use authenticated cPanel UI/StatsBar through a valid browser session or another documented read-only authenticated cPanel mechanism, then capture exact bytes and timestamp.
+- Verification/status: Dedicated Host reverse bridge and Host identity pass. Exact fresh quota remains unverified; last valid evidence was about 27.8 MiB free, below required reserve. No backup or file was deleted.
+- Prevention: Never infer account quota from disk-wide free space or delete retained rollbacks to force a deploy.
