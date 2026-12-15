@@ -16,19 +16,21 @@
 - Branch: `codex/zarinpal-sandbox-uat-status-20261214`
 - آخرین SHA ثبت‌شده: `300ec6a23461695cd45c1276ba1f2000ef53e7c2`
 - Admin Route: `/admin/website/sitesetting/payment-setup/`
+- CI workflow: `.github/workflows/phase50-zarinpal-admin-ci.yml` — تازه افزوده شده؛ نتیجه‌ی GitHub هنوز تأیید نشده.
 - Merchant ID در SiteSetting به‌صورت AES-GCM ذخیره می‌شود؛ مقدار خام در audit یا UI برگردانده نمی‌شود.
 - Snapshot رمز‌شده برای تلاش پرداخت Store و خدمات، callback/Verify را از تغییرات بعدی Admin مستقل می‌کند.
 - Sandbox از مسیر معمول Admin قابل خاموش‌کردن نیست و فعال‌سازی Live هنوز فرایند مستقل لازم دارد.
-- تست‌های محلی پرداخت/Admin/Provider/Store: 60/60 PASS؛ Django system check با هشدارهای شناخته‌شده PASS؛ migration drift و pip check PASS.
+- شواهد قبلی روی commit کد `300ec6a`: پرداخت/Admin/Provider/Store برابر 60/60 PASS؛ Django check، migration drift و pip check PASS. workflow جدید باید همین مسیرها را روی Python 3.12 دوباره اجرا کند.
 
 ### اقدام‌های باقی‌مانده
 
 1. دریافت quota معتبر cPanel؛ Host CLI ابزار `quota` ندارد و `df` برای سهمیه حساب کافی نیست. cPanel در مرورگر فعلی نشست ورود می‌خواهد.
 2. حفظ تمام Backupها؛ هیچ حذف یا deploy تا عبور reserve و تأیید rollback انجام نشود.
 3. گرفتن review/CI معتبر برای PR #84؛ فعلاً PR باز و Draft است و GitHub هیچ checkی گزارش نکرده.
-4. پس از گیت‌های مجاز، انتشار فقط از commit تأییدشده GitHub با Runner اختصاصی 3DPrintHub.
-5. مرورگر Production: route، فرم، ذخیره masked، readiness، ایجاد تراکنش Sandbox، callback/Verify، رسید/ledger و fulfillment برای Store و Service.
-6. Live غیرفعال بماند تا Sandbox پذیرفته شود و مجوز مستقل برای فعال‌سازی واقعی صادر و ثبت شود.
+4. Runner قدیمی A3 به baseline `ffacd85` و migration `store.0044` محدود است و برای این candidate مناسب نیست؛ پیش از deploy، Runner محدود و آزمون‌شده برای migrations `website.0031/0032` و `store.0045` بساز.
+5. پس از گیت‌های مجاز، انتشار فقط از commit تأییدشده GitHub با Runner اختصاصی 3DPrintHub.
+6. مرورگر Production: route، فرم، ذخیره masked، readiness، ایجاد تراکنش Sandbox، callback/Verify، رسید/ledger و fulfillment برای Store و Service.
+7. Live غیرفعال بماند تا Sandbox پذیرفته شود و مجوز مستقل برای فعال‌سازی واقعی صادر و ثبت شود.
 
 ### محدوده و ایمنی
 

@@ -1,0 +1,156 @@
+name: Phase50 ZarinPal Admin and Checkout CI
+
+on:
+  pull_request:
+    branches:
+      - release/phase50-a2u-order-journey-base-20261207
+    paths:
+      - .github/workflows/phase50-zarinpal-admin-ci.yml
+      - shared/payment_gateways/**
+      - website/admin.py
+      - website/forms_payment_admin.py
+      - website/management/commands/deployment_readiness_check.py
+      - website/management/commands/phase30_payment_audit.py
+      - website/migrations/0031_phase50_zarinpal_admin_settings.py
+      - website/migrations/0032_payment_attempt_gateway_snapshot.py
+      - website/models.py
+      - website/payment_gateways/**
+      - website/payment_secret_storage.py
+      - website/payment_services.py
+      - website/phase50a_admin_command_center.py
+      - website/test_phase30_online_payment.py
+      - website/test_phase30_zarinpal_provider.py
+      - website/test_phase50a_admin_command_center.py
+      - website/test_zarinpal_admin_settings.py
+      - website/test_phase28_payment.py
+      - website/views.py
+      - store/forms.py
+      - store/migrations/0045_payment_attempt_gateway_snapshot.py
+      - store/models.py
+      - store/phase50_checkout_snapshot.py
+      - store/phase50_store_gateway.py
+      - store/services.py
+      - store/test_phase50_store_gateway.py
+      - store/test_phase50_a2l_manual_payment.py
+      - store/urls.py
+      - store/views.py
+      - templates/admin/phase50_command_center.html
+      - templates/admin/website/sitesetting/**
+  push:
+    branches:
+      - codex/zarinpal-sandbox-uat-status-20261214
+    paths:
+      - .github/workflows/phase50-zarinpal-admin-ci.yml
+      - shared/payment_gateways/**
+      - website/admin.py
+      - website/forms_payment_admin.py
+      - website/management/commands/deployment_readiness_check.py
+      - website/management/commands/phase30_payment_audit.py
+      - website/migrations/0031_phase50_zarinpal_admin_settings.py
+      - website/migrations/0032_payment_attempt_gateway_snapshot.py
+      - website/models.py
+      - website/payment_gateways/**
+      - website/payment_secret_storage.py
+      - website/payment_services.py
+      - website/phase50a_admin_command_center.py
+      - website/test_phase30_online_payment.py
+      - website/test_phase30_zarinpal_provider.py
+      - website/test_phase50a_admin_command_center.py
+      - website/test_zarinpal_admin_settings.py
+      - website/views.py
+      - store/forms.py
+      - store/migrations/0045_payment_attempt_gateway_snapshot.py
+      - store/models.py
+      - store/phase50_checkout_snapshot.py
+      - store/phase50_store_gateway.py
+      - store/services.py
+      - store/test_phase50_store_gateway.py
+      - store/urls.py
+      - store/views.py
+      - templates/admin/phase50_command_center.html
+      - templates/admin/website/sitesetting/**
+  workflow_dispatch:
+
+concurrency:
+  group: phase50-zarinpal-admin-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  payment-admin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings
+      DJANGO_SECRET_KEY: phase50-zarinpal-ci-only-not-production
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      PAYMENT_GATEWAY_ENABLED: "0"
+      PAYMENT_GATEWAY_PROVIDER: zarinpal
+      PAYMENT_GATEWAY_HTTP_TIMEOUT: "15"
+      PAYMENT_GATEWAY_PENDING_TTL_MINUTES: "30"
+      PAYMENT_GATEWAY_VERIFY_LOCK_SECONDS: "60"
+      PAYMENT_GATEWAY_DESCRIPTION_PREFIX: 3DPrintHub-CI
+      ZARINPAL_MERCHANT_ID: ""
+      ZARINPAL_SANDBOX: "1"
+      ZARINPAL_CURRENCY: IRT
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Compile payment surfaces
+        run: |
+          python -m compileall -q \
+            shared/payment_gateways \
+            website/admin.py website/forms_payment_admin.py website/models.py \
+            website/payment_gateways website/payment_secret_storage.py website/payment_services.py \
+            website/phase50a_admin_command_center.py website/views.py \
+            website/templatetags/admin_console.py \
+            store/forms.py store/models.py store/phase50_checkout_snapshot.py \
+            store/phase50_store_gateway.py store/services.py store/urls.py store/views.py
+
+      - name: Django system check
+        run: python manage.py check
+
+      - name: Migration drift check
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Admin, provider, service and Store regressions
+        run: |
+          python manage.py test \
+            website.test_zarinpal_admin_settings \
+            website.test_phase30_online_payment \
+            website.test_phase30_zarinpal_provider \
+            website.test_phase50a_admin_command_center \
+            website.test_phase28_payment \
+            store.test_phase50_store_gateway \
+            store.test_phase50_a2l_manual_payment \
+            --verbosity 2
+
+      - name: Dependency consistency
+        run: python -m pip check
+
+      - name: Diff hygiene
+        run: |
+          if [ -n "${GITHUB_BASE_REF:-}" ]; then
+            git diff --check "origin/$GITHUB_BASE_REF...HEAD"
+          else
+            git diff --check HEAD^ HEAD
+          fi

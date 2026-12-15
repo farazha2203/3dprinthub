@@ -1248,3 +1248,6 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 ## 2026-12-15 — ZarinPal configuration must be Admin-entered
 - Candidate Admin route remains `/admin/website/sitesetting/payment-setup/` in PR #84; current Production does not serve it yet. Merchant ID and all gateway business fields must be entered only from the authorized Admin form, stored encrypted, and never requested in project files.
 - Shared adoption guide now requires each future website to implement the same Admin-entry and encrypted-storage boundary before using the shared provider. PR #80 was closed to avoid reverting current main instructions; its four docs were selectively carried to PR #86 on `main`, review/CI pending.
+## 2026-12-15 — CI and deployment gate for Admin-managed ZarinPal
+- Added a credential-free CI workflow for candidate Admin/provider/Store/Service regressions; GitHub execution pending.
+- The older Phase50.A3 runner accepts only the 0044 Store callback-token migration and its pinned historical baseline; it cannot deploy website.0031/0032 or store.0045. Prepare a new exact-delta runner only after candidate CI and fresh quota evidence.

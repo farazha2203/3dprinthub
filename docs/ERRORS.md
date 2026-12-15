@@ -2811,3 +2811,9 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 - Correct fix: Use authenticated cPanel UI/StatsBar through a valid browser session or another documented read-only authenticated cPanel mechanism, then capture exact bytes and timestamp.
 - Verification/status: Dedicated Host reverse bridge and Host identity pass. Exact fresh quota remains unverified; last valid evidence was about 27.8 MiB free, below required reserve. No backup or file was deleted.
 - Prevention: Never infer account quota from disk-wide free space or delete retained rollbacks to force a deploy.
+# ERR-2026-12-15 — Phase50.A3 runner does not cover Admin ZarinPal candidate
+- Symptom: the existing `phase50_a3_store_online_payment_deploy.sh` requires historical baseline `ffacd85...`, enforces exactly one migration (`store.0044`), and its strict delta allowlist excludes the Admin-managed gateway code and migrations.
+- Root cause: that runner was authored for Store callback-token deployment, before the Admin settings and per-attempt snapshots were added.
+- Correct handling: do not run it for PR #84. First pass candidate-specific CI, then author and contract-test a runner pinned to the current verified Host SHA that handles the exact migrations `website.0031/0032` and `store.0045`, checks MySQL prestate, backups and rollback for all three apps, and preserves disabled Live mode.
+- Verification: inspected the checked-in runner and candidate diff; it does not cover this change. Production remains unchanged. Fresh quota is still unavailable and last valid evidence (~27.8 MiB free) is below the 48 MiB gate.
+- Prevention: runner applicability is proven by exact baseline, migration plan, allowlist and rollback inspection; never treat a prior Phase50 runner as generic deploy tooling.
