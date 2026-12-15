@@ -1560,3 +1560,4 @@ Verification refresh: **51/51** Admin/service/Store focused tests pass after rot
 ## 2026-12-15 — Add CI coverage for Admin-managed ZarinPal candidate
 - Added a credential-free Python 3.12/SQLite workflow for encrypted Admin configuration, migration drift, Store/Service callbacks, provider and readiness regressions.
 - Identified that the older Phase50.A3 deployment runner only accepts Store.0044 and its old baseline; it cannot safely deploy this Admin candidate. No Production operation performed.
+- First CI attempt exposed the Production-default media directory in a receipt-upload test; isolated CI media now points at runner temp storage.

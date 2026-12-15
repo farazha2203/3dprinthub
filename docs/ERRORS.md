@@ -2817,3 +2817,9 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 - Correct handling: do not run it for PR #84. First pass candidate-specific CI, then author and contract-test a runner pinned to the current verified Host SHA that handles the exact migrations `website.0031/0032` and `store.0045`, checks MySQL prestate, backups and rollback for all three apps, and preserves disabled Live mode.
 - Verification: inspected the checked-in runner and candidate diff; it does not cover this change. Production remains unchanged. Fresh quota is still unavailable and last valid evidence (~27.8 MiB free) is below the 48 MiB gate.
 - Prevention: runner applicability is proven by exact baseline, migration plan, allowlist and rollback inspection; never treat a prior Phase50 runner as generic deploy tooling.
+# ERR-2026-12-15 — Payment CI inherited Production MEDIA_ROOT
+- Symptom: the first GitHub Python 3.12 payment job reached all migrations and 77/78 focused tests passed; the manual receipt upload errored creating `/home/sfkilvrs/public_html/media`.
+- Root cause: CI inherited the repository's Production default for `MEDIA_ROOT`, which is not writable on GitHub runners.
+- Correct fix: set `MEDIA_ROOT` to a runner-temporary directory in the isolated CI environment; do not alter application or Production media paths for this test-only issue.
+- Verification: rerun the identical CI suite with the temporary media path and require all checks to pass.
+- Prevention: CI must define disposable database and media paths explicitly whenever tests upload files.
