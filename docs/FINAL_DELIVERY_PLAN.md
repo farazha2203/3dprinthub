@@ -9,8 +9,8 @@
 
 - مخزن: `https://github.com/farazha2203/3dprinthub`
 - شاخه کاری پرداخت: `codex/zarinpal-sandbox-uat-status-20261214`
-- آخرین SHA Candidate: `022b9a28ae02556a94b975343a39961e58fb325f` (کد اپلیکیشن و CI سبز؛ Runner جدید اکنون در تغییرات محلیِ همان Worktree است و باید CI/review شود)
-- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، آماده review؛ CI دقیق روی SHA فعلی سبز است (78 تست + checks). Sourcery از review صرف‌نظر کرد چون diff از سقف 150,000 نویسه بیشتر است؛ یک بازبینی مستقلِ محدود روی همان SHA موردی نیافت. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط در Admin.
+- آخرین SHA Candidate: `8e2cdb8e64b1d005583b520ec7e33954f27e3a34` (کد، Runner و CI سبز)
+- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، آماده review؛ CI روی همین SHA شامل 78 تست، checks و قرارداد allowlist/migration و Bash syntax سبز است. Sourcery به علت diff بزرگ از review صرف‌نظر کرد؛ بازبینی مستقل محدود موردی نیافت اما تأیید review در GitHub هنوز نیست. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط در Admin.
 - مستندات مأموریت: PR #80 پس از مشخص‌شدن اینکه `AGENTS.md` آن بر پایه قدیمی است، بسته شد تا قواعد جاری main عقب نرود. چهار راهنمای مستندات به‌صورت انتخابی و با حفظ AGENTS جاری در [PR #86](https://github.com/farazha2203/3dprinthub/pull/86) روی `main` ثبت شده‌اند؛ PR #86 باز و بدون CI check است.
 - Production، فقط‌خواندنی تأییدشده از تونل اختصاصی: `/home/sfkilvrs/3dprinthub`، شاخه `release/phase50-a2j-hero-20260915`، SHA `73087f04adff86a07aaaaf84c79cc0c357015227`؛ فایل ثبت‌نشده `stderr.log.20261214.gz` حفظ شود.
 - رابط پنل تنظیم زرین‌پال در Candidate: `/admin/website/sitesetting/payment-setup/`. در Production هنوز این Route شناخته نمی‌شود و به `/admin/` برمی‌گردد؛ پس مالک فعلاً نمی‌تواند از آن استفاده کند.
@@ -23,7 +23,7 @@
 | بخش | وضعیت | شواهد فعلی | کار لازم برای بستن |
 |---|---|---|---|
 | G0 — تطبیق خط مبنا | `IN_PROGRESS` | PR #84 روی شاخه مجزاست؛ Host روی `73087f04` است؛ راهنماهای PR #80 در Candidate تلفیق شده و owner precedence به `AGENTS.md` افزوده شد. PR #80 بسته و جانشین امن مستنداتی آن PR #86 روی `main` باز است. | CI/review و ادغام PR #86؛ manifest شاخه اصلی و Worktreeهای مالک با حفظ WIP؛ تعیین تکلیف PR #84 و lineage مقصد. |
-| G1 — آمادگی استقرار | `BLOCKED` | تونل و Host identity سالم‌اند؛ quota UAPI تازه 2,068,000,768/2,097,152,000 bytes مصرف و 29,151,232 bytes (~27.8 MiB) آزاد نشان می‌دهد، کمتر از 48 MiB gate. Runner دقیق جدید محلی نوشته شده؛ CI و review آن pending است. | سبزشدن CI/review Runner، quota/reserve معتبر، backup/rollback کامل و تمام preflightها. |
+| G1 — آمادگی استقرار | `BLOCKED` | تونل و Host identity سالم‌اند؛ quota UAPI تازه 2,068,000,768/2,097,152,000 bytes مصرف و 29,151,232 bytes (~27.8 MiB) آزاد نشان می‌دهد، کمتر از 48 MiB gate. Runner دقیق جدید pushed و CI آن سبز است؛ PR code review نهایی هنوز نیست. | quota/reserve معتبر، review، backup/rollback کامل و تمام preflightها. |
 | G2 — پنل و Design System | `IN_PROGRESS` | تنظیمات زرین‌پال و Readiness در PR #84 ساخته شده؛ Production Route را نمی‌شناسد. مستندات UI/UX خوانده شده‌اند. | پس از استقرار، مرورگر دسکتاپ/موبایل، RTL، دسترسی، خطا/موفقیت، Wizardها، ناوبری و صفحات خطادار بررسی و اصلاح شوند. |
 | G3 — فروش تا تحویل | `IN_PROGRESS` | Store و گردش سفارش خدمات/پیش‌فاکتور در کد موجودند؛ payment/receipt/fulfillment regression در Candidate پوشش دارد. | پذیرش end-to-end تازه برای هر دو مسیر با state واقعی و بررسی تولید، QC، ارسال، پنل مشتری و پرداخت دستی. |
 | G4 — پرداخت و سلامت مالی | `IN_PROGRESS` | CI دقیق `022b9a28` شامل 78 تست و check/migration/pip/diff سبز است؛ Local Sandbox E2E قبلی Store و Service سبز است. Production هنوز فرم را ندارد و Live در فرم عادی بسته است. | review مستقل؛ انتشار امن؛ ورود Merchant فقط از Admin؛ Sandbox E2E با credential واردشده از Admin؛ رسید، دفتر و idempotency؛ Live فقط پس از مجوز مستقل. |
