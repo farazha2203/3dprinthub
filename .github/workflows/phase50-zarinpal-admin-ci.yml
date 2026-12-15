@@ -97,7 +97,7 @@ jobs:
       ZARINPAL_SANDBOX: "1"
       ZARINPAL_CURRENCY: IRT
       PYTHONPATH: ${{ github.workspace }}
-      MEDIA_ROOT: ${{ runner.temp }}/3dprinthub-ci-media
+      MEDIA_ROOT: ${{ github.workspace }}/.ci-media
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@v4
