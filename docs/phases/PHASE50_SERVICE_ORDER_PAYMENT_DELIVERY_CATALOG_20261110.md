@@ -31,3 +31,8 @@ Keep live Order #1 (draft/4 pieces/200 minutes/`per_piece`/805000 Toman) unchang
 
 ## Test / release evidence
 Final local broad regression **97/97 PASS** across Catalog Offer formula (including fractional total rounding), old Quote pricing and payment/gateway functionality, customer partial receipts, cash/POS idempotency, delivery with post/courier/pickup, original private images, and website baseline. `manage.py check` PASS with known prior notices, `makemigrations --check --dry-run` no drift, Python compile PASS, shell `bash -n` PASS, Git diff hygiene PASS. Tested candidate SHA and backed-up guarded deploy evidence must be recorded only after execution. Host read-only preflight reverified clean SHA `df1be38355da6f3fa16ce5f480e5da81b5ae239a`, migrations 0025/0026 applied.
+
+
+## Service payment cancellation race — 2026-12-15
+
+The final settlement helper now validates the locked parent Order's terminal state in the same transaction as Payment and ledger changes. Cancellation between provider callback validation and final settlement leaves the verified reference pending for Finance reconciliation, creates no ledger credit, and does not reactivate the Order. A targeted regression reproduces this exact interleaving; combined payment/Admin/Store suite passed 53/53 on Django 6.0.7 with an in-memory SQLite test database.

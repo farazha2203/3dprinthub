@@ -1507,3 +1507,9 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Prevented a late successful ZarinPal Verify from marking a cancelled service order paid or creating a ledger credit. Preserve its provider reference and `verified_order_terminal` state for Finance review; keep the order cancelled and payment pending.
 - Added regressions proving the cancelled-order race, temporary Verify retry and rejected Verify behavior. Combined payment/Admin/Store tests pass 52/52; temporary errors do not create premature ledger credits, and rejected Verify creates none. System check, no-migration check, AST syntax and diff hygiene pass.
 - No Production configuration/data or real transaction changed.
+
+
+## 2026-12-15 — Guard service payment settlement against cancellation races
+
+- Added a final Order terminal-state check inside the locked payment settlement transaction. A successful provider Verify racing with cancellation is retained for Finance reconciliation without marking the payment paid or writing a ledger credit.
+- Added a regression for cancellation between callback validation and final settlement. Focused payment/Admin/Store suite: 53/53 PASS on Django 6.0.7 with an in-memory SQLite database.

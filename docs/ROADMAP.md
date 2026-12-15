@@ -1190,3 +1190,10 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - Phase30 late-callback case: IMPLEMENTED / LOCAL_TESTED. Cancelled service orders stay cancelled after a late successful Verify; the provider reference is retained for Finance reconciliation, Payment stays pending, and no ledger credit is written.
 - Combined payment/Admin/Store regressions: 52/52 PASS, including temporary Verify retry and rejected Verify without ledger credit. Production gateway remains disabled. Host quota is below the deploy reserve, so deployment remains BLOCKED pending capacity/rollback proof.
 - Remaining: provider timeout/amount/currency and concurrent callback matrix; full service and Store production/quality/delivery acceptance.
+
+
+## 2026-12-15 — Payment settlement race follow-up
+
+- [x] Recheck cancelled/refunded Order state within the final service-payment settlement transaction, retain provider reference for Finance reconciliation, avoid ledger credit, and return a reconciliation outcome to the customer callback.
+- [x] Regression reproduces cancellation between callback validation and settlement. Combined payment/Admin/Store tests: 53/53 PASS on Django 6.0.7 with an in-memory SQLite database.
+- [ ] Continue remaining provider callback/concurrency and full order-fulfillment acceptance. Production gateway stays disabled pending capacity, rollback, protected configuration, and authorized activation gates.

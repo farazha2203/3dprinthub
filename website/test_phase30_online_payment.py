@@ -203,6 +203,34 @@ class Phase30OnlinePaymentTests(TestCase):
 
         self.assertTrue(any("واحد مالی" in str(message) for message in get_messages(response.wsgi_request)))
 
+    @patch("website.payment_services.get_payment_gateway", return_value=FakeGateway())
+    def test_order_cancelled_between_callback_check_and_settlement_requires_reconciliation(self, mocked_gateway):
+        self._start()
+        payment = Payment.objects.get()
+        from . import payment_services
+
+        settle = payment_services.mark_payment_paid
+
+        def cancel_before_settlement(*args, **kwargs):
+            Order.objects.filter(pk=self.order.pk).update(status="cancelled")
+            return settle(*args, **kwargs)
+
+        callback_url = reverse("website:quote_gateway_callback", args=[payment.callback_token])
+        with patch("website.payment_services.mark_payment_paid", side_effect=cancel_before_settlement):
+            response = self.client.get(callback_url, {"Status": "OK", "Authority": payment.authority})
+
+        self.assertEqual(response.status_code, 302)
+        payment.refresh_from_db()
+        self.order.refresh_from_db()
+        self.assertEqual(payment.status, "pending")
+        self.assertEqual(payment.ref_id, "987654321")
+        self.assertEqual(payment.raw_response["verify_state"], "verified_order_terminal")
+        self.assertEqual(self.order.status, "cancelled")
+        self.assertEqual(PaymentLedgerEntry.objects.filter(payment=payment).count(), 0)
+        from django.contrib.messages import get_messages
+
+        self.assertTrue(any("واحد مالی" in str(message) for message in get_messages(response.wsgi_request)))
+
     def test_temporary_verify_failure_can_retry_without_ledger_credit(self):
         self._start()
         payment = Payment.objects.get()

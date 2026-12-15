@@ -199,6 +199,21 @@ def mark_payment_paid(payment: Payment, ref_id: str = "", *, provider_status_cod
             return locked
         if locked.status in {"refunded"}:
             raise PaymentFlowError("پرداخت مستردشده را نمی‌توان دوباره تأیید کرد.")
+        if quote.order.status in {"cancelled", "refunded"}:
+            if locked.status in {"pending", "verifying"}:
+                locked.status = "pending"
+                if ref_id:
+                    locked.ref_id = str(ref_id)
+                locked.provider_status_code = provider_status_code
+                locked.raw_response = {
+                    **(locked.raw_response if isinstance(locked.raw_response, dict) else {}),
+                    "verify_state": "verified_order_terminal",
+                }
+                locked.provider_message = "درگاه پرداخت را تأیید کرد، اما سفارش لغو/مسترد شده و به تطبیق مالی نیاز دارد."
+                locked.save(update_fields=[
+                    "status", "ref_id", "provider_status_code", "raw_response", "provider_message", "updated_at",
+                ])
+            return locked
         if quote.status != "accepted" or not quote.pricing_snapshot_at:
             raise PaymentFlowError("ثبت دریافت تأییدشده بدون تأیید و قیمت قطعی پیش‌فاکتور مجاز نیست.")
         if int(locked.amount) > quote.remaining_amount:
@@ -341,4 +356,6 @@ def process_gateway_callback(*, callback_token, callback_payload: dict[str, Any]
             "fee": result.fee,
         },
     )
+    if paid.status != "paid":
+        return paid, "reconciliation"
     return paid, "paid"

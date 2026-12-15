@@ -116,3 +116,8 @@ python manage.py deployment_readiness_check --strict
 ## استرداد وجه
 
 مدل Ledger نوع `refund` را پشتیبانی می‌کند، اما فراخوانی واقعی API استرداد در این فاز عمداً به پنل اضافه نشده است. استرداد به سطح دسترسی مالی، Access Token، ثبت دلیل و کنترل دو مرحله‌ای نیاز دارد و در فاز امنیت/مالی تکمیل می‌شود.
+
+
+### Settlement race guard — 2026-12-15
+
+Order terminal state is checked again inside the final Quote/Payment settlement transaction, after provider Verify. This closes the race where cancellation commits after callback validation but before payment finalization. A verified reference is retained for Finance reconciliation; Payment remains pending, no ledger credit is created, and the cancelled/refunded Order remains terminal. The customer callback receives the reconciliation outcome. Regression and combined payment/Admin/Store suite passed 53/53 against an in-memory SQLite test database.

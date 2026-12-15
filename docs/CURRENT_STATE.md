@@ -1922,3 +1922,11 @@ Current Host runtime SHA was verified by the successful deploy runner; live brow
 - Fixed the service quote callback race: a successful provider Verify arriving after its Order was cancelled now stores the provider reference and `verified_order_terminal` evidence, leaves Payment pending for Finance, creates no ledger entry, and preserves the cancelled Order.
 - The new regression failed before the fix and passed afterward. Combined payment/Admin/Store suites: **52/52 PASS** on Django 6.0.7 with in-memory SQLite, including temporary Verify failure/retry with no premature ledger credit and rejected Verify with no ledger credit. Django check passed with the existing CKEditor 4 and in-memory realtime warnings; migration check reported no changes; Python AST syntax and `git diff --check` passed.
 - No schema, Production, real payment, customer data, or protected Windows application paths were changed. PR #84 remains the isolated implementation branch; exact SHA will be recorded after commit/push.
+
+
+## 2026-12-15 — Settlement-boundary cancellation regression closed
+
+- In the isolated `codex/zarinpal-sandbox-uat-status-20261214` worktree, fixed the race where an Order could be cancelled after the callback's post-Verify check but before the separate payment settlement transaction. The settlement boundary now preserves the verified provider reference for Finance reconciliation, leaves Payment pending, writes no ledger credit, and preserves terminal Order status.
+- Added regression `test_order_cancelled_between_callback_check_and_settlement_requires_reconciliation`; it passed individually and in the combined payment/Admin/Store suite. Combined suite result: 53/53 PASS on Django 6.0.7 using an in-memory SQLite test database. Django reported existing warnings for empty Google OAuth credentials, unsupported CKEditor 4.22.1, and in-memory realtime channels.
+- No real provider transaction, Production setting, database, customer record, backup, or protected Windows application/dependency was accessed or changed. No Remote Desktop.
+- Exact next task: push this code/test/documentation change to PR #84, refresh GitHub status and review evidence, then continue remaining payment lifecycle and G0-G6 acceptance. Production payments remain disabled.

@@ -2745,3 +2745,11 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Fix:** Reacquire Quote then Payment locks after Verify; for a cancelled Order, retain provider reference and response with `verify_state=verified_order_terminal`, keep Payment pending, create no ledger entry, preserve the cancelled Order, and display a Finance reconciliation message.
 **Verification:** The regression failed before the fix (`paid` observed instead of `pending`) and passed after the fix on an in-memory SQLite test database. Combined payment/Admin/Store regression passed 52/52, including temporary Verify retry and rejected Verify with zero ledger credits; Django check, no-migration check, syntax and diff checks passed.
 **Prevention:** Treat callbacks as delayed/untrusted even after valid provider Verify; recheck parent order terminal state under the financial lock before recording a credit.
+
+
+## 2026-12-15 — Service payment cancellation race at settlement boundary
+**Observed:** A cancellation occurring after the callback's post-Verify order check but immediately before `mark_payment_paid()` could still let the separate settlement transaction mark the payment paid and create a ledger credit.
+**Root cause:** Terminal-order validation existed in the callback but not at the final settlement boundary; cancellation could commit in the gap between those transactions.
+**Fix:** `mark_payment_paid()` now rechecks the parent Order while holding the Quote/Payment settlement locks. If the order is cancelled/refunded, it retains the verified reference and state for Finance reconciliation, leaves the payment pending, creates no ledger credit, and preserves the order status. The callback reports reconciliation rather than success.
+**Verification:** Added a regression that cancels the Order exactly between callback validation and settlement. It passes; the focused payment/Admin/Store suite passes 53/53 on Django 6.0.7 with an in-memory SQLite test database. Existing Google-credentials, CKEditor 4, and in-memory realtime warnings remain.
+**Prevention:** Revalidate parent business-object terminal state inside the same transaction that changes payment status or writes financial ledger entries.
