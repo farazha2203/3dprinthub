@@ -1,3 +1,13 @@
+## 2026-12-15 — ZarinPal service quote Sandbox retest
+
+Fresh isolated no-charge UAT passed for service quote checkout: provider `Status=OK`; local browser-reachable callback; server Verify code 100 with reference; Payment and Order `paid`; exactly one ledger entry; duplicate callback preserved one entry. Store Sandbox had already passed its independent checkout/Verify/receipt/fulfillment/idempotency flow. Production remains disabled; Host quota remains below deployment reserve.
+## 2026-12-15 — Final delivery continuation and payment Sandbox evidence (STORE + SERVICE PASS / LIVE DISABLED)
+- Direct command-line/worktree access is used; owner explicitly prohibited Remote Desktop. The protected final Windows Catalog Center checkout and its runtime/data dependencies were not inspected or modified.
+- Canonical owner checkout `D:\projects\3DPrintHub` remains untouched at branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723`, 94 status entries and six commits behind its upstream. No staging, reset, cleanup or source edits were made there.
+- PR #84 head is `e9ff2c8ccc925c9c20eeed06495e043e257d1473`; payment/Admin/Store regression is 52/52 PASS. Store and service no-charge Sandbox flows passed. Late verified callback, temporary Verify retry, and rejected Verify preserve financial integrity. Production gateway remains disabled; no real charge or Production mutation occurred.
+- Dedicated Host route is healthy; Production remains `73087f04adff86a07aaaaf84c79cc0c357015227` on `release/phase50-a2j-hero-20260915`. cPanel quota is 1.92/2.00 GB (99%, about 29 MB free), below the verified deployment reserve. No backup deletion/deploy was performed.
+- Current delivery-plan branch `codex/final-delivery-route-20261214` is based at `dd051cf3c59ad91c2155cf28065f5e9db9071fc8`; this documentation continuation is being recorded on PR #85. GitHub has no status/check runs for PR #84 at current head.
+- Exact next task: continue the bounded G0-G6 acceptance matrix, refresh PR/worktree inventory and resolve remaining exact-route/Admin gaps. Live payment and deployment remain gated by Production authorization and fresh capacity/rollback evidence.
 ## 2026-12-12 — Enamad trust seal on the homepage
 Status: LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING. The exact owner-supplied official Enamad markup is below the Home footer only. The dedicated deployment runner is limited to this template delta, no DB/static/media changes, and quota-safe verified rollback. Close after live Home HTTP/markup verification. See docs/phases/PHASE50_ENAMAD_HOME_EMBED.md.
 ## 2026-12-08 — Phase50.A2U customer order journey visual completion
@@ -1176,3 +1186,36 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 **2026-12-14 release-preparation update:** Scoped A3 deploy runner and rollback contract are implemented and covered by an offline self-test. A direct `RequestFactory` regression renders all 13 affected changelists. Combined payment/Admin tests pass 47/47. PR #82 remains Draft until this tested delta is pushed/reviewed. Dedicated tunnel is healthy; live cPanel reserve/backup proof is still required before promotion. No Production mutation has occurred.
 
 **2026-12-14 Production closeout:** PR #82 merged and A3 deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`. Real quota reserves, complete rollback, Store.0044, unchanged financial states, 13 Admin renders and authenticated checks of the four reported Admin routes passed. Remaining phase work is masked Merchant ID configuration and provider Sandbox UAT; live charges remain disabled. Diagnose further reported 500s from exact URLs only.
+
+## 2026-12-14 — Payment Admin 500 resolution and remaining ZarinPal acceptance
+
+- [x] PR #82 merged to the Release lineage and deployed at Production SHA `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- [x] Verify the three reported payment lists in authenticated Production browser: StorePayment, service Payment, and PaymentLedgerEntry render without 500.
+- [x] Recheck PR #84 Admin suite on exact head: isolated in-memory SQLite run 9/9 PASS.
+- [ ] Complete Sandbox end-to-end acceptance for request, callback, server Verify, receipt/ledger, and exactly-once fulfillment.
+- [ ] Configure the previously owner-supplied Merchant ID via the protected masked Host route; preserve the gateway disabled until isolated Sandbox acceptance.
+- [ ] Resolve cPanel capacity: current free quota 29,503,488 bytes, below the documented 32/48 MiB reserve probes. Preserve valid backups; do not prune without verified restore coverage.
+- [ ] Continue triage of other reported Admin 500s from exact URLs and correlated current evidence; the three payment routes above are currently verified healthy.
+## 2026-12-15 — G0 PR and worktree refresh
+
+Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.
+## 2026-12-15 — Final delivery acceptance status
+
+- G0 remains IN_PROGRESS with a partial inventory. The owner's final Windows application and all possible dependencies are excluded from inspection, testing, inventory, comparison, and cleanup; Remote Desktop is prohibited.
+- G1 remains BLOCKED for deployment readiness: last recorded Production SHA is `73087f04adff86a07aaaaf84c79cc0c357015227`; last cPanel reading leaves about 29 MB, below the guarded reserve. Preserve backups and keep the gateway disabled.
+- G3 Store and service payment Sandbox E2E paths pass; full production/quality/delivery acceptance remains open. G4 payment edge-case matrix remains open despite Sandbox success.
+- G2, G5, and G6 remain IN_PROGRESS/NOT_STARTED pending Admin, SEO/security/performance, and requirement-matrix evidence.
+- Current PR heads and check state are recorded in `docs/g0-pr-disposition.csv`; GitHub presently reports no status checks for PR #84/#85.
+## 2026-12-15 — Final delivery continuation checkpoint
+- [x] Reconcile the current PR #84 payment candidate: `181849a308819c3f4130122bc663488d5af11840`; open/Draft/mergeable.
+- [x] Record reusable provider package and adoption kit; targeted payment/Admin/Store regression 56/56 PASS.
+- [x] Record G0/G1 boundaries and next work in `docs/FINAL_DELIVERY_PLAN.md`; preserve canonical WIP and protected Windows application.
+- [ ] Refresh production identity and cPanel reserve read-only; no deploy while reserve is below required probes.
+- [ ] Complete remaining payment edge cases and isolated end-to-end Store/service production-to-delivery acceptance.
+- [ ] Complete evidence-backed Admin, SEO/security/performance and G6 release matrix.
+
+## 2026-12-15 — ZarinPal owner workflow follow-up
+- [x] Make Admin UI the only requested Merchant ID entry point; encrypt at rest and mask on display.
+- [x] Bind new payment attempts to encrypted merchant/environment/currency snapshots; support planned key rotation; audit only actual changes.
+- [ ] Merge/release and deploy only after capacity and rollback reserve are proven.
+- [ ] Enter Merchant ID in Admin after deployment and run fresh Sandbox UAT; preserve separate live activation gate.

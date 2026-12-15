@@ -1,6 +1,6 @@
 # Phase 50.A.3 — Store ZarinPal Checkout
 
-**Status:** `DEPLOYED / PRODUCTION_VERIFIED (release SHA 73087f04adff86a07aaaaf84c79cc0c357015227) / SANDBOX_UAT_BLOCKED_MERCHANT_ID_UNSET / LIVE_PAYMENTS_DISABLED`
+**Status:** `PRODUCTION_VERIFIED / PAYMENT_ENVIRONMENT_DISABLED / SANDBOX_UAT_PENDING / LIVE_DISABLED` (PR #82 merged at `73087f04adff86a07aaaaf84c79cc0c357015227`; Admin routes freshly browser-verified).
 
 ## Requested delta
 
@@ -62,3 +62,13 @@ The dedicated 22024 route is now healthy. Production MySQL `CONVERT_TZ()` failur
 Masked gateway state: SiteSetting online switch true; environment gateway disabled; `ZARINPAL_MERCHANT_ID` unset; Sandbox enabled; effective gateway readiness false. Credentials are intentionally supplied through Host `.env`, not Django Admin. `ZARINPAL_ACCESS_TOKEN` is not consumed by current provider adapter.
 
 Exact next: establish an approved masked secret-entry channel for the owner-provided Merchant ID, without sending it in chat or storing it in Django Admin; then complete ZarinPal Sandbox checkout/callback/receipt UAT. Production Admin 500 repair and Store.0044 rollout are verified at `73087f04adff86a07aaaaf84c79cc0c357015227`.
+
+## Refreshed status — 2026-12-14
+
+PR #82 is merged and deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`. Authenticated Production browser verification confirms StorePayment, service Payment, and PaymentLedgerEntry lists render without the reported 500. Current cPanel UAPI free capacity is 29,503,488 bytes (~28.1 MiB), below the 32/48 MiB deployment reserve; no further deployment or backup deletion is justified by current evidence.
+
+The owner previously supplied the Merchant ID in chat, but it has not been applied to Host configuration. Keep the global gateway disabled and Sandbox UAT pending. Never write the value into repository files or logs. PR #84 is the setup/readiness UI candidate and remains Draft; its fresh isolated Admin suite passed 9/9. Isolated provider Sandbox request/callback/Verify/receipt/fulfillment and live acceptance remain outstanding.
+
+### Full isolated regression refresh — 2026-12-15
+
+Exact PR #84 head `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`: combined Admin, Phase30 service payment, ZarinPal provider, Store gateway, and Store checkout suite 49/49 PASS on Django 6.0.7 using in-memory SQLite. No real provider call or financial transaction was issued. Sandbox UAT, protected Host credential configuration, and live acceptance remain pending.

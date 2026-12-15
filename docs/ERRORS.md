@@ -2720,3 +2720,17 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Correction:** Release `73087f04adff86a07aaaaf84c79cc0c357015227` replaces affected `date_hierarchy` usage with timezone-safe date filters and fixes the two display methods. Guarded GitHub-first deployment applied Store.0044 and passed all backups, state-preservation and post-migration checks.
 **Verification:** authenticated live browser confirmed `/admin/store/storepayment/`, `/admin/website/payment/`, `/admin/website/paymentledgerentry/` and `/admin/website/sitesetting/` return their functional Admin pages. Guarded runtime smoke rendered 13 related Admin changelists HTTP 200; Home and Store HTTP 200. No payment state was changed.
 **Unresolved separate item:** online gateway cannot start until Merchant ID is configured. `PAYMENT_GATEWAY_ENABLED=False`, Sandbox remains on; no credential was configured and no charge was made. Other alleged 500s require their exact route for diagnosis.
+
+## 2026-12-14 — Payment Admin 500 closed by live verification
+
+**Prior symptom/root cause:** Production payment changelists failed because MySQL `CONVERT_TZ(..., 'Asia/Tehran')` returned NULL for Django date hierarchy, with two additional Store profit display exceptions. PR #82 applied the date-filter and display corrections and is merged at Production SHA `73087f04adff86a07aaaaf84c79cc0c357015227`.
+
+**Fresh verification:** An authenticated browser loaded `/admin/store/storepayment/`, `/admin/website/payment/`, and `/admin/website/paymentledgerentry/`; each rendered its expected list and current records, with no 500. No write action was invoked. This closes only these three named routes; unspecified Admin failures remain unverified.
+
+**Capacity gate:** cPanel UAPI reports 2,067,648,512 / 2,097,152,000 bytes used (29,503,488 bytes free, ~28.1 MiB), below the documented 32/48 MiB reserve probes. Keep all verified rollback copies; no cleanup/deploy was performed.
+
+**Prevention:** Keep MySQL timezone conversion out of admin list rendering where the shared Host lacks timezone tables. Verify exact routes in authenticated browser after deployment. Keep ZarinPal disabled until isolated Sandbox end-to-end acceptance.
+
+## 2026-12-15 — cPanel disk limit blocks deployment (reconfirmed)
+**Observed:** cPanel Tools reports Disk Usage 1.93/1.95 GB (98.61%) and nearing-limit warning. Opening details redirected to login because the session expired. Last exact quota API evidence was ~27.84 MiB free, under the 32/48 MiB reserve.
+**Correct handling:** do not log in by entering a credential in this expired browser session, deploy, or prune backups. Resume capacity work only through an authenticated permitted route and preserve rollback evidence.

@@ -381,3 +381,6 @@ The guarded runner passed with a fresh 48 MiB quota probe. Verified rollback `/h
 - Post-migration runner rendered 13 Admin changelists HTTP 200; authenticated browser verified the three owner-reported finance routes and SiteSetting. Public Home/Store returned HTTP 200. Only preserved untracked artifact is `stderr.log.20261214.gz` with its verified SHA unchanged.
 - After deploy, an additional real 16 MiB allocate/fsync/remove probe passed. cPanel UAPI reported 51,367,936 bytes free both before and after the operation/backup; because this counter did not move as expected, retain the successful real reserve evidence and do not infer precise available space from that UAPI value alone.
 - Sandbox UAT is pending Merchant ID, which is not configured. Do not enter credentials via Django Admin or chat; establish the owner-approved masked secret channel first. No live charges/refunds were run.
+
+## 2026-12-15 — Current cPanel capacity gate
+cPanel Tools displayed Disk Usage 1.93/1.95 GB (98.61%) and a near-limit warning. The detail link redirected to login when the session expired. Last exact quota API check reported 29,196,288 bytes (~27.84 MiB) free, below the 32/48 MiB deployment reserves. No deploy, credential entry, or backup cleanup. Refresh quota and rollback readiness after an authenticated session is safely restored.

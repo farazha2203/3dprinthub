@@ -1,3 +1,13 @@
+## 2026-12-15 — ZarinPal service quote Sandbox retest
+
+Fresh isolated no-charge UAT passed for service quote checkout: provider `Status=OK`; local browser-reachable callback; server Verify code 100 with reference; Payment and Order `paid`; exactly one ledger entry; duplicate callback preserved one entry. Store Sandbox had already passed its independent checkout/Verify/receipt/fulfillment/idempotency flow. Production remains disabled; Host quota remains below deployment reserve.
+## 2026-12-15 — Final delivery continuation and payment Sandbox evidence (STORE + SERVICE PASS / LIVE DISABLED)
+- Direct command-line/worktree access is used; owner explicitly prohibited Remote Desktop. The protected final Windows Catalog Center checkout and its runtime/data dependencies were not inspected or modified.
+- Canonical owner checkout `D:\projects\3DPrintHub` remains untouched. Its branch/HEAD and dirty count in earlier notes are historical only and have not been refreshed; no staging, reset, cleanup or source edits were made there.
+- PR #84 is at `e9ff2c8ccc925c9c20eeed06495e043e257d1473`; payment/Admin/Store regression is 52/52 PASS. Store and service no-charge ZarinPal Sandbox flows passed callback and server Verify. Late terminal, temporary Verify retry, and rejected Verify cases preserve financial integrity. Production gateway remains disabled; no real charge or Production mutation occurred.
+- Dedicated Host route is healthy; Production remains `73087f04adff86a07aaaaf84c79cc0c357015227` on `release/phase50-a2j-hero-20260915`. cPanel quota is 1.92/2.00 GB (99%, about 29 MB free), below the verified deployment reserve. No backup deletion/deploy was performed.
+- Current delivery-plan branch is documented on PR #85; refresh its head from GitHub before citing it as current. GitHub reports no status checks for PR #84/#85.
+- Exact next task: continue isolated payment edge-case acceptance, then G0-G6 review and exact-route Admin gaps. Live payment and deployment remain gated by fresh capacity/rollback evidence and the documented activation requirements.
 ## 2026-12-12 — Enamad trust seal on homepage (LOCAL_TESTED / GITHUB_PENDING / PRODUCTION_PENDING)
 - Production identity was read through the dedicated 3DPrintHub tunnel: clean Host branch release/phase50-a2j-hero-20260915, SHA 82fd59d0f99ab8ec2283ea9d0f94dafae2acfe89; corresponding GitHub release base verified.
 - Canonical D:\\projects\\3DPrintHub contains unrelated WIP and is preserved. Isolated Windows worktree is based on the verified Production release.
@@ -1901,3 +1911,54 @@ Current Host runtime SHA was verified by the successful deploy runner; live brow
 - Post-deploy configuration is masked: SiteSetting online-payment switch true, global gateway `False`, Sandbox true, Merchant ID not configured. Online checkout remains safely unavailable until the owner provides the merchant identifier through an approved masked secret-entry channel. No credential was read, no real payment was initiated, and no Sandbox transaction was run.
 - After deployment a fresh 16 MiB allocate/fsync/remove probe passed. cPanel UAPI continued to report 51,367,936 bytes free; this reported figure was not treated as conclusive by itself.
 - Remaining: securely configure Merchant ID, complete sandbox request/callback/receipt/fulfillment UAT, then inspect additional pages only if their exact failing URLs are supplied. Keep real charges disabled.
+
+## 2026-12-14 — Production payment/Admin refresh (PRODUCTION_VERIFIED / SANDBOX_PENDING)
+
+- GitHub PR #82 is merged; merge commit and Production SHA: `73087f04adff86a07aaaaf84c79cc0c357015227`. Current release ref is `78de356aa93ba999c23da4b6d3d21ec1e8ea8c4e`; GitHub compare shows it is two commits ahead of the deployed ancestor.
+- Authenticated live browser confirmed `/admin/store/storepayment/`, `/admin/website/payment/`, and `/admin/website/paymentledgerentry/` render their changelists and records without the reported 500. No forms/actions were submitted; no payment or ledger state changed.
+- Fresh cPanel UAPI quota: 2,067,648,512 / 2,097,152,000 bytes used; 29,503,488 bytes (~28.1 MiB) free. Below the documented real 32/48 MiB reserve probes. No deployment and no backup deletion.
+- PR #84 remains Draft/open at `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a`; GitHub reports mergeable, with zero status contexts and zero check runs. Fresh isolated Admin test suite: 9/9 PASS on Django 6.0.7 with an in-memory SQLite test DB. Existing CKEditor 4 and production in-memory realtime warnings were emitted.
+- Merchant ID was previously provided by the owner in chat but has not been entered on Production Host. Gateway environment gate remains disabled; Sandbox UAT and any live enablement are incomplete. Do not repeat the value in files or logs.
+- The final Windows Catalog Center and its possible runtime/data dependencies remain untouched and uninspected, as instructed.
+
+Exact next task: keep live payment disabled; resolve deploy capacity without deleting verified rollback evidence; finish isolated Sandbox checkout/callback/Verify/receipt/fulfillment acceptance; continue investigating other Admin errors only from exact routes and fresh evidence.
+
+### Follow-up test evidence — exact PR #84 head
+
+The combined payment/Admin regression on detached candidate `ef8c7c8a05c91d4240ab6e1b25492e69fb42fc1a` completed: 49/49 PASS on Django 6.0.7. Suites covered `website.test_phase50a_admin_command_center`, Phase30 online payment, ZarinPal provider, Store gateway, and Store checkout. The test database was in-memory SQLite. No provider request, real charge, Host write, or business DB mutation occurred. Existing CKEditor 4 and in-memory realtime warnings were present.
+## 2026-12-15 — G0 PR and worktree refresh
+
+Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.
+## 2026-12-15 — Current delivery gate refresh
+
+- Work continues in isolated web/payment worktrees using direct local command-line access. Remote Desktop is not used. The owner's final Windows application and any possible runtime/data dependencies remain entirely excluded.
+- PR #84 is open/Draft at `ca8568459b29925a1bd0e583d633b4786156ce08`; PR #85 is open/Draft at `6b88a96b7d1b6c5cf41fbff140bb61d8b2c7fd60`. Both are mergeable and have no GitHub status checks.
+- Store and service quote no-charge ZarinPal Sandbox E2E passed; the combined code regression passed 49/49 on the preceding PR #84 code head. Remaining provider edge-case and full fulfillment acceptance are incomplete.
+- Production remains at the last recorded SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; gateway disabled. Last quota evidence is about 29 MB free, below required deployment reserve. No Host mutation, deploy, backup deletion, or live payment occurred in this continuation.
+- Exact next task: complete isolated payment edge-case acceptance, then refresh dedicated Host quota/rollback evidence; continue the G0-G6 matrix. Overall status remains IN_PROGRESS.
+
+
+## 2026-12-15 — Direct Codex state reconciliation
+
+- No Remote Desktop was used. Work continues from the isolated Codex checkout; the protected final Windows Catalog Center and its possible runtime/data dependencies remain completely excluded.
+- Fresh GitHub metadata before this documentation refresh: PR #84 was open/Draft/mergeable at `e9ff2c8ccc925c9c20eeed06495e043e257d1473`; PR #85 was open/Draft/mergeable at `d4b186ec06b4b99e04d47e71439716035caf5269`. Neither reported status checks. This documentation refresh was then pushed to the PR #85 branch; re-read GitHub metadata for its resulting head SHA.
+- The preceding `6b88a96...` and `d4b186e...` references are historical snapshots; the latter was the PR #85 head immediately before this documentation push. Production remains at the last verified SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no Host, Production, payment, backup, or customer data was changed in this refresh.
+- Payment regression evidence remains 52/52 PASS at PR #84 head, plus isolated no-charge Store and service Sandbox E2E. Do not equate this with Production activation or complete order/fulfillment acceptance.
+- Exact next task: continue isolated payment and order-fulfillment acceptance; separately refresh dedicated Host capacity/rollback evidence before considering any release. Keep gateway disabled and preserve all backups.
+## 2026-12-15 — Final-delivery continuation and reusable ZarinPal candidate
+- Current payment candidate is PR #84 at `181849a308819c3f4130122bc663488d5af11840`, open/Draft/mergeable. It includes the shared ZarinPal adapter, adoption guide, environment sample, acceptance matrix, registry entry, and late/unknown callback reconciliation protections.
+- Combined focused Admin/payment/provider/Store tests: 56/56 PASS on Django 6.0.7 with in-memory SQLite. Existing Google OAuth credential, CKEditor 4.22.1 and production in-memory realtime warnings remain.
+- PR #84 description and PR #85 status narrative were refreshed through GitHub. No CI status was confirmed for PR #84 in this continuation.
+- Canonical local WIP remains `D:\projects\3DPrintHub` at branch `wip/phase50-a2l-owner-qa-20260917`, SHA `77067a0902669a47f40dbdd28e6b231b581ba723`; untouched. Delivery documentation remains on its isolated worktree/branch. The protected final Windows Catalog Center and its possible runtime/data dependencies were not inspected, tested, edited or cleaned. No Remote Desktop.
+- Production was not refreshed or changed. Last recorded Host runtime remains `73087f04adff86a07aaaaf84c79cc0c357015227`; last quota evidence is about 29 MiB free, below the 32/48 MiB deploy reserve. Gateway remains disabled and Merchant ID unset on Production; no live payment/refund was attempted.
+- Added the refreshed G0/G1 snapshot and exact remaining work to `docs/FINAL_DELIVERY_PLAN.md`. Goal is not complete: payment edge-case matrix, full fulfillment acceptance, Admin/SEO/security/performance audits, and release/Production evidence remain.
+- Exact next task: continue isolated payment edge-case and Store/service fulfillment tests; separately refresh read-only Host quota/identity and PR/check state before any release decision. Never clean owner WIP/backups to pass a gate.
+
+## 2026-12-15 — Current PR/Host refresh and ZarinPal safety (IN_PROGRESS)
+- PR #84 current head `8e254c79064b9aef99fb5b153918c6bf28ea99ee`, open/Draft/mergeable. Focused Admin/service/Store tests 51/51; no migration drift; check and diff hygiene pass.
+- Merchant ID entry is Admin-only as requested; not entered yet because code is not deployed. Per-attempt encrypted settings, key rotation fallbacks, actual-change-only audit, and live activation separation are implemented locally on PR #84.
+- cPanel Tools Disk Usage showed 1.93/1.95 GB (98.61%). Navigation to details expired the cPanel login session; no re-login or mutation. Last exact quota API reading remains about 27.84 MiB free, below 32/48 MiB deploy reserves.
+- Production remains at last verified SHA `73087f04adff86a07aaaaf84c79cc0c357015227`; no deploy/migration/cleanup or payment credential entry. G0-G6 remain incomplete.
+
+## 2026-12-15 — Fresh dedicated Host read-only acceptance snapshot
+The dedicated project router health passed. Exact Production identity: `sfkilvrs@nphost4.parsblog.com`, `/home/sfkilvrs/3dprinthub`, `release/phase50-a2j-hero-20260915@73087f04adff86a07aaaaf84c79cc0c357015227`; one preserved untracked `stderr.log.20261214.gz`. StatsBar 1972/2000 MB; exact Quota UAPI 2,067,972,096/2,097,152,000 bytes used, 29,179,904 bytes free (~27.82 MiB). Website migrations through 0030 and Store through 0044 applied. `phase30_payment_audit=OK`, gateway_ready=0, zero gateway paid/pending/failed, ledger counters zero, global gateway disabled and Sandbox enabled. No Host state changes. Candidate requires 32/48 MiB reserves; deployment not safe.

@@ -1,3 +1,13 @@
+## 2026-12-15 — ZarinPal service quote Sandbox retest
+
+Fresh isolated no-charge UAT passed for service quote checkout: provider `Status=OK`; local browser-reachable callback; server Verify code 100 with reference; Payment and Order `paid`; exactly one ledger entry; duplicate callback preserved one entry. Store Sandbox had already passed its independent checkout/Verify/receipt/fulfillment/idempotency flow. Production remains disabled; Host quota remains below deployment reserve.
+## 2026-12-15 — Final delivery continuation and payment Sandbox evidence (STORE + SERVICE PASS / LIVE DISABLED)
+- Direct command-line/worktree access is used; owner explicitly prohibited Remote Desktop. The protected final Windows Catalog Center checkout and its runtime/data dependencies were not inspected or modified.
+- Canonical owner checkout `D:\projects\3DPrintHub` remains untouched at branch `wip/phase50-a2l-owner-qa-20260917`, HEAD `77067a0902669a47f40dbdd28e6b231b581ba723`, 94 status entries and six commits behind its upstream. No staging, reset, cleanup or source edits were made there.
+- PR #84 documentation head is `ca8568459b29925a1bd0e583d633b4786156ce08`; code regression evidence at the preceding code head is 49/49 PASS. Store and service no-charge ZarinPal Sandbox flows both passed callback and server Verify. Service Verify code 100 with reference, paid Payment/Order, one ledger entry and idempotent duplicate callback. Production gateway remains disabled; no real charge or Production mutation occurred.
+- Dedicated Host route is healthy; Production remains `73087f04adff86a07aaaaf84c79cc0c357015227` on `release/phase50-a2j-hero-20260915`. cPanel quota is 1.92/2.00 GB (99%, about 29 MB free), below the verified deployment reserve. No backup deletion/deploy was performed.
+- Current delivery-plan branch `codex/final-delivery-route-20261214` is based at `dd051cf3c59ad91c2155cf28065f5e9db9071fc8`; this documentation continuation is being recorded on PR #85. GitHub has no status/check runs for PR #84 at current head.
+- Exact next task: continue the bounded G0-G6 acceptance matrix, refresh PR/worktree inventory and resolve remaining exact-route/Admin gaps. Live payment and deployment remain gated by Production authorization and fresh capacity/rollback evidence.
 ## 2026-12-12 — Enamad trust seal (in progress)
 - Added a Home-only partial containing the owner-provided Enamad HTML unchanged and included it below the homepage footer.
 - Added a narrowly scoped, quota-aware GitHub-to-Host deploy and rollback runner; no database, media, or static asset operation is in scope.
@@ -1492,3 +1502,35 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Passed real 48/32 MiB quota probes and created a verified source/.env/full-MySQL rollback (21,317,527 bytes) at `/home/sfkilvrs/3dprinthub-deploy-backups/20261214-185639-phase50-a3-store-online-payment`.
 - Applied Store.0044; empty migration plan, unchanged live order/payment state, callback token uniqueness, 13/13 Admin render smoke and public Home/Store checks all passed.
 - Authenticated browser verified StorePayment, Website Payment, Payment Ledger and SiteSetting pages now load. Gateway remains safely disabled because Merchant ID is not configured; Sandbox transaction UAT and live-payment acceptance remain pending.
+
+## 2026-12-14 — Production payment/Admin verification
+
+- PR #82's ZarinPal Store flow and MySQL-timezone-safe Admin list correction are merged and deployed at `73087f04adff86a07aaaaf84c79cc0c357015227`.
+- Authenticated live browser now renders StorePayment, service Payment, and PaymentLedgerEntry without the reported 500.
+- Refreshed PR #84 Admin regression on its exact head: 9/9 pass on Django 6.0.7 with in-memory SQLite; existing CKEditor/realtime warnings remain.
+- Gateway remains disabled and Sandbox UAT is pending. Current cPanel free quota is 28.1 MiB, under documented rollout reserve; no deployment or backup deletion occurred.
+
+## 2026-12-15 — Payment candidate regression
+
+- Re-ran the combined Admin, service payment, ZarinPal provider, Store gateway, and Store checkout suites on exact PR #84 head: 49/49 PASS on Django 6.0.7 with an in-memory SQLite test DB.
+- No provider request, real payment, or Production change was made; Sandbox UAT remains pending.
+## 2026-12-15 — G0 PR and worktree refresh
+
+Current docs heads are PR #85 `90e6095b8718e8b315cf1c0aabd7fbb94016d81c` and PR #84 `ca8568459b29925a1bd0e583d633b4786156ce08`; both open/Draft/mergeable with no status checks. PR #80 documentation content is already in the Release integration tree except whitespace-only Mission changes; its AGENTS patch mandates RDP and removes existing rules, so it remains Draft and is not cherry-picked wholesale. Marker-only CI PRs #25/#26/#28/#34 are closed without merge. The owner-protected Catalog Center and its dependencies remain excluded; prior file-level inventory there is stale and was not refreshed.
+## 2026-12-15 — Final-delivery scope and acceptance correction
+
+- Reconciled current PR #84/#85 metadata and corrected delivery statuses: both Store and service Sandbox payment paths pass; payment edge cases and full order fulfillment remain open.
+- Replaced the stale next-work package with bounded payment/release gates. Explicitly excluded the owner's protected Windows app and all possible dependencies from further inspection/inventory/testing/cleanup; no Remote Desktop.
+- Production remains gateway-disabled; last recorded cPanel headroom is below deploy reserve. No deployment or backup deletion.
+
+
+## 2026-12-15 — Delivery state reconciliation
+
+- Refreshed the current GitHub PR #84/#85 head SHAs in the active work package and final delivery record; clarified that an earlier #85 SHA was a historical snapshot.
+- Recorded that verification proceeded through direct Codex local/GitHub access without Remote Desktop, preserving the protected Windows Catalog Center boundary.
+## 2026-12-15 — Final delivery plan reconciliation
+- Added a current G0-G6 continuation snapshot with exact payment PR head, test evidence, preservation boundaries and remaining acceptance work.
+- Refreshed PR #84/PR #85 cross-reference and corrected the immediate work package; no application or Production state changed.
+
+## 2026-12-15 — ZarinPal Admin, attempt binding and rotation update
+PR #84 head `8e254c79064b9aef99fb5b153918c6bf28ea99ee` adds encrypted per-attempt Merchant/Sandbox/currency snapshots for Verify, Django `SECRET_KEY_FALLBACKS` decryption during planned key rotation, actual-change-only Admin audit, and a guard preventing live payment activation from the normal settings form. Focused Admin/service/Store tests 51/51. Production remains unchanged; cPanel is at 98.61% disk use and below deploy reserve.
