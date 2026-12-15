@@ -14,9 +14,9 @@
 
 - PR: [#84](https://github.com/farazha2203/3dprinthub/pull/84)
 - Branch: `codex/zarinpal-sandbox-uat-status-20261214`
-- آخرین SHA مستندات Candidate: `9adaf436954fccd813a6dca9baf0ed80a3d4244f` (کد/Runner: `8e2cdb8e64b1d005583b520ec7e33954f27e3a34`)
+- آخرین SHA مستندات Candidate: `a3709044e53f837e5f0d09d021c08d10c8588e78` (کد/Runner: `8e2cdb8e64b1d005583b520ec7e33954f27e3a34`)
 - Admin Route: `/admin/website/sitesetting/payment-setup/`
-- CI workflow: `.github/workflows/phase50-zarinpal-admin-ci.yml` — روی SHA بالا با 78 تست، check/migration/pip/diff، Runner allowlist/migration contract و Bash syntax موفق.
+- CI workflow: `.github/workflows/phase50-zarinpal-admin-ci.yml` — روی SHA مستندات جاری `a3709044` با 78 تست، check/migration/pip/diff، Runner allowlist/migration contract و Bash syntax موفق.
 - Merchant ID در SiteSetting به‌صورت AES-GCM ذخیره می‌شود؛ مقدار خام در audit یا UI برگردانده نمی‌شود.
 - Snapshot رمز‌شده برای تلاش پرداخت Store و خدمات، callback/Verify را از تغییرات بعدی Admin مستقل می‌کند.
 - Sandbox از مسیر معمول Admin قابل خاموش‌کردن نیست و فعال‌سازی Live هنوز فرایند مستقل لازم دارد.

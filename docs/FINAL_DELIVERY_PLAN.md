@@ -9,8 +9,8 @@
 
 - مخزن: `https://github.com/farazha2203/3dprinthub`
 - شاخه کاری پرداخت: `codex/zarinpal-sandbox-uat-status-20261214`
-- آخرین SHA مستندات Candidate: `9adaf436954fccd813a6dca9baf0ed80a3d4244f`; سورس و Runner در `8e2cdb8e64b1d005583b520ec7e33954f27e3a34` هستند.
-- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، باز و قابل ادغام از نظر Git؛ CI روی SHA مستندات `9adaf436` سبز است. Sourcery به علت بزرگی diff بررسی نکرد؛ بازبینی مستقل محدود موردی نیافت اما تأیید GitHub ثبت نشده است. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط از Admin وارد می‌شوند.
+- آخرین SHA مستندات Candidate: `a3709044e53f837e5f0d09d021c08d10c8588e78`; سورس و Runner در `8e2cdb8e64b1d005583b520ec7e33954f27e3a34` هستند.
+- PR پرداخت: [#84](https://github.com/farazha2203/3dprinthub/pull/84)، باز و قابل ادغام از نظر Git؛ CI روی SHA `a3709044` سبز است. Sourcery به علت بزرگی diff بررسی نکرد؛ بازبینی مستقل محدود موردی نیافت اما تأیید GitHub ثبت نشده است. هیچ Merchant ID در فایل نوشته نمی‌شود؛ تنظیمات فقط از Admin وارد می‌شوند.
 - مستندات مأموریت: PR #80 پس از مشخص‌شدن اینکه `AGENTS.md` آن بر پایه قدیمی است، بسته شد تا قواعد جاری main عقب نرود. چهار راهنمای مستندات به‌صورت انتخابی و با حفظ AGENTS جاری در [PR #86](https://github.com/farazha2203/3dprinthub/pull/86) روی `main` ثبت شده‌اند؛ PR #86 باز و بدون CI check است.
 - Production، فقط‌خواندنی تأییدشده از تونل اختصاصی: `/home/sfkilvrs/3dprinthub`، شاخه `release/phase50-a2j-hero-20260915`، SHA `73087f04adff86a07aaaaf84c79cc0c357015227`؛ فایل ثبت‌نشده `stderr.log.20261214.gz` حفظ شود.
 - رابط پنل تنظیم زرین‌پال در Candidate: `/admin/website/sitesetting/payment-setup/`. در Production هنوز این Route شناخته نمی‌شود و به `/admin/` برمی‌گردد؛ پس مالک فعلاً نمی‌تواند از آن استفاده کند.
@@ -55,7 +55,7 @@
 | جست‌وجو، فیلتر و media | `NOT_VERIFIED` | داده واقعی، فارسی‌سازی و نمایش رسانه در مرورگر |
 | موبایل، RTL، دسترس‌پذیری | `NOT_VERIFIED` | مرورگر اندازه‌های هدف، keyboard/focus و contrast |
 | SEO، schema و عملکرد | `NOT_VERIFIED` | crawl/metadata/schema و گزارش اندازه‌گیری واقعی |
-| صفحات Admin و خطاهای 500 | `BLOCKED` | فهرست URLهای خطادار، traceback همبسته، رفع علت و بازآزمایی مرورگر |
+| صفحات Admin و خطاهای 500 | `BLOCKED` | مرورگر Production در 2026-12-15 صفحات `/admin/website/payment/`، `/admin/website/paymentledgerentry/` و `/admin/website/sitesetting/` را باز کرد؛ خطای 500 دو صفحه پرداخت بازتولید نشد. فرم `/admin/website/sitesetting/payment-setup/` هنوز به داشبورد برمی‌گردد. برای بستن معیار کلی، همه URLهای گزارش‌شده باید فهرست و جداگانه بررسی شوند. |
 | Migration و سلامت DB | `NOT_VERIFIED` | Host engine/identity، migration plan و سلامت schema با دسترسی read-only پیش از انتشار |
 | Backup، rollback و quota | `BLOCKED` | سهمیه cPanel تازه و reserve Runner؛ checksum و integrity backup و rollback عملی |
 | CI، Commit SHA، Production | `BLOCKED` | CI/review، release SHA، Runner مجاز و مرورگر روی همان SHA |

@@ -1,3 +1,7 @@
+## 2026-12-15 — Production payment Admin route recheck
+- Authenticated browser verified the service payments list, payment ledger list, and SiteSetting list render; the earlier payment-page 500 screenshots were not reproduced. The Admin-only ZarinPal setup route remains unavailable in Production.
+- Rechecked Host source identity read-only at `73087f04`; no Host state changed.
+
 ## 2026-12-15 — ZarinPal Admin release gate re-verified
 - Recorded that candidate `9adaf436` has passing CI while PR #84 remains open without a GitHub approval; authenticated Production still redirects the proposed Admin setup route to `/admin/`.
 - Corrected delivery notes to distinguish the historical ~27.8 MiB quota reading from a current measurement. cPanel currently requires sign-in, so no fresh quota is verified; no Production changes were made.

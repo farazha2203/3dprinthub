@@ -12,6 +12,8 @@
 
 **Final-delivery refresh (2026-12-15):** authenticated Production browser redirects `/admin/website/sitesetting/payment-setup/` to `/admin/`; Candidate PR #84 has not been deployed. The dedicated Host tunnel and identity remain healthy at `73087f04adff86a07aaaaf84c79cc0c357015227`. The current browser cPanel tab is at its login form, so no current account-quota value is verified; the earlier ~27.8 MiB free UAPI reading is historical and below reserve. Keep all backups; do not deploy until a valid fresh quota and rollback gate pass. G0-G6 current statuses and exact task sequence are in `docs/FINAL_DELIVERY_PLAN.md` and `docs/NEXT_WORK_PACKAGE.md`.
 
+**Authenticated Admin route check (2026-12-15):** Production GET rendered `/admin/website/payment/`, `/admin/website/paymentledgerentry/`, and `/admin/website/sitesetting/`; the two earlier screenshot 500s were not reproduced. The setup route above still redirects to `/admin/`. This verifies only these three list routes, not other Admin errors.
+
 ## Requested delta
 
 Connect the existing Store checkout to the approved ZarinPal adapter, preserve bank transfer, verify the final result server-to-server, and complete the order receipt/fulfillment cycle exactly once.
