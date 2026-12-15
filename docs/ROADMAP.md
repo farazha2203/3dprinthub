@@ -1222,3 +1222,10 @@ Status: `PRODUCTION_VERIFIED` at `c65aef33a2903c6f555a5a00cbe8684fc9130ce5`. Ord
 - [x] Focused tests 50/50 PASS and migration drift check clean.
 - [ ] Deploy migrations and UI after Host quota/rollback reserve is sufficient; Production settings remain unchanged.
 - [ ] Run fresh Sandbox UAT using credential entered in Admin, then build separately authorized Live activation workflow.
+## 2026-12-15 — Admin-only credential setup and reusable integration kit
+- [x] Correct cross-site guide to pass Admin-stored/decrypted Merchant ID to the shared adapter in memory; remove Merchant ID from `.env.example`.
+- [x] Record exact current Production/Admin-route and GitHub PR evidence; no credential entry or Production mutation.
+- [ ] Get an exact fresh cPanel quota report using a valid authenticated read-only route; do not bypass TLS or delete backups.
+- [ ] Complete required review and deploy PR #84 with verified rollback capacity; enter Merchant ID from Admin only after deployment.
+- [ ] Run Admin-configured Sandbox UAT for both Store and service payments; implement and verify separate Live activation workflow before customer real payments.
+- [ ] Continue remaining payment security/concurrency gates and G0-G6 acceptance.

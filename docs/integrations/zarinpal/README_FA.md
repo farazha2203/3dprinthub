@@ -9,7 +9,7 @@
 - کد مشترک ساخت Request، ساخت لینک پرداخت، Verify سروربه‌سرور، تبدیل IRT/IRR، timeout و تفسیر کدهای پاسخ: `shared/payment_gateways/`.
 - قراردادهای مستقل از پروژه برای نتیجه Request/Verify و خطاها: `shared/payment_gateways/base.py`.
 - نمونه اتصال Django همین سایت: `website/payment_gateways/registry.py` و callback/تسویه در `website/payment_services.py` و `store/phase50_store_gateway.py`.
-- نمونه تنظیمات بدون هیچ کلید واقعی: همین پوشه و فایل `.env.example`.
+- نمونه تنظیمات عمومی بدون اطلاعات پذیرنده: همین پوشه و فایل `.env.example`. شناسه پذیرنده در این نمونه وجود ندارد، چون از Admin وارد می‌شود.
 - ماتریس پذیرش قابل کپی: `ACCEPTANCE_MATRIX_FA.csv`.
 
 آداپتر مشترک خودش سفارش، مدل Payment، Callback URL، ledger، رسید یا تحویل محصول نمی‌سازد. هر سایت باید این اجزا را به مدل‌های خودش وصل کند؛ کد مالی سایت دیگر را جایگزین نکنید.
@@ -19,7 +19,7 @@
 - از مرکز مدیریت، «تنظیمات سایت» ← «تنظیمات کامل درگاه زرین‌پال» را باز کنید؛ مسیر مستقیم: `/admin/website/sitesetting/payment-setup/` (دسترسی تغییر SiteSetting لازم است).
 - نام/توضیح، Merchant ID، کف/سقف مبلغ، واحد پول، نرخ کارمزد نمایشی، فعال/پیش‌فرض و Sandbox از همین فرم ذخیره می‌شوند. Merchant ID با AES-GCM رمز‌شده در دیتابیس نگهداری می‌شود و فقط ماسک آن نمایش داده می‌شود؛ لازم نیست مالک مقدار را در فایل تنظیمات وارد کند.
 - رمزنگاری به `SECRET_KEY` پایدار و پشتیبان‌گیری‌شده همین نصب وابسته است. تغییر آن بدون بازرمزنگاری قبلی، ذخیره‌شده را غیرقابل‌خواندن می‌کند. این کلید اصلی برنامه همچنان باید در تنظیمات امن زیرساخت باشد؛ Merchant ID در فایل نیاز نیست.
-- Sandbox فعال پیش‌فرض است. رفتن به حالت واقعی نیازمند مدیر ارشد و تأیید جداگانه داخل فرم است. این کار به‌تنهایی مجوز اجرای پرداخت واقعی/تغییر Production نیست.
+- Sandbox فعال پیش‌فرض است. فرم عادی Admin فعال‌سازی پرداخت واقعی را رد می‌کند؛ گردش مجزای فعال‌سازی Live هنوز ساخته نشده و این کیت مجوز پرداخت واقعی یا تغییر Production نیست.
 - مقادیر environment تنها fallback سازگاری برای نصب‌های قدیمی است؛ برای تنظیم عادی درگاه از فرم ادمین استفاده کنید.
 
 ### تطبیق فیلدهای تصویر با قابلیت فعلی
@@ -93,7 +93,7 @@ python manage.py check
 python manage.py makemigrations --check --dry-run
 ```
 
-در CI نیز همین unit/integration suites با `ZARINPAL_MERCHANT_ID` خالی و requestهای mock اجرا شوند. Sandbox E2E جداگانه با Merchant آزمایشی قابل‌دورریختن، DB جدا، callback قابل دسترس browser و رسید/ledger/fulfillment ثبت‌شده انجام شود. خروجی test، SHA، نسخه Python/Django، محیط DB و warnings را ثبت کنید.
+در CI نیز همین unit/integration suites بدون Merchant ID و با requestهای mock اجرا شوند؛ تست‌ها نباید برای پیکربندی Admin به فایل یا متغیر محیطی تکیه کنند. Sandbox E2E جداگانه با Merchant آزمایشی قابل‌دورریختن که از فرم Admin وارد شده، DB جدا، callback قابل‌دسترسی از مرورگر و رسید/ledger/fulfillment ثبت‌شده انجام شود. خروجی test، SHA، نسخه Python/Django، محیط DB و warnings را ثبت کنید.
 
 ## توقف/موفقیت
 

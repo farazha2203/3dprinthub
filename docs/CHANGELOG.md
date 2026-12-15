@@ -1536,3 +1536,7 @@ Added a source-controlled Host deployment runner with exact baseline/target guar
 - Admin audit now lists only changed configuration fields and records credential replacement/clear without logging its value.
 - Regression coverage added. Local verification and PR update follow; Production untouched.
 Verification refresh: **51/51** Admin/service/Store focused tests pass after rotation and audit changes; `manage.py check` and migration drift check pass with the existing optional warnings.
+## 2026-12-15 — Admin-only ZarinPal integration kit clarification
+- Reworked the cross-site adapter example to consume Admin-stored configuration in memory rather than read Merchant ID from environment variables.
+- Removed the Merchant ID variable from `.env.example`; described encrypted storage, per-attempt snapshots and separate Live activation requirements.
+- Updated PR #84 only; no runtime source or Production settings changed.

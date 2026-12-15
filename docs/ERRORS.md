@@ -2779,3 +2779,7 @@ Symptom: first guarded deploy exited 1 after code fast-forward and migration 002
 **Observed:** ciphertext could only be decrypted using the current Django SECRET_KEY, and Admin audit marked every setting changed on every save.
 **Fix:** accept SECRET_KEY_FALLBACKS during key rotation; always encrypt newly saved values with the current key. Record only fields whose values actually changed and use a generic credential-change marker.
 **Verification:** added focused regressions to the payment/Admin suite; Production remains unchanged.
+## 2026-12-15 — Fresh cPanel quota read could not be verified
+**Observed:** cPanel StatsBar HTTPS request to `127.0.0.1:2083` failed certificate hostname validation. The account-level `uapi --user=sfkilvrs` command failed because the Host bridge operator is not privileged to setuid.
+**Root cause:** attempted read mechanisms do not provide an authenticated account-level cPanel context from this shell.
+**Handling:** no TLS verification bypass, credential extraction, or quota inference from `df`. Keep the prior last-successful exact quota (~27.8 MiB free) as historical evidence only and mark current quota unverified. Retry via a valid authenticated read-only cPanel session or supported project-owned UAPI flow; preserve rollback backups and do not deploy until the required reserve is freshly proven.
